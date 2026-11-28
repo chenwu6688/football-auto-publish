@@ -336,7 +336,8 @@
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 1003,
+        "retention_rate": 0.075,
+        "impressions": 1823,
         "follower_reads": 0,
         "click_rate": 0.0
       },
@@ -654,7 +655,8 @@
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 756,
+        "retention_rate": 0.0,
+        "impressions": 1696,
         "follower_reads": 0,
         "click_rate": 0.0
       },
@@ -932,13 +934,14 @@
         "degraded": []
       },
       "performance": {
-        "reads": 3,
+        "reads": 16,
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 776,
+        "retention_rate": 0.49,
+        "impressions": 1936,
         "follower_reads": 0,
-        "click_rate": 0.0
+        "click_rate": 0.01
       },
       "platform_id": "7712697295166341641"
     },
@@ -1210,13 +1213,14 @@
         "degraded": []
       },
       "performance": {
-        "reads": 6,
+        "reads": 7,
         "comments": 1,
         "likes": 0,
         "shares": 0,
-        "impressions": 599,
+        "retention_rate": 0.1429,
+        "impressions": 1611,
         "follower_reads": 0,
-        "click_rate": 0.01
+        "click_rate": 0.0
       },
       "platform_id": "7712697551937454602"
     },
@@ -1519,13 +1523,14 @@
         "degraded": []
       },
       "performance": {
-        "reads": 211,
-        "comments": 17,
+        "reads": 223,
+        "comments": 20,
         "likes": 0,
         "shares": 0,
-        "impressions": 1799,
+        "retention_rate": 0.4061,
+        "impressions": 2935,
         "follower_reads": 1,
-        "click_rate": 0.12
+        "click_rate": 0.08
       },
       "platform_id": "7712790078942233114"
     },
@@ -1803,7 +1808,8 @@
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 292,
+        "retention_rate": 0.0,
+        "impressions": 1248,
         "follower_reads": 0,
         "click_rate": 0.0
       },

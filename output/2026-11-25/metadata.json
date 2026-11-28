@@ -619,7 +619,7 @@
         "likes": 0,
         "shares": 0,
         "retention_rate": 0.455,
-        "impressions": 2355,
+        "impressions": 2649,
         "follower_reads": 0,
         "click_rate": 0.0
       },
@@ -934,7 +934,7 @@
         "likes": 1,
         "shares": 0,
         "retention_rate": 0.2727,
-        "impressions": 2359,
+        "impressions": 2657,
         "follower_reads": 0,
         "click_rate": 0.01
       },
@@ -1240,7 +1240,7 @@
         "likes": 0,
         "shares": 0,
         "retention_rate": 0.0,
-        "impressions": 2193,
+        "impressions": 2565,
         "follower_reads": 0,
         "click_rate": 0.0
       },
@@ -1515,14 +1515,14 @@
         "degraded": []
       },
       "performance": {
-        "reads": 9,
+        "reads": 21,
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "retention_rate": 0.0,
-        "impressions": 3404,
+        "retention_rate": 0.2,
+        "impressions": 4122,
         "follower_reads": 0,
-        "click_rate": 0.0
+        "click_rate": 0.01
       },
       "platform_id": "7712049402780647955"
     },
@@ -1847,13 +1847,13 @@
         "degraded": []
       },
       "performance": {
-        "reads": 58,
+        "reads": 63,
         "comments": 0,
         "likes": 1,
         "shares": 0,
-        "retention_rate": 0.3159,
-        "impressions": 2655,
-        "follower_reads": 0,
+        "retention_rate": 0.341,
+        "impressions": 3060,
+        "follower_reads": 1,
         "click_rate": 0.02
       },
       "platform_id": "7712049705701605930"

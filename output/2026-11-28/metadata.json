@@ -277,7 +277,17 @@
         "images": 3,
         "degraded": []
       },
-      "recap_match_id": "560658"
+      "recap_match_id": "560658",
+      "performance": {
+        "reads": 10,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 971,
+        "follower_reads": 0,
+        "click_rate": 0.01
+      },
+      "platform_id": "7713009221528191528"
     },
     {
       "index": 2,
@@ -577,7 +587,17 @@
         "cta": true,
         "images": 3,
         "degraded": []
-      }
+      },
+      "performance": {
+        "reads": 3,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 760,
+        "follower_reads": 0,
+        "click_rate": 0.0
+      },
+      "platform_id": "7713009514403971624"
     },
     {
       "index": 1,
@@ -1416,7 +1436,17 @@
         "cta": true,
         "images": 3,
         "degraded": []
-      }
+      },
+      "performance": {
+        "reads": 0,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 443,
+        "follower_reads": 0,
+        "click_rate": 0.0
+      },
+      "platform_id": "7713160992246530614"
     },
     {
       "index": 2,
@@ -1710,7 +1740,17 @@
         "cta": true,
         "images": 3,
         "degraded": []
-      }
+      },
+      "performance": {
+        "reads": 77,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 1108,
+        "follower_reads": 0,
+        "click_rate": 0.07
+      },
+      "platform_id": "7713161291352375862"
     }
   ],
   "topics": [
