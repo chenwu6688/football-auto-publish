@@ -1,7 +1,7 @@
 {
   "version": 1,
   "date": "2026-11-29",
-  "generated_at": "2026-11-29 08:02:57",
+  "generated_at": "2026-11-29 12:07:36",
   "board_total": 131,
   "diag": {
     "providers": {
@@ -10,28 +10,28 @@
         "count": 50,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 2.56
+        "elapsed_s": 1.31
       },
       "weibo": {
         "status": "ok",
         "count": 51,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.05
+        "elapsed_s": 0.9
       },
       "dongqiudi": {
         "status": "empty",
         "count": 0,
         "kind": "media",
         "tier": "P0",
-        "elapsed_s": 0.48
+        "elapsed_s": 0.57
       },
       "tieba": {
         "status": "ok",
         "count": 30,
         "kind": "ugc",
         "tier": "P0",
-        "elapsed_s": 2.5
+        "elapsed_s": 1.2
       },
       "sina_sports": {
         "status": "disabled",
@@ -68,18 +68,7 @@
     "stale_dropped": 0,
     "unknown_time": 0
   },
-  "football_hits": [
-    {
-      "word": "“国家队”“工具箱”如何稳股市",
-      "rank": 44,
-      "heat": 0,
-      "source": "baidu",
-      "kind": "board",
-      "url": "",
-      "published_at": "",
-      "entities": []
-    }
-  ],
+  "football_hits": [],
   "candidates": [],
   "note": "热搜词只作选题线索；候选必须带支撑报道才会被产出。football_hits 是榜单的足球切片，用于事后核对「今天到底热了什么」。"
 }
