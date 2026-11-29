@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-22 17:24",
+  "generated_at": "2026-11-29 17:53",
   "window_days": 7,
   "ok": true,
   "checks": [
@@ -28,12 +28,12 @@
     {
       "item": "溯源覆盖率",
       "ok": true,
-      "warn": true,
+      "warn": false,
       "detail": [
-        "43/48 = 89.6%（计划第十章目标 100%）"
+        "43/45 = 95.6%（计划第十章目标 100%）"
       ],
-      "rate": 89.6,
-      "total": 48
+      "rate": 95.6,
+      "total": 45
     }
   ]
 }
