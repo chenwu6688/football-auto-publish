@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "date": "2026-11-29",
-  "generated_at": "2026-11-29 10:06:21",
-  "batch_filter": "evening",
+  "date": "2026-11-30",
+  "generated_at": "2026-11-30 00:08:23",
+  "batch_filter": "morning",
   "counts": {
     "total": 2,
     "published": 2,
@@ -31,7 +31,7 @@
     "available": true,
     "reason": "",
     "scope": "day_cumulative",
-    "path": "/home/runner/work/_temp/output/2026-11-29/metadata.json",
+    "path": "/home/runner/work/_temp/output/2026-11-30/metadata.json",
     "drafts": 2,
     "dropped_compliance": 0,
     "draft_total": 2,
@@ -44,19 +44,19 @@
   },
   "records": [
     {
-      "title": "意甲莱切 vs 亚特兰大，聚光灯都给了克尔斯托维奇",
+      "title": "德甲半场1-0，多特蒙德被勒沃库森1-2翻掉",
       "slug": "",
-      "batch_name": "晚间",
-      "platform_id": "7713532139026907658",
+      "batch_name": "晨读",
+      "platform_id": "7713749119847694858",
       "reason": "",
       "images": 3,
       "status": "published"
     },
     {
-      "title": "孙世林东北烧烤店 vs 终身禁足，原来还能这样入镜",
+      "title": "没想到第83分钟廷伯扳平，阿森纳2-2曼城",
       "slug": "",
-      "batch_name": "晚间",
-      "platform_id": "7713532435937378867",
+      "batch_name": "晨读",
+      "platform_id": "7713749413885248051",
       "reason": "",
       "images": 3,
       "status": "published"
