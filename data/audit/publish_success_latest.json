@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30 15:59",
+  "generated_at": "2026-11-30 23:52",
   "window_days": 7,
   "ok": false,
   "checks": [
@@ -7,11 +7,11 @@
       "item": "发布成功率（近 7 天）",
       "ok": true,
       "pending": false,
-      "published": 40,
+      "published": 42,
       "failed": 0,
       "rate": 100.0,
       "detail": [
-        "✅ 近 7 天：成功 40 / 尝试 40 篇，成功率 100.0%（下限 85%）",
+        "✅ 近 7 天：成功 42 / 尝试 42 篇，成功率 100.0%（下限 85%）",
         "台账覆盖 7 天，缺 0 天"
       ]
     },
@@ -45,9 +45,9 @@
       "ok": true,
       "advisory": true,
       "no_cover": 0,
-      "published": 40,
+      "published": 42,
       "detail": [
-        "已发布 40 篇，其中零配图 0 篇（0.0%）",
+        "已发布 42 篇，其中零配图 0 篇（0.0%）",
         "判定权在 verify_cover_coverage（上限 5%）；本项只报数不回滚"
       ]
     },
@@ -55,14 +55,14 @@
       "item": "成稿口径成功率（近 7 天，只报数）",
       "ok": true,
       "advisory": true,
-      "draft_rate": 266.7,
+      "draft_rate": 280.0,
       "drafts": 15,
       "dropped_compliance": 0,
-      "lost_upstream": -25,
-      "published": 40,
+      "lost_upstream": -27,
+      "published": 42,
       "detail": [
-        "成稿 15 篇 + 合规剔除 0 篇 − 按设计跳过 0 篇 = 应发 15 篇；实发 40 篇 → **266.7%**",
-        "缺口拆解：成稿在但台账无记录 -25 篇、合规剔除 0 篇（后者是规则挡下的稿子，不是发失败）",
+        "成稿 15 篇 + 合规剔除 0 篇 − 按设计跳过 0 篇 = 应发 15 篇；实发 42 篇 → **280.0%**",
+        "缺口拆解：成稿在但台账无记录 -27 篇、合规剔除 0 篇（后者是规则挡下的稿子，不是发失败）",
         "对照 A 项（尝试口径）只算 published/(published+failed)，两数并列看；把取证缺口读成发失败，会去修发布器——修错了地方"
       ]
     },
