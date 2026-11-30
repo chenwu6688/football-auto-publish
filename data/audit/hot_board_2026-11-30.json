@@ -1,7 +1,7 @@
 {
   "version": 1,
   "date": "2026-11-30",
-  "generated_at": "2026-11-30 12:03:47",
+  "generated_at": "2026-11-30 18:09:20",
   "board_total": 130,
   "diag": {
     "providers": {
@@ -10,28 +10,28 @@
         "count": 50,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.58
+        "elapsed_s": 1.73
       },
       "weibo": {
         "status": "ok",
-        "count": 50,
+        "count": 51,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.05
+        "elapsed_s": 1.22
       },
       "dongqiudi": {
         "status": "empty",
         "count": 0,
         "kind": "media",
         "tier": "P0",
-        "elapsed_s": 0.25
+        "elapsed_s": 0.18
       },
       "tieba": {
         "status": "ok",
-        "count": 30,
+        "count": 29,
         "kind": "ugc",
         "tier": "P0",
-        "elapsed_s": 1.65
+        "elapsed_s": 1.85
       },
       "sina_sports": {
         "status": "disabled",
@@ -70,9 +70,9 @@
   },
   "football_hits": [
     {
-      "word": "又有两名国乒球员加盟德甲",
-      "rank": 6,
-      "heat": 527426,
+      "word": "4500亿元国家队资金扫货A股",
+      "rank": 9,
+      "heat": 255965,
       "source": "weibo",
       "kind": "board",
       "url": "",
@@ -80,8 +80,8 @@
       "entities": []
     },
     {
-      "word": "混团世界杯勒布伦兄弟出战",
-      "rank": 31,
+      "word": "混团世界杯国乒vs中国香港",
+      "rank": 10,
       "heat": 0,
       "source": "baidu",
       "kind": "board",
@@ -90,32 +90,20 @@
       "entities": []
     },
     {
-      "word": "向鹏黄友政加盟德甲联赛",
-      "rank": 34,
-      "heat": 0,
-      "source": "baidu",
+      "word": "Tarzan转会期多路爆料",
+      "rank": 32,
+      "heat": 187227,
+      "source": "weibo",
       "kind": "board",
       "url": "",
       "published_at": "",
       "entities": []
     },
     {
-      "word": "混团世界杯：美国vs罗马尼亚",
-      "rank": 41,
-      "heat": 0,
-      "source": "baidu",
-      "kind": "board",
-      "url": "",
-      "published_at": "",
-      "entities": [
-        "罗马"
-      ]
-    },
-    {
-      "word": "混团世界杯：巴西vs克罗地亚",
-      "rank": 51,
-      "heat": 0,
-      "source": "baidu",
+      "word": "曝Tarzan转会期遇阻",
+      "rank": 37,
+      "heat": 182108,
+      "source": "weibo",
       "kind": "board",
       "url": "",
       "published_at": "",
