@@ -293,13 +293,14 @@
       },
       "recap_match_id": "565862",
       "performance": {
-        "reads": 10,
+        "reads": 11,
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 921,
+        "retention_rate": 0.058,
+        "impressions": 3090,
         "follower_reads": 0,
-        "click_rate": 0.01
+        "click_rate": 0.0
       },
       "platform_id": "7710780282093257225"
     },
@@ -624,7 +625,8 @@
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 876,
+        "retention_rate": 0.0,
+        "impressions": 3061,
         "follower_reads": 0,
         "click_rate": 0.0
       },
@@ -921,7 +923,8 @@
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 487,
+        "retention_rate": 0.5,
+        "impressions": 2902,
         "follower_reads": 0,
         "click_rate": 0.0
       },
@@ -1232,12 +1235,13 @@
       "hot_source": "dongqiudi",
       "hot_channel": "media",
       "performance": {
-        "reads": 0,
+        "reads": 2,
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 467,
-        "follower_reads": 0,
+        "retention_rate": 0.0,
+        "impressions": 2941,
+        "follower_reads": 1,
         "click_rate": 0.0
       },
       "platform_id": "7710843226659521064"
@@ -1513,13 +1517,14 @@
         "degraded": []
       },
       "performance": {
-        "reads": 19,
+        "reads": 34,
         "comments": 0,
-        "likes": 0,
+        "likes": 1,
         "shares": 0,
-        "impressions": 463,
+        "retention_rate": 0.3186,
+        "impressions": 3430,
         "follower_reads": 0,
-        "click_rate": 0.04
+        "click_rate": 0.01
       },
       "platform_id": "7710934551882678799"
     },
@@ -1830,11 +1835,12 @@
       "hot_source": "dongqiudi",
       "hot_channel": "media",
       "performance": {
-        "reads": 1,
+        "reads": 13,
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 203,
+        "retention_rate": 0.4058,
+        "impressions": 3054,
         "follower_reads": 0,
         "click_rate": 0.0
       },

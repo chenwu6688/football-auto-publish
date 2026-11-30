@@ -1,7 +1,7 @@
 {
   "date": "2026-11-23",
-  "generated_at": "2026-11-23T00:06:46.175595",
-  "total_articles": 2,
+  "generated_at": "2026-11-23T10:04:09.389951",
+  "total_articles": 5,
   "articles": [
     {
       "index": 1,
@@ -285,7 +285,18 @@
         "images": 3,
         "degraded": []
       },
-      "recap_match_id": "560645"
+      "recap_match_id": "560645",
+      "performance": {
+        "reads": 1,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "retention_rate": 0.0,
+        "impressions": 2428,
+        "follower_reads": 0,
+        "click_rate": 0.0
+      },
+      "platform_id": "7711151777999929890"
     },
     {
       "index": 2,
@@ -589,91 +600,1050 @@
       "hot_event_key": "拉科鲁尼亚|费尔明·洛佩斯|马德里竞技#ban",
       "hot_rank": 9,
       "hot_source": "dongqiudi",
-      "hot_channel": "media"
+      "hot_channel": "media",
+      "performance": {
+        "reads": 26,
+        "comments": 1,
+        "likes": 0,
+        "shares": 0,
+        "retention_rate": 0.2895,
+        "impressions": 2830,
+        "follower_reads": 1,
+        "click_rate": 0.01
+      },
+      "platform_id": "7711152067858940456"
+    },
+    {
+      "index": 1,
+      "title": "半场0-2的巴萨，把西甲3-2对照写成了选择题",
+      "path": "/home/runner/work/_temp/output/2026-11-23/article-1-半场02的巴萨把-b323a5.md",
+      "slug": "半场02的巴萨把-b323a5",
+      "tags": [
+        "La Liga",
+        "Barcelona",
+        "Villarreal",
+        "3-2",
+        "0-2 halftime",
+        "match review",
+        "tactical choices"
+      ],
+      "keywords": [
+        "La Liga",
+        "Barcelona",
+        "Villarreal",
+        "3-2",
+        "0-2 halftime",
+        "match review",
+        "tactical choices"
+      ],
+      "images": [
+        "/home/runner/work/_temp/output/2026-11-23/images/article-1-img-001.jpg",
+        "/home/runner/work/_temp/output/2026-11-23/images/article-1-img-002.jpg",
+        "/home/runner/work/_temp/output/2026-11-23/images/article-1-img-003.jpg"
+      ],
+      "image_anchors": [],
+      "image_cards": [
+        {
+          "file": "article-1-img-003.jpg",
+          "variant": "points",
+          "theme": "navy"
+        }
+      ],
+      "image_shortfall": null,
+      "image_provenance": [
+        {
+          "file": "article-1-img-001.jpg",
+          "kind": "news_body",
+          "url": "https://tu.duoduocdn.com/uploads/day_260429/69f1db2e36d73.jpg",
+          "origin": {
+            "article_url": "https://news.zhibo8.com/zuqiu/2026-11-22/6b02b7fe6e021native.htm",
+            "query": "巴萨",
+            "alt": "每体：克鲁皮将巴萨视为首选下家，排在阿森纳和巴黎等俱乐部之前"
+          },
+          "width": 1200,
+          "height": 733
+        },
+        {
+          "file": "article-1-img-002.jpg",
+          "kind": "news_body",
+          "url": "https://tu.duoduocdn.com/uploads/day_261026/6ade7cffc757d_1280.jpg",
+          "origin": {
+            "article_url": "https://news.zhibo8.com/zuqiu/2026-11-23/6b03a3f52fb28native.htm",
+            "query": "巴萨",
+            "alt": "专家痛斥皇马巴萨施压裁判：豪门教练被纵容，尺度双标"
+          },
+          "width": 1200,
+          "height": 799
+        },
+        {
+          "file": "article-1-img-003.jpg",
+          "kind": "card:points",
+          "url": "",
+          "origin": {},
+          "width": 1200,
+          "height": 675
+        }
+      ],
+      "_gate": null,
+      "_title_score": null,
+      "_anti_copy": null,
+      "_fidelity": null,
+      "_interaction": null,
+      "_consistency": null,
+      "_compliance": {
+        "drop": false,
+        "blocked_by": [],
+        "risk_score": 0,
+        "judged": 8,
+        "total": 14,
+        "verdicts": [
+          {
+            "id": "TT-01",
+            "name": "违反法律法规和相关政策",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无博彩话术、合规未熔断",
+            "hits": []
+          },
+          {
+            "id": "TT-02",
+            "name": "发布谣言或不实内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "not_judged",
+            "detail": "metadata 无 _gate.fact（这篇没经过 v2 闸门或被清空）",
+            "hits": []
+          },
+          {
+            "id": "TT-03",
+            "name": "旧闻新发 / 旧闻翻炒 / 发布已过时效内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "not_judged",
+            "detail": "无 publish_by / source_age_hours 证据；素材侧由 hot_sources 36h 闸门覆盖",
+            "hits": []
+          },
+          {
+            "id": "TT-04",
+            "name": "标题党（严重 70 / 一般 20 / 轻微 10）",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无耸动词、无传闻断言（未覆盖：「标题与内容原意有偏差」这一子类没有判据（需要标题↔正文语义比对）。 当前只覆盖…）",
+            "hits": []
+          },
+          {
+            "id": "TT-05",
+            "name": "内容中关键信息与事实不符",
+            "tier": "block",
+            "credit": 20,
+            "status": "not_judged",
+            "detail": "metadata 无 _gate.fact（这篇没经过 v2 闸门或被清空）",
+            "hits": []
+          },
+          {
+            "id": "TT-06",
+            "name": "抄袭侵权（洗稿 / 搬运 / 整合汇编）",
+            "tier": "rewrite",
+            "credit": 20,
+            "status": "not_judged",
+            "detail": "无相似度/信息增量记录（未走改写路径或未记分）",
+            "hits": []
+          },
+          {
+            "id": "TT-07",
+            "name": "诱导交互",
+            "tier": "block",
+            "credit": 20,
+            "status": "pass",
+            "detail": "无诱导话术",
+            "hits": []
+          },
+          {
+            "id": "TT-08",
+            "name": "违规涨粉 / 引导互粉",
+            "tier": "block",
+            "credit": 20,
+            "status": "pass",
+            "detail": "无诱导话术",
+            "hits": []
+          },
+          {
+            "id": "TT-09",
+            "name": "图文不符 / 相关性差",
+            "tier": "block",
+            "credit": 10,
+            "status": "n/a",
+            "detail": "本篇无数据图锚点（只有信息图/新闻图），本条不适用",
+            "hits": []
+          },
+          {
+            "id": "TT-10",
+            "name": "格式低质",
+            "tier": "rewrite",
+            "credit": 10,
+            "status": "pass",
+            "detail": "26 段，无乱码与重复段",
+            "hits": []
+          },
+          {
+            "id": "TT-11",
+            "name": "失实表述（含 AI 生成未标识）",
+            "tier": "block",
+            "credit": 10,
+            "status": "pass",
+            "detail": "正文含 AI 标识",
+            "hits": []
+          },
+          {
+            "id": "TT-12",
+            "name": "违规声明头条首发",
+            "tier": "pass",
+            "credit": 5,
+            "status": "pass",
+            "detail": "单平台（仅头条号）：72 小时内仅在头条发布客观成立",
+            "hits": []
+          },
+          {
+            "id": "TT-13",
+            "name": "无资质发布专业领域内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无时政类表述",
+            "hits": []
+          },
+          {
+            "id": "TT-14",
+            "name": "低质 AIGC（账号级处置）",
+            "tier": "warn",
+            "credit": 0,
+            "status": "not_judged",
+            "detail": "批量级判据（需 ≥5 篇可比样本），出口单篇不判；由发布前 verify_compliance 与每日层负责",
+            "hits": []
+          }
+        ]
+      },
+      "sources_used": [
+        "football-data.org/v4 (赛果)"
+      ],
+      "source_post": "",
+      "originality_note": "",
+      "content_type": "战术榜单",
+      "topic_category": "战报比分",
+      "column_id": "tactics-board",
+      "column_name": "战术黑板",
+      "batch_name": "午间",
+      "is_prediction": false,
+      "prediction_basis": 0,
+      "prediction_basis_items": [],
+      "is_recap": true,
+      "supply_layer": "二级·突发",
+      "title_elements": {
+        "numbers": [
+          "比分"
+        ],
+        "contrasts": [
+          "比分对照"
+        ],
+        "proper_nouns": [
+          "巴萨",
+          "西甲"
+        ],
+        "has_number": true,
+        "has_contrast": true,
+        "has_proper": true,
+        "count": 3
+      },
+      "title_gate": {
+        "question_ending": false,
+        "fallback": "",
+        "anchor_kinds": [
+          "半场比分后"
+        ],
+        "anchor_repick": false,
+        "score": 92,
+        "pass": true,
+        "reasons": [
+          "过程锚点：半场比分后",
+          "缺冲突/反差动作"
+        ],
+        "quota": {
+          "limit": 2,
+          "used": 0,
+          "exhausted": false
+        }
+      },
+      "content_stats": {
+        "chars": 1684,
+        "han_len": 1184,
+        "paragraphs": 15,
+        "headings": 5,
+        "bullets": 0,
+        "quotes": 12,
+        "tags": [],
+        "cta": false,
+        "images": 3,
+        "degraded": []
+      },
+      "recap_match_id": "564749",
+      "performance": {
+        "reads": 0,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "retention_rate": 0.0,
+        "impressions": 2822,
+        "follower_reads": 0,
+        "click_rate": 0.0
+      },
+      "platform_id": "7711214372214866466"
+    },
+    {
+      "index": 2,
+      "title": "宋凯把开大脚摆上台面，王钰栋 vs 中国足协成镜子",
+      "path": "/home/runner/work/_temp/output/2026-11-23/article-2-宋凯把开大脚摆上-7f3563.md",
+      "slug": "宋凯把开大脚摆上-7f3563",
+      "tags": [
+        "Wang Yudong",
+        "Zhejiang FC",
+        "Chinese Super League",
+        "China national team",
+        "birthday"
+      ],
+      "keywords": [
+        "Wang Yudong",
+        "Zhejiang FC",
+        "Chinese Super League",
+        "China national team",
+        "birthday"
+      ],
+      "images": [
+        "/home/runner/work/_temp/output/2026-11-23/images/article-2-img-001.jpg",
+        "/home/runner/work/_temp/output/2026-11-23/images/article-2-img-002.jpg",
+        "/home/runner/work/_temp/output/2026-11-23/images/article-2-img-003.jpg"
+      ],
+      "image_anchors": [],
+      "image_cards": [
+        {
+          "file": "article-2-img-001.jpg",
+          "variant": "title",
+          "theme": "navy"
+        },
+        {
+          "file": "article-2-img-002.jpg",
+          "variant": "points",
+          "theme": "navy"
+        },
+        {
+          "file": "article-2-img-003.jpg",
+          "variant": "numbers",
+          "theme": "navy"
+        }
+      ],
+      "image_shortfall": null,
+      "image_provenance": [
+        {
+          "file": "article-2-img-001.jpg",
+          "kind": "card:title",
+          "url": "",
+          "origin": {},
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "file": "article-2-img-002.jpg",
+          "kind": "card:points",
+          "url": "",
+          "origin": {},
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "file": "article-2-img-003.jpg",
+          "kind": "card:numbers",
+          "url": "",
+          "origin": {},
+          "width": 1200,
+          "height": 675
+        }
+      ],
+      "_gate": {
+        "fact": {
+          "mode": "v2",
+          "judged": false,
+          "contradictions": [],
+          "suspicious": [],
+          "missing": [
+            "事实卡为空"
+          ],
+          "coverage": 0.0,
+          "legacy_issues": [],
+          "subject": "没想到宋凯把开大脚摆上台面，20岁王钰栋成镜子",
+          "legacy_conflicts": []
+        }
+      },
+      "_title_score": {
+        "score": 77,
+        "ok": true,
+        "reasons": [
+          "无过程锚点(建议写第几分钟/连进几球/谁被换下)",
+          "缺冲突/反差动作",
+          "R11数据:标题 25 字落在 21-30 回测最优区间"
+        ],
+        "judged": true
+      },
+      "_anti_copy": {
+        "ok": false,
+        "issues": [
+          "与源文连续重合 13 字（>12，疑似洗稿）"
+        ]
+      },
+      "_fidelity": {
+        "ok": true,
+        "issues": []
+      },
+      "_interaction": null,
+      "_consistency": null,
+      "_compliance": {
+        "drop": false,
+        "blocked_by": [],
+        "risk_score": 0,
+        "judged": 9,
+        "total": 14,
+        "verdicts": [
+          {
+            "id": "TT-01",
+            "name": "违反法律法规和相关政策",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无博彩话术、合规未熔断",
+            "hits": []
+          },
+          {
+            "id": "TT-02",
+            "name": "发布谣言或不实内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "not_judged",
+            "detail": "闸门判 judged=False（空事实卡，未判定 ≠ 通过）",
+            "hits": []
+          },
+          {
+            "id": "TT-03",
+            "name": "旧闻新发 / 旧闻翻炒 / 发布已过时效内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "not_judged",
+            "detail": "无 publish_by / source_age_hours 证据；素材侧由 hot_sources 36h 闸门覆盖",
+            "hits": []
+          },
+          {
+            "id": "TT-04",
+            "name": "标题党（严重 70 / 一般 20 / 轻微 10）",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无耸动词、无传闻断言（未覆盖：「标题与内容原意有偏差」这一子类没有判据（需要标题↔正文语义比对）。 当前只覆盖…）",
+            "hits": []
+          },
+          {
+            "id": "TT-05",
+            "name": "内容中关键信息与事实不符",
+            "tier": "block",
+            "credit": 20,
+            "status": "not_judged",
+            "detail": "闸门判 judged=False（空事实卡，未判定 ≠ 通过）",
+            "hits": []
+          },
+          {
+            "id": "TT-06",
+            "name": "抄袭侵权（洗稿 / 搬运 / 整合汇编）",
+            "tier": "rewrite",
+            "credit": 20,
+            "status": "pass",
+            "detail": "轻度相似（13 字 / 1%），只记分：与源文连续重合 13 字（>12，疑似洗稿）",
+            "hits": []
+          },
+          {
+            "id": "TT-07",
+            "name": "诱导交互",
+            "tier": "block",
+            "credit": 20,
+            "status": "pass",
+            "detail": "无诱导话术",
+            "hits": []
+          },
+          {
+            "id": "TT-08",
+            "name": "违规涨粉 / 引导互粉",
+            "tier": "block",
+            "credit": 20,
+            "status": "pass",
+            "detail": "无诱导话术",
+            "hits": []
+          },
+          {
+            "id": "TT-09",
+            "name": "图文不符 / 相关性差",
+            "tier": "block",
+            "credit": 10,
+            "status": "n/a",
+            "detail": "本篇无数据图锚点（只有信息图/新闻图），本条不适用",
+            "hits": []
+          },
+          {
+            "id": "TT-10",
+            "name": "格式低质",
+            "tier": "rewrite",
+            "credit": 10,
+            "status": "pass",
+            "detail": "26 段，无乱码与重复段",
+            "hits": []
+          },
+          {
+            "id": "TT-11",
+            "name": "失实表述（含 AI 生成未标识）",
+            "tier": "block",
+            "credit": 10,
+            "status": "pass",
+            "detail": "正文含 AI 标识",
+            "hits": []
+          },
+          {
+            "id": "TT-12",
+            "name": "违规声明头条首发",
+            "tier": "pass",
+            "credit": 5,
+            "status": "pass",
+            "detail": "单平台（仅头条号）：72 小时内仅在头条发布客观成立",
+            "hits": []
+          },
+          {
+            "id": "TT-13",
+            "name": "无资质发布专业领域内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无时政类表述",
+            "hits": []
+          },
+          {
+            "id": "TT-14",
+            "name": "低质 AIGC（账号级处置）",
+            "tier": "warn",
+            "credit": 0,
+            "status": "not_judged",
+            "detail": "批量级判据（需 ≥5 篇可比样本），出口单篇不判；由发布前 verify_compliance 与每日层负责",
+            "hits": []
+          }
+        ]
+      },
+      "sources_used": [
+        "直播吧 zhibo8.cc"
+      ],
+      "source_post": "",
+      "originality_note": "",
+      "content_type": "热点球评",
+      "topic_category": "中国足球",
+      "column_id": "re-dian-su-ping",
+      "column_name": "热点速评",
+      "batch_name": "午间",
+      "is_prediction": false,
+      "prediction_basis": 0,
+      "prediction_basis_items": [],
+      "is_recap": false,
+      "supply_layer": "二级·突发",
+      "title_elements": {
+        "numbers": [],
+        "contrasts": [
+          "明示对比"
+        ],
+        "proper_nouns": [
+          "国足"
+        ],
+        "has_number": false,
+        "has_contrast": true,
+        "has_proper": true,
+        "count": 2
+      },
+      "title_gate": {
+        "question_ending": false,
+        "fallback": "",
+        "anchor_kinds": [],
+        "anchor_repick": false,
+        "score": 77,
+        "pass": true,
+        "reasons": [
+          "无过程锚点(建议写第几分钟/连进几球/谁被换下)",
+          "缺冲突/反差动作"
+        ],
+        "quota": {
+          "limit": 2,
+          "used": 0,
+          "exhausted": false
+        }
+      },
+      "content_stats": {
+        "chars": 1221,
+        "han_len": 828,
+        "paragraphs": 16,
+        "headings": 2,
+        "bullets": 0,
+        "quotes": 7,
+        "tags": [],
+        "cta": true,
+        "images": 3,
+        "degraded": []
+      },
+      "performance": {
+        "reads": 10,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "retention_rate": 0.1823,
+        "impressions": 3002,
+        "follower_reads": 0,
+        "click_rate": 0.0
+      },
+      "platform_id": "7711214667636490752"
+    },
+    {
+      "index": 2,
+      "title": "巴萨0-2到3-2，36分领跑竟靠第66分钟反转",
+      "path": "/home/runner/work/_temp/output/2026-11-23/article-2-巴萨02到323-177d75.md",
+      "slug": "巴萨02到323-177d75",
+      "tags": [
+        "Barcelona",
+        "Villarreal",
+        "La Liga",
+        "Lamine Yamal",
+        "Fermin",
+        "Primera Division",
+        "3-2",
+        "Camp Nou"
+      ],
+      "keywords": [
+        "Barcelona",
+        "Villarreal",
+        "La Liga",
+        "Lamine Yamal",
+        "Fermin",
+        "Primera Division",
+        "3-2",
+        "Camp Nou"
+      ],
+      "images": [
+        "/home/runner/work/_temp/output/2026-11-23/images/article-2-img-001.jpg",
+        "/home/runner/work/_temp/output/2026-11-23/images/article-2-img-002.jpg",
+        "/home/runner/work/_temp/output/2026-11-23/images/article-2-img-003.jpg"
+      ],
+      "image_anchors": [
+        {
+          "file": "article-2-img-001.jpg",
+          "kind": "chart:goals",
+          "anchor": {
+            "kind": "goals",
+            "entities": [
+              "巴萨",
+              "比利亚雷亚尔"
+            ],
+            "numbers": [
+              "3",
+              "2"
+            ],
+            "source": "直播吧战报进球事件",
+            "probe": "巴萨3-2比利亚雷亚尔"
+          },
+          "confidence": "high"
+        }
+      ],
+      "image_cards": [],
+      "image_shortfall": null,
+      "image_provenance": [
+        {
+          "file": "article-2-img-001.jpg",
+          "kind": "chart:goals",
+          "url": "",
+          "origin": {},
+          "width": 1200,
+          "height": 800
+        },
+        {
+          "file": "article-2-img-002.jpg",
+          "kind": "wikimedia",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Ciutat_Esportiva_del_Villarreal_CF.jpg/1280px-Ciutat_Esportiva_del_Villarreal_CF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "origin": {
+            "article_url": "",
+            "query": "Villarreal CF",
+            "alt": "Entrenamiento en la Ciudad Deportiva del Villarreal CF"
+          },
+          "width": 1200,
+          "height": 900
+        },
+        {
+          "file": "article-2-img-003.jpg",
+          "kind": "wikimedia",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Villarreal_warmup%2C_Wigan_Athletic_v_Villarreal_CF%2C_7_August_2011.jpg/1280px-Villarreal_warmup%2C_Wigan_Athletic_v_Villarreal_CF%2C_7_August_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "origin": {
+            "article_url": "",
+            "query": "Villarreal CF",
+            "alt": "Players of Villarreal CF coming off the pitch at JJB Stadium"
+          },
+          "width": 1200,
+          "height": 867
+        }
+      ],
+      "_gate": {
+        "fact": {
+          "mode": "v2",
+          "judged": true,
+          "contradictions": [],
+          "suspicious": [
+            "比利亚雷亚尔 进球写作 3（事实 2），单侧归因疑为历史数据",
+            "无法归因的比分 1-0（事实 3-2）",
+            "无法归因的比分 2-0（事实 3-2）",
+            "无法归因的比分 0-2（事实 3-2）",
+            "巴萨 失球写作 2（事实 3），单侧归因疑为历史数据",
+            "无法归因的比分 1-2（事实 3-2）",
+            "无法归因的比分 2-2（事实 3-2）",
+            "巴萨 失球写作 2（事实 3），单侧归因疑为历史数据",
+            "巴萨 失球写作 2（事实 3），单侧归因疑为历史数据",
+            "巴萨 失球写作 2（事实 3），单侧归因疑为历史数据",
+            "巴萨 失球写作 2（事实 3），单侧归因疑为历史数据",
+            "巴萨 进球写作 0（事实 3），单侧归因疑为历史数据",
+            "巴萨 进球写作 0（事实 3），单侧归因疑为历史数据"
+          ],
+          "missing": [],
+          "coverage": 1.0,
+          "legacy_issues": [],
+          "subject": "比利亚雷亚尔怀念马塞利诺",
+          "legacy_conflicts": []
+        }
+      },
+      "_title_score": {
+        "score": 100,
+        "ok": true,
+        "reasons": [
+          "过程锚点：第N分钟、积分/分差",
+          "R11数据:标题含悬念词「反转」，回测点击率 +87%",
+          "R11数据:标题 24 字落在 21-30 回测最优区间"
+        ],
+        "judged": true
+      },
+      "_anti_copy": {
+        "ok": false,
+        "issues": [
+          "与源文连续重合 16 字（>12，疑似洗稿）",
+          "事实点数少于最强源文（35 < 85）"
+        ]
+      },
+      "_fidelity": {
+        "ok": false,
+        "issues": [
+          "缺少球员: 月最佳"
+        ]
+      },
+      "_interaction": null,
+      "_consistency": null,
+      "_compliance": {
+        "drop": false,
+        "blocked_by": [],
+        "risk_score": 0,
+        "judged": 11,
+        "total": 14,
+        "verdicts": [
+          {
+            "id": "TT-01",
+            "name": "违反法律法规和相关政策",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无博彩话术、合规未熔断",
+            "hits": []
+          },
+          {
+            "id": "TT-02",
+            "name": "发布谣言或不实内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无事实矛盾（覆盖率 1.0）",
+            "hits": []
+          },
+          {
+            "id": "TT-03",
+            "name": "旧闻新发 / 旧闻翻炒 / 发布已过时效内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "not_judged",
+            "detail": "无 publish_by / source_age_hours 证据；素材侧由 hot_sources 36h 闸门覆盖",
+            "hits": []
+          },
+          {
+            "id": "TT-04",
+            "name": "标题党（严重 70 / 一般 20 / 轻微 10）",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无耸动词、无传闻断言（未覆盖：「标题与内容原意有偏差」这一子类没有判据（需要标题↔正文语义比对）。 当前只覆盖…）",
+            "hits": []
+          },
+          {
+            "id": "TT-05",
+            "name": "内容中关键信息与事实不符",
+            "tier": "block",
+            "credit": 20,
+            "status": "pass",
+            "detail": "无事实矛盾（覆盖率 1.0）",
+            "hits": []
+          },
+          {
+            "id": "TT-06",
+            "name": "抄袭侵权（洗稿 / 搬运 / 整合汇编）",
+            "tier": "rewrite",
+            "credit": 20,
+            "status": "pass",
+            "detail": "轻度相似（16 字 / 4%），只记分：与源文连续重合 16 字（>12，疑似洗稿）；事实点数少于最强源文（35 < 85）",
+            "hits": []
+          },
+          {
+            "id": "TT-07",
+            "name": "诱导交互",
+            "tier": "block",
+            "credit": 20,
+            "status": "pass",
+            "detail": "无诱导话术",
+            "hits": []
+          },
+          {
+            "id": "TT-08",
+            "name": "违规涨粉 / 引导互粉",
+            "tier": "block",
+            "credit": 20,
+            "status": "pass",
+            "detail": "无诱导话术",
+            "hits": []
+          },
+          {
+            "id": "TT-09",
+            "name": "图文不符 / 相关性差",
+            "tier": "block",
+            "credit": 10,
+            "status": "n/a",
+            "detail": "本篇无数据图锚点（只有信息图/新闻图），本条不适用",
+            "hits": []
+          },
+          {
+            "id": "TT-10",
+            "name": "格式低质",
+            "tier": "rewrite",
+            "credit": 10,
+            "status": "pass",
+            "detail": "48 段，无乱码与重复段",
+            "hits": []
+          },
+          {
+            "id": "TT-11",
+            "name": "失实表述（含 AI 生成未标识）",
+            "tier": "block",
+            "credit": 10,
+            "status": "pass",
+            "detail": "正文含 AI 标识",
+            "hits": []
+          },
+          {
+            "id": "TT-12",
+            "name": "违规声明头条首发",
+            "tier": "pass",
+            "credit": 5,
+            "status": "pass",
+            "detail": "单平台（仅头条号）：72 小时内仅在头条发布客观成立",
+            "hits": []
+          },
+          {
+            "id": "TT-13",
+            "name": "无资质发布专业领域内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无时政类表述",
+            "hits": []
+          },
+          {
+            "id": "TT-14",
+            "name": "低质 AIGC（账号级处置）",
+            "tier": "warn",
+            "credit": 0,
+            "status": "not_judged",
+            "detail": "批量级判据（需 ≥5 篇可比样本），出口单篇不判；由发布前 verify_compliance 与每日层负责",
+            "hits": []
+          }
+        ]
+      },
+      "sources_used": [
+        "直播吧 zhibo8.cc"
+      ],
+      "source_post": "",
+      "originality_note": "",
+      "content_type": "热点球评",
+      "topic_category": "战报比分",
+      "column_id": "hot-take",
+      "column_name": "老六辣评",
+      "batch_name": "晚间",
+      "is_prediction": false,
+      "prediction_basis": 0,
+      "prediction_basis_items": [],
+      "is_recap": false,
+      "supply_layer": "二级·突发",
+      "title_elements": {
+        "numbers": [
+          "比分",
+          "序次",
+          "度量"
+        ],
+        "contrasts": [
+          "比分对照",
+          "反差"
+        ],
+        "proper_nouns": [
+          "巴萨"
+        ],
+        "has_number": true,
+        "has_contrast": true,
+        "has_proper": true,
+        "count": 3
+      },
+      "title_gate": {
+        "question_ending": false,
+        "fallback": "",
+        "anchor_kinds": [
+          "第N分钟",
+          "积分/分差"
+        ],
+        "anchor_repick": false,
+        "score": 100,
+        "pass": true,
+        "reasons": [
+          "过程锚点：第N分钟、积分/分差",
+          "R11数据:标题含悬念词「反转」，回测点击率 +87%"
+        ],
+        "quota": {
+          "limit": 2,
+          "used": 0,
+          "exhausted": false
+        }
+      },
+      "content_stats": {
+        "chars": 1710,
+        "han_len": 1093,
+        "paragraphs": 37,
+        "headings": 3,
+        "bullets": 0,
+        "quotes": 6,
+        "tags": [],
+        "cta": true,
+        "images": 3,
+        "degraded": []
+      },
+      "hot_event_key": "比利亚雷亚尔#coach",
+      "hot_rank": 11,
+      "hot_source": "dongqiudi",
+      "hot_channel": "media",
+      "performance": {
+        "reads": 2,
+        "comments": 1,
+        "likes": 1,
+        "shares": 0,
+        "retention_rate": 0.3333,
+        "impressions": 2897,
+        "follower_reads": 0,
+        "click_rate": 0.0
+      },
+      "platform_id": "7711305748793344553"
     }
   ],
   "topics": [
     {
-      "title": "裁判分析员：费尔明将被处以两场禁赛",
-      "angle": "热点事件「裁判分析员：费尔明将被处以两场禁赛」，从球迷情绪与争议点切入",
+      "title": "比利亚雷亚尔怀念马塞利诺",
+      "angle": "热点事件「比利亚雷亚尔怀念马塞利诺」，从球迷情绪与争议点切入",
       "keywords": [],
       "keywords_cn": [
-        "裁判分析员：费尔明将被处以两场禁赛",
-        "费尔明·洛佩斯",
-        "拉科鲁尼亚",
-        "马德里竞技"
+        "比利亚雷亚尔怀念马塞利诺"
       ],
       "content_type": "热点球评",
       "score": 100,
       "controversy_level": "high",
       "why_pick": "媒体头条（dongqiudi）",
       "_supply_layer": "二级·突发",
-      "_hot_event_key": "拉科鲁尼亚|费尔明·洛佩斯|马德里竞技#ban",
-      "_hot_rank": 9,
+      "_hot_event_key": "比利亚雷亚尔#coach",
+      "_hot_rank": 11,
       "_hot_source": "dongqiudi",
       "_hot_channel": "media",
       "_hot_providers": [
         "dongqiudi"
       ],
       "_hot_support": [
-        "裁判分析员：费尔明将被处以两场禁赛，将缺战拉科和马竞西甲2 评"
+        "比利亚雷亚尔怀念马塞利诺，伊尼戈-佩雷斯执教数据下滑足球"
       ],
       "_hot_support_raw": [
         {
-          "title": "裁判分析员：费尔明将被处以两场禁赛，将缺战拉科和马竞西甲2 评",
-          "url": "https://www.dongqiudi.com/articles/6685400.html",
+          "title": "比利亚雷亚尔怀念马塞利诺，伊尼戈-佩雷斯执教数据下滑足球",
+          "url": "https://www.dongqiudi.com/articles/6686725.html",
           "source": "dongqiudi"
         }
       ]
     },
     {
-      "title": "约罗开场染红，曼联0-4利物浦九轮不胜",
-      "angle": "波切蒂诺首秀就被红牌和4球惨败砸懵，别再拿换帅当万能药。老球迷都懂，烂摊子不是一张新名片就能擦干净。",
+      "title": "100万欧斯坦丘离队，英博下季竟藏两重变数",
+      "angle": "不炒正在转会，只复盘斯坦丘离队后的账：约100万欧收入含中超夺冠奖金，本土球员竞争力也存变数。老六要说的是，钱和更衣室账一起算，才看懂球队下赛季的坎。",
       "keywords": [
-        "Leny Yoro",
-        "Manchester United",
-        "Liverpool",
-        "Pochettino"
+        "Stanciu",
+        "Dalian Yingbo",
+        "1 million euros",
+        "CSL title bonus"
       ],
       "keywords_cn": [
-        "约罗开场染红",
-        "曼联0-4利物浦",
-        "九轮不胜",
-        "波切蒂诺首秀"
+        "斯坦丘",
+        "大连英博",
+        "100万欧",
+        "中超夺冠奖金",
+        "本土球员变数"
       ],
-      "content_type": "热点球评",
-      "score": 96,
-      "controversy_level": "high",
-      "target_emotion": "愤怒",
+      "content_type": "数据对比",
+      "score": 88,
+      "controversy_level": "medium",
+      "target_emotion": "好奇",
       "resonance_angle": "名帅名宿沉浮",
       "series_id": "无",
-      "why_pick": "红牌加惨败，首秀过程够炸",
-      "_category": "战报比分",
-      "_column_id": "chen-du-kuai-xun",
-      "_column_name": "晨读快讯",
+      "why_pick": "薪资奖金可核对，转会后账本新",
+      "_category": "转会官宣",
+      "_column_id": "world-cup-daily",
+      "_column_name": "世界杯日报",
       "_column_icon": "📰",
-      "_writing_style": "群聊播报体",
-      "_style_detail": "每条消息3-5句，格式为【事件概述】+一句话老六辣评。短句、快节奏、有信息量但不啰嗦。像一个人肉RSS但有态度。禁止长篇大论，每条独立成块。",
+      "_writing_style": "快讯集锦体",
+      "_style_detail": "像在看赛后集锦的文字版。按比赛分块，每块2-3句话+一个记忆点。快节奏有信息量有观点。开头一句话总结今天世界杯的主旋律。非世界杯期间可改为当日俱乐部比赛集锦。",
       "_word_count_range": [
-        300,
-        500
+        400,
+        600
       ],
       "_interaction_type": "prediction_poll",
-      "_interaction_guidance": "文末把判断抛给读者：'你觉得XX这笔转会能成吗？'，自己先给判断，再说理由。",
-      "_topic_domain": "足球快讯",
-      "_topic_guidance": "3-5条最新足球短消息加一句话辣评。可以是一条比赛结果+一条转会动态+一条花边/争议新闻。像微信群里的足球老哥早上发的第一条消息。每条独立成块，短句快节奏。",
-      "_data_source_hint": "match_preferred",
-      "_batch_name": "晨读",
-      "_batch_time": "08:00",
-      "_reader_scenario": "通勤/早咖啡，需要快速了解发生了什么",
-      "_overall_tone": "轻快、信息密度高、适合碎片化阅读",
+      "_interaction_guidance": "文末预测明天比赛：'明天XX对XX，你觉得谁能赢？评论区说说你的判断，我先来——…'",
+      "_topic_domain": "世界杯日报",
+      "_topic_guidance": "当天世界杯比赛的高光时刻、冷门结果、名场面汇总。像赛后集锦的文字版，给下班没看球的读者补课。覆盖当天世界杯关键节点，每场2-3句话抓重点，开头一句话总结今天的'主旋律'。",
+      "_data_source_hint": "gzh_only",
+      "_batch_name": "晚间",
+      "_batch_time": "18:00",
+      "_reader_scenario": "下班通勤/晚饭后刷手机，需要爽感和谈资",
+      "_overall_tone": "有观点、有情绪、适合截图转发和评论区讨论",
       "_rank_id": "topic-0"
     },
     {
-      "title": "半场2-0压住曼联，利物浦把英超打成4-0",
-      "content_type": "战术榜单",
-      "_supply_layer": "二级·突发",
-      "_is_recap": true
+      "title": "布拉迪斯拉发 vs 皇家贝蒂斯，欧冠门将算盘更精",
+      "content_type": "数据对比",
+      "_is_fixture": true
     }
   ],
   "data_sources": {},
@@ -682,37 +1652,37 @@
       "2026-11-10",
       "2026-11-23"
     ],
-    "n": 79,
-    "batch_n": 2,
+    "n": 82,
+    "batch_n": 1,
     "ok": false,
     "table": {
       "转会官宣": {
         "count": 17,
-        "pct": 21.5,
+        "pct": 20.7,
         "target": 30.0,
         "over": false
       },
       "中国足球": {
-        "count": 12,
-        "pct": 15.2,
+        "count": 13,
+        "pct": 15.9,
         "target": 25.0,
         "over": false
       },
       "冲突舆情": {
         "count": 1,
-        "pct": 1.3,
+        "pct": 1.2,
         "target": 20.0,
         "over": false
       },
       "未分类": {
         "count": 26,
-        "pct": 32.9,
+        "pct": 31.7,
         "target": 15.0,
         "over": true
       },
       "战报比分": {
-        "count": 23,
-        "pct": 29.1,
+        "count": 25,
+        "pct": 30.5,
         "target": 10.0,
         "over": true
       }
@@ -721,15 +1691,15 @@
   "mix_overshoot": [
     {
       "type": "战报比分",
-      "actual": 29.1,
+      "actual": 30.5,
       "target": 10.0,
-      "delta": 19.1
+      "delta": 20.5
     },
     {
       "type": "未分类",
-      "actual": 32.9,
+      "actual": 31.7,
       "target": 15.0,
-      "delta": 17.9
+      "delta": 16.7
     }
   ],
   "image_floor": {
@@ -737,16 +1707,40 @@
     "min_per_article": 3,
     "articles_below": 0
   },
+  "compliance_dropped": [
+    {
+      "index": 1,
+      "title": "布拉迪斯拉发 vs 皇家贝蒂斯，欧冠门将算盘更精",
+      "blocked_by": [
+        "TT-03"
+      ],
+      "risk_score": 70,
+      "verdicts": [
+        {
+          "id": "TT-03",
+          "name": "旧闻新发 / 旧闻翻炒 / 发布已过时效内容",
+          "tier": "block",
+          "credit": 70,
+          "status": "fail",
+          "detail": "正文出现 2 处未来日期，晚于成稿日 2026-11-23",
+          "hits": [
+            "2026-11-25",
+            "2026-11-25"
+          ]
+        }
+      ]
+    }
+  ],
   "supply_layers": {
     "total": 2,
     "counts": {
-      "一级·确定性": 0,
-      "二级·突发": 2,
+      "一级·确定性": 1,
+      "二级·突发": 1,
       "三级·软性": 0
     },
     "ratios": {
-      "一级·确定性": 0.0,
-      "二级·突发": 100.0,
+      "一级·确定性": 50.0,
+      "二级·突发": 50.0,
       "三级·软性": 0.0
     },
     "targets": {
@@ -755,8 +1749,8 @@
       "三级·软性": 20.0
     },
     "deviations": {
-      "一级·确定性": -30.0,
-      "二级·突发": 50.0,
+      "一级·确定性": 20.0,
+      "二级·突发": 0.0,
       "三级·软性": -20.0
     },
     "unclassified": 0,
@@ -771,34 +1765,46 @@
   },
   "degrade_events": [
     {
-      "环节": "战报标题含比分",
-      "原因": "「半场2-0压住曼联，利物浦把英超打成4-」",
-      "处置": "兜底放行，但记入待复盘（R11 口径：比分式标题 CTR 0.49%）",
+      "环节": "反洗稿记分",
+      "原因": "与源文连续重合 16 字（>12，疑似洗稿）；事实点数少于最强源文（35 < 85）",
+      "处置": "不阻断发布，已记入 metadata 的 _anti_copy（v2 只记分）",
+      "数量": 1
+    },
+    {
+      "环节": "配图补齐",
+      "原因": "真实图源只拿到 2 张",
+      "处置": "用 1 张原创信息图补到 3 张",
+      "数量": 1
+    },
+    {
+      "环节": "合规审核",
+      "原因": "TT-03(70分)",
+      "处置": "丢弃该篇成稿，不停整批",
       "数量": 1
     }
   ],
   "type": "match_analysis",
   "quota": {
-    "batch": "morning",
+    "batch": "evening",
     "max_articles": 2,
     "uplifted": false,
     "reason": null,
     "requested_reason": null,
     "normal_max": 2,
-    "uplift_max": 3,
+    "uplift_max": 2,
     "weekly_limit": 2,
     "weekly_used": 0,
-    "detail": "常态 2 篇",
+    "detail": "常态 2 篇（该批次不加发）",
     "source": "策略手册 第五章 / 完善计划 12.1"
   },
   "ranker_mode": "rule",
   "hot_topics": [
     {
-      "title": "裁判分析员：费尔明将被处以两场禁赛",
-      "rank": 9,
+      "title": "比利亚雷亚尔怀念马塞利诺",
+      "rank": 11,
       "source": "dongqiudi",
       "channel": "media",
-      "event_key": "拉科鲁尼亚|费尔明·洛佩斯|马德里竞技#ban"
+      "event_key": "比利亚雷亚尔#coach"
     }
   ],
   "batch_mix": {
@@ -810,28 +1816,36 @@
       {
         "slot": "main",
         "type": "热点球评",
-        "title": "裁判分析员：费尔明将被处以两场禁赛"
+        "title": "比利亚雷亚尔怀念马塞利诺"
       },
       {
         "slot": "data",
-        "type": "热点球评",
-        "title": "约罗开场染红，曼联0-4利物浦九轮不胜"
+        "type": "数据对比",
+        "title": "100万欧斯坦丘离队，英博下季竟藏两重变数"
       }
     ],
-    "degraded": [
-      "data 槽用次优类型补位"
+    "degraded": [],
+    "skipped": [
+      {
+        "type": "热点球评",
+        "title": "600场王燊超补办仪式，海港亚冠没想到先稳人心"
+      }
     ],
-    "skipped": [],
-    "day_counts": {},
+    "day_counts": {
+      "战术榜单": 2,
+      "热点球评": 2
+    },
     "selected": 2,
     "requested": 2
   },
   "batches_generated": [
-    "morning"
+    "evening"
   ],
-  "last_batch": "morning",
-  "last_updated": "2026-11-23 08:09:20",
+  "last_batch": "evening",
+  "last_updated": "2026-11-23 18:05:37",
   "batches_completed": [
-    "morning"
+    "morning",
+    "noon",
+    "evening"
   ]
 }
