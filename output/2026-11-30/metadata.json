@@ -285,7 +285,17 @@
         "images": 3,
         "degraded": []
       },
-      "recap_match_id": "565872"
+      "recap_match_id": "565872",
+      "performance": {
+        "reads": 1,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 917,
+        "follower_reads": 0,
+        "click_rate": 0.0
+      },
+      "platform_id": "7713749119847694858"
     },
     {
       "index": 2,
@@ -617,7 +627,17 @@
         "cta": true,
         "images": 3,
         "degraded": []
-      }
+      },
+      "performance": {
+        "reads": 5,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 1118,
+        "follower_reads": 0,
+        "click_rate": 0.0
+      },
+      "platform_id": "7713749413885248051"
     },
     {
       "index": 1,
@@ -894,7 +914,17 @@
         "images": 3,
         "degraded": []
       },
-      "recap_match_id": "559615"
+      "recap_match_id": "559615",
+      "performance": {
+        "reads": 19,
+        "comments": 1,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 1121,
+        "follower_reads": 0,
+        "click_rate": 0.02
+      },
+      "platform_id": "7713812386959950362"
     },
     {
       "index": 2,
@@ -1213,7 +1243,17 @@
         "cta": true,
         "images": 3,
         "degraded": []
-      }
+      },
+      "performance": {
+        "reads": 1,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 705,
+        "follower_reads": 0,
+        "click_rate": 0.0
+      },
+      "platform_id": "7713812672550060594"
     },
     {
       "index": 1,
@@ -1500,7 +1540,17 @@
         "cta": true,
         "images": 3,
         "degraded": []
-      }
+      },
+      "performance": {
+        "reads": 1,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 420,
+        "follower_reads": 0,
+        "click_rate": 0.0
+      },
+      "platform_id": "7713905008705667624"
     },
     {
       "index": 2,
@@ -1801,7 +1851,17 @@
         "cta": true,
         "images": 3,
         "degraded": []
-      }
+      },
+      "performance": {
+        "reads": 18,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 710,
+        "follower_reads": 0,
+        "click_rate": 0.03
+      },
+      "platform_id": "7713905310242505231"
     }
   ],
   "topics": [
