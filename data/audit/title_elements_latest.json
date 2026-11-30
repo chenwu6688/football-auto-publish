@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-23 23:01",
+  "generated_at": "2026-11-30 14:45",
   "min_elements": 2,
   "require_proper": true,
   "ok": false,
@@ -18,7 +18,7 @@
       "ok": false,
       "skipped": false,
       "verdict": {
-        "ours_pass_rate": 0.75,
+        "ours_pass_rate": 0.78,
         "peers_pass_rate": 0.71,
         "monotonic": true,
         "peer_top_pass": "8/10",
@@ -28,12 +28,12 @@
       },
       "coverage": {
         "ours": {
-          "n": 174,
-          "number": 58.0,
-          "contrast": 64.4,
-          "proper": 89.7,
-          "all_three": 33.9,
-          "pass_rate": 74.7,
+          "n": 210,
+          "number": 59.5,
+          "contrast": 70.0,
+          "proper": 90.5,
+          "all_three": 38.6,
+          "pass_rate": 78.1,
           "median_count": 2.0
         },
         "peers": {
@@ -47,7 +47,7 @@
         }
       },
       "detail": [
-        "我方 174 篇：通过 0.75，通过组中位 10.0 / 被拦组中位 3.0（单调 ✅）",
+        "我方 210 篇：通过 0.78，通过组中位 10.0 / 被拦组中位 3.0（单调 ✅）",
         "头部 181 条：通过 0.71（≥ 我方 ❌），TOP10 通过 8/10（≥70% ✅）",
         "我方压力带 20%~85%：✅"
       ]
@@ -83,17 +83,17 @@
       "advisory": true,
       "skipped": false,
       "coverage": {
-        "n": 43,
-        "number": 62.8,
-        "contrast": 93.0,
-        "proper": 95.3,
-        "all_three": 51.2,
-        "pass_rate": 95.3,
-        "median_count": 3
+        "n": 40,
+        "number": 70.0,
+        "contrast": 97.5,
+        "proper": 92.5,
+        "all_three": 62.5,
+        "pass_rate": 92.5,
+        "median_count": 3.0
       },
       "detail": [
-        "成稿 43 条：数字 62.8% / 对比 93.0% / 专名 95.3% / 三项全过 51.2%",
-        "达下限通过率 95.3%（上不设目标：这是存量+新管线混合值，只看趋势）"
+        "成稿 40 条：数字 70.0% / 对比 97.5% / 专名 92.5% / 三项全过 62.5%",
+        "达下限通过率 92.5%（上不设目标：这是存量+新管线混合值，只看趋势）"
       ]
     }
   ],
