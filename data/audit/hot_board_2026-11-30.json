@@ -1,7 +1,7 @@
 {
   "version": 1,
   "date": "2026-11-30",
-  "generated_at": "2026-11-30 08:03:33",
+  "generated_at": "2026-11-30 12:03:47",
   "board_total": 130,
   "diag": {
     "providers": {
@@ -10,28 +10,28 @@
         "count": 50,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.93
+        "elapsed_s": 1.58
       },
       "weibo": {
         "status": "ok",
         "count": 50,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.16
+        "elapsed_s": 1.05
       },
       "dongqiudi": {
-        "status": "ok",
-        "count": 30,
+        "status": "empty",
+        "count": 0,
         "kind": "media",
         "tier": "P0",
-        "elapsed_s": 0.57
+        "elapsed_s": 0.25
       },
       "tieba": {
         "status": "ok",
         "count": 30,
         "kind": "ugc",
         "tier": "P0",
-        "elapsed_s": 2.72
+        "elapsed_s": 1.65
       },
       "sina_sports": {
         "status": "disabled",
@@ -66,13 +66,13 @@
     },
     "errors": [],
     "stale_dropped": 0,
-    "unknown_time": 8
+    "unknown_time": 0
   },
   "football_hits": [
     {
-      "word": "张镇麟错失绝杀空接",
-      "rank": 36,
-      "heat": 145469,
+      "word": "又有两名国乒球员加盟德甲",
+      "rank": 6,
+      "heat": 527426,
       "source": "weibo",
       "kind": "board",
       "url": "",
@@ -80,8 +80,40 @@
       "entities": []
     },
     {
-      "word": "日本男篮提前晋级世界杯",
-      "rank": 40,
+      "word": "混团世界杯勒布伦兄弟出战",
+      "rank": 31,
+      "heat": 0,
+      "source": "baidu",
+      "kind": "board",
+      "url": "",
+      "published_at": "",
+      "entities": []
+    },
+    {
+      "word": "向鹏黄友政加盟德甲联赛",
+      "rank": 34,
+      "heat": 0,
+      "source": "baidu",
+      "kind": "board",
+      "url": "",
+      "published_at": "",
+      "entities": []
+    },
+    {
+      "word": "混团世界杯：美国vs罗马尼亚",
+      "rank": 41,
+      "heat": 0,
+      "source": "baidu",
+      "kind": "board",
+      "url": "",
+      "published_at": "",
+      "entities": [
+        "罗马"
+      ]
+    },
+    {
+      "word": "混团世界杯：巴西vs克罗地亚",
+      "rank": 51,
       "heat": 0,
       "source": "baidu",
       "kind": "board",
