@@ -180,6 +180,37 @@ def test_stale_ledger_entry_warns_but_is_not_deleted():
     assert not errors
 
 
+def test_returning_model_clears_stale_since():
+    """2026-11-30：后台重新出现的模型必须清 stale，否则有 94% 免费额度也被永久拒调。
+
+    与 test_stale_model_never_called 合起来才闭环：那条证明「带 stale 就不调」，
+    这条证明「回归后会清掉」，缺一条都会让 kimi-k2.7-code / mimo-v2.6-* 白放着。
+    """
+    snap = _snap(**{
+        "kimi-k2.7-code": (94.5, "2027-08-11 11:04:10", "已上线", True),
+    })
+    usage = {
+        "kimi-k2.7-code": {
+            "total_tokens": 55000, "stale_since": "2026-11-23 10:29:06",
+        },
+        "ghost-model": {
+            "total_tokens": 5000, "stale_since": "2026-11-17 10:25:20",
+        },
+    }
+    new, changes, warns, errors = sq.sync(snap, usage, quota=QUOTA, rotation=[])
+
+    assert "stale_since" not in new["kimi-k2.7-code"], "回归模型仍带 stale → 运行期永远拒调"
+    assert new["kimi-k2.7-code"]["quota_restored_at"] == "2026-11-03 10:29:34"
+    assert new["kimi-k2.7-code"]["total_tokens"] == 55000, "回归后额度仍要按后台真值覆盖"
+    assert any("kimi-k2.7-code" in c and "清除 stale_since" in c for c in changes), \
+        f"恢复必须留证，实际变更：{changes}"
+
+    # 反面：快照里仍没有的模型继续 stale，别「清一片」
+    assert new["ghost-model"]["stale_since"] == "2026-11-03 10:29:34"
+    assert any("ghost-model" in w for w in warns)
+    assert not errors
+
+
 def test_missing_remaining_pct_is_error_not_zero():
     """缺字段不许用 0 顶上（用了就等于宣布「这模型额度用完了」）。"""
     snap = {"captured_at": "x", "models": {"x": {"expires_at": "2027-01-01 00:00:00"}}}

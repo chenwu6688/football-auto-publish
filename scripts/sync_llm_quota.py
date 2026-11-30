@@ -39,7 +39,9 @@ total 是后台真值，前两者是本地累计明细，两者本来就不对�
   1. 轮换列表里的 TokenHub 模型必须在快照里（否则等于在用一个「后台查不到额度」的
      模型 —— 那就是按量计费，实测不报错、直接扣钱，最危险的一类）；
   2. 轮换列表里的模型不能是 disabled / 剩余 0%（hy3 就是这种：已停止 + 0%）；
-  3. 账本里有、快照里没有的模型 → 报 stale 警告（不自动删，等人工确认）。
+  3. 账本里有、快照里没有的模型 → 报 stale 警告（不自动删，等人工确认）；
+     反过来，账本带 stale_since 但快照重新出现的模型 → 自动清除 stale 并留证
+     （2026-11-30：回归模型不清除会被运行期永久拒调，有免费额度也用不上）。
 
 用法
 ----
@@ -155,6 +157,17 @@ def sync(snapshot: dict, usage: dict, *, quota: int,
             rec.pop("disabled_reason", None)
         if meta.get("note"):
             rec["note"] = meta["note"]
+
+        # 2026-11-30：模型回归。stale_since 的语义是「后台快照查不到」，
+        # 本轮快照重新出现就必须清除——否则 kimi-k2.7-code / mimo-v2.6-* 这类
+        # 下架后又上架的模型，明明有 59%~94% 免费额度，运行期仍被
+        # utils._is_model_available 永久拒调。清除时留证：旧 stale 时间写进变更明细，
+        # 同时落 quota_restored_at，便于事后追查「什么时候恢复的」。
+        if rec.get("stale_since"):
+            stale_at = rec.pop("stale_since")
+            rec["quota_restored_at"] = captured
+            changes.append(f"{name}: 后台快照重新出现，清除 stale_since={stale_at}"
+                           f"（模型回归，可恢复调用）")
 
         if stopped:
             # 停用模型不记 total（见上），变更说明也只说状态，不报一个假的用量差
