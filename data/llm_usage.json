@@ -222,9 +222,9 @@
     "free_quota_total_tokens": 1000000
   },
   "hy4": {
-    "total_tokens": 7400513,
-    "prompt_tokens": 71944,
-    "completion_tokens": 19177,
+    "total_tokens": 7421811,
+    "prompt_tokens": 89920,
+    "completion_tokens": 22499,
     "free_quota_pct": 26.9,
     "free_quota_total_tokens": 10000000,
     "free_quota_expires_at": "2027-11-09 11:41:10",
@@ -251,8 +251,8 @@
     "free_quota_total_tokens": 1000000,
     "free_quota_expires_at": "2027-08-11 11:04:10",
     "quota_synced_at": "2026-11-30 14:34:57",
-    "fail_streak": 5,
-    "last_fail_at": "2026-11-30T18:03:37+08:00"
+    "fail_streak": 6,
+    "last_fail_at": "2026-12-01T18:03:51+08:00"
   },
   "deepseek-v4-pro-202606": {
     "total_tokens": 834000,

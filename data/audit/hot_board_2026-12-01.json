@@ -1,8 +1,8 @@
 {
   "version": 1,
   "date": "2026-12-01",
-  "generated_at": "2026-12-01 12:02:39",
-  "board_total": 131,
+  "generated_at": "2026-12-01 18:02:53",
+  "board_total": 130,
   "diag": {
     "providers": {
       "baidu": {
@@ -10,28 +10,28 @@
         "count": 50,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 3.07
+        "elapsed_s": 1.37
       },
       "weibo": {
         "status": "ok",
         "count": 51,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.11
+        "elapsed_s": 0.87
       },
       "dongqiudi": {
         "status": "empty",
         "count": 0,
         "kind": "media",
         "tier": "P0",
-        "elapsed_s": 0.22
+        "elapsed_s": 0.98
       },
       "tieba": {
         "status": "ok",
-        "count": 30,
+        "count": 29,
         "kind": "ugc",
         "tier": "P0",
-        "elapsed_s": 4.14
+        "elapsed_s": 1.18
       },
       "sina_sports": {
         "status": "disabled",
@@ -70,10 +70,10 @@
   },
   "football_hits": [
     {
-      "word": "U17国足今夜冲击新历史",
-      "rank": 47,
-      "heat": 0,
-      "source": "baidu",
+      "word": "王楚钦孙颖莎混双逆转默契",
+      "rank": 9,
+      "heat": 291634,
+      "source": "weibo",
       "kind": "board",
       "url": "",
       "published_at": "",
