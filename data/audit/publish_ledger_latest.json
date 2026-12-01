@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "date": "2026-11-30",
-  "generated_at": "2026-11-30 10:13:21",
-  "batch_filter": "evening",
+  "date": "2026-12-01",
+  "generated_at": "2026-12-01 00:08:55",
+  "batch_filter": "morning",
   "counts": {
     "total": 2,
     "published": 2,
@@ -31,7 +31,7 @@
     "available": true,
     "reason": "",
     "scope": "day_cumulative",
-    "path": "/home/runner/work/_temp/output/2026-11-30/metadata.json",
+    "path": "/home/runner/work/_temp/output/2026-12-01/metadata.json",
     "drafts": 2,
     "dropped_compliance": 0,
     "draft_total": 2,
@@ -44,19 +44,19 @@
   },
   "records": [
     {
-      "title": "英超伯恩茅斯 vs 布莱顿，主帅更想赢这口气",
+      "title": "意甲半场0-1压住卡利亚里，AC米兰守住这1球",
       "slug": "",
-      "batch_name": "晚间",
-      "platform_id": "7713905008705667624",
+      "batch_name": "晨读",
+      "platform_id": "7714120178565300779",
       "reason": "",
       "images": 3,
       "status": "published"
     },
     {
-      "title": "金大仪带南通支云回中超 vs 2027赛季离任，反差收场",
+      "title": "约克雷斯手球争议后，没想到VAR介入让位挑战机制",
       "slug": "",
-      "batch_name": "晚间",
-      "platform_id": "7713905310242505231",
+      "batch_name": "晨读",
+      "platform_id": "7714120616563049001",
       "reason": "",
       "images": 3,
       "status": "published"
