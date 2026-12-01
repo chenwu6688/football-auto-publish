@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30 18:01",
+  "generated_at": "2026-12-01 08:01",
   "ok": true,
   "checks": [
     {
@@ -7,8 +7,13 @@
       "ok": true,
       "rows": [
         {
-          "date": "2026-11-30",
+          "date": "2026-12-01",
           "used": 2,
+          "cap": 3
+        },
+        {
+          "date": "2026-11-30",
+          "used": 0,
           "cap": 3
         },
         {
@@ -35,11 +40,6 @@
           "date": "2026-11-25",
           "used": 0,
           "cap": 3
-        },
-        {
-          "date": "2026-11-24",
-          "used": 0,
-          "cap": 3
         }
       ],
       "over": [],
@@ -55,10 +55,10 @@
       "skipped": false,
       "covered": 14,
       "target": 14,
-      "topic_span_days": 13,
+      "topic_span_days": 12,
       "detail": [
         "落库窗口 14/14 天（硬口径 ≥14 天）",
-        "选题 kickoff 实际跨度 13 天",
+        "选题 kickoff 实际跨度 12 天",
         "（窗口由 football-data 按 10 天上限分块 + 补源缓存共同覆盖）"
       ]
     },
@@ -83,7 +83,7 @@
         },
         {
           "source": "football-data",
-          "last_call": "2026-11-30",
+          "last_call": "2026-12-01",
           "age_days": 0
         },
         {
