@@ -1,7 +1,7 @@
 {
   "version": 1,
   "date": "2026-12-01",
-  "generated_at": "2026-12-01 08:03:40",
+  "generated_at": "2026-12-01 12:02:39",
   "board_total": 131,
   "diag": {
     "providers": {
@@ -10,28 +10,28 @@
         "count": 50,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.55
+        "elapsed_s": 3.07
       },
       "weibo": {
         "status": "ok",
         "count": 51,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.05
+        "elapsed_s": 1.11
       },
       "dongqiudi": {
-        "status": "ok",
-        "count": 30,
+        "status": "empty",
+        "count": 0,
         "kind": "media",
         "tier": "P0",
-        "elapsed_s": 2.63
+        "elapsed_s": 0.22
       },
       "tieba": {
         "status": "ok",
         "count": 30,
         "kind": "ugc",
         "tier": "P0",
-        "elapsed_s": 1.56
+        "elapsed_s": 4.14
       },
       "sina_sports": {
         "status": "disabled",
@@ -66,42 +66,12 @@
     },
     "errors": [],
     "stale_dropped": 0,
-    "unknown_time": 8
+    "unknown_time": 0
   },
   "football_hits": [
     {
-      "word": "丁俊晖6比5逆转卡特晋级16强",
-      "rank": 8,
-      "heat": 593513,
-      "source": "weibo",
-      "kind": "board",
-      "url": "",
-      "published_at": "",
-      "entities": []
-    },
-    {
-      "word": "6-5！丁俊晖四连鞭逆转绝杀卡特",
-      "rank": 9,
-      "heat": 0,
-      "source": "baidu",
-      "kind": "board",
-      "url": "",
-      "published_at": "",
-      "entities": []
-    },
-    {
-      "word": "U17世界杯淘汰赛首日亚洲三队全败",
-      "rank": 10,
-      "heat": 0,
-      "source": "baidu",
-      "kind": "board",
-      "url": "",
-      "published_at": "",
-      "entities": []
-    },
-    {
-      "word": "吴宜泽连丢两赛点后6-5绝杀霍尔特",
-      "rank": 34,
+      "word": "U17国足今夜冲击新历史",
+      "rank": 47,
       "heat": 0,
       "source": "baidu",
       "kind": "board",
@@ -110,28 +80,6 @@
       "entities": []
     }
   ],
-  "candidates": [
-    {
-      "word": "斯基拉：巴黎尝试和萨福诺夫续约至2031年，目前谈判进展顺利法甲1 评",
-      "rank": 3,
-      "heat": 0,
-      "source": "dongqiudi",
-      "entities": [
-        "巴黎圣日耳曼"
-      ],
-      "support": [
-        {
-          "title": "斯基拉：巴黎尝试和萨福诺夫续约至2031年，目前谈判进展顺利法甲1 评",
-          "url": "https://www.dongqiudi.com/articles/6717573.html",
-          "source": "dongqiudi"
-        }
-      ],
-      "event_key": "巴黎圣日耳曼#contract",
-      "providers": [
-        "dongqiudi"
-      ],
-      "channel": "media"
-    }
-  ],
+  "candidates": [],
   "note": "热搜词只作选题线索；候选必须带支撑报道才会被产出。football_hits 是榜单的足球切片，用于事后核对「今天到底热了什么」。"
 }
