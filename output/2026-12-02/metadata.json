@@ -1,7 +1,7 @@
 {
   "date": "2026-12-02",
-  "generated_at": "2026-12-02T08:15:29.750587",
-  "total_articles": 6,
+  "generated_at": "2026-12-02T08:20:04.472069",
+  "total_articles": 8,
   "articles": [
     {
       "index": 1,
@@ -1782,32 +1782,609 @@
         "images": 3,
         "degraded": []
       }
+    },
+    {
+      "index": 1,
+      "title": "德甲不来梅没人关注，门将算盘比法兰克福精，A vs B看落差",
+      "path": "/home/runner/work/_temp/output/2026-12-02/article-1-德甲不来梅没人关-a0b532.md",
+      "slug": "德甲不来梅没人关-a0b532",
+      "tags": [
+        "Bundesliga",
+        "Eintracht Frankfurt",
+        "Werder Bremen",
+        "Füllkrug",
+        "Younes Ebnoutalib",
+        "data contrast"
+      ],
+      "keywords": [
+        "Bundesliga",
+        "Eintracht Frankfurt",
+        "Werder Bremen",
+        "Füllkrug",
+        "Younes Ebnoutalib",
+        "data contrast"
+      ],
+      "images": [
+        "/home/runner/work/_temp/output/2026-12-02/images/article-1-img-001.jpg",
+        "/home/runner/work/_temp/output/2026-12-02/images/article-1-img-002.jpg",
+        "/home/runner/work/_temp/output/2026-12-02/images/article-1-img-003.jpg"
+      ],
+      "image_anchors": [],
+      "image_cards": [
+        {
+          "file": "article-1-img-002.jpg",
+          "variant": "points",
+          "theme": "navy"
+        },
+        {
+          "file": "article-1-img-003.jpg",
+          "variant": "numbers",
+          "theme": "navy"
+        }
+      ],
+      "image_shortfall": null,
+      "image_provenance": [
+        {
+          "file": "article-1-img-001.jpg",
+          "kind": "wikipedia",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Bremen-rathaus-dom-buergerschaft.jpg?utm_source=zh.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "origin": {
+            "article_url": "",
+            "query": "不来梅",
+            "alt": "不来梅"
+          },
+          "width": 1000,
+          "height": 627
+        },
+        {
+          "file": "article-1-img-002.jpg",
+          "kind": "card:points",
+          "url": "",
+          "origin": {},
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "file": "article-1-img-003.jpg",
+          "kind": "card:numbers",
+          "url": "",
+          "origin": {},
+          "width": 1200,
+          "height": 675
+        }
+      ],
+      "_gate": null,
+      "_title_score": null,
+      "_anti_copy": null,
+      "_fidelity": null,
+      "_interaction": null,
+      "_consistency": null,
+      "_compliance": {
+        "drop": false,
+        "blocked_by": [],
+        "risk_score": 0,
+        "judged": 8,
+        "total": 14,
+        "verdicts": [
+          {
+            "id": "TT-01",
+            "name": "违反法律法规和相关政策",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无博彩话术、合规未熔断",
+            "hits": []
+          },
+          {
+            "id": "TT-02",
+            "name": "发布谣言或不实内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "not_judged",
+            "detail": "metadata 无 _gate.fact（这篇没经过 v2 闸门或被清空）",
+            "hits": []
+          },
+          {
+            "id": "TT-03",
+            "name": "旧闻新发 / 旧闻翻炒 / 发布已过时效内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "not_judged",
+            "detail": "无 publish_by / source_age_hours 证据；素材侧由 hot_sources 36h 闸门覆盖",
+            "hits": []
+          },
+          {
+            "id": "TT-04",
+            "name": "标题党（严重 70 / 一般 20 / 轻微 10）",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无耸动词、无传闻断言（未覆盖：「标题与内容原意有偏差」这一子类没有判据（需要标题↔正文语义比对）。 当前只覆盖…）",
+            "hits": []
+          },
+          {
+            "id": "TT-05",
+            "name": "内容中关键信息与事实不符",
+            "tier": "block",
+            "credit": 20,
+            "status": "not_judged",
+            "detail": "metadata 无 _gate.fact（这篇没经过 v2 闸门或被清空）",
+            "hits": []
+          },
+          {
+            "id": "TT-06",
+            "name": "抄袭侵权（洗稿 / 搬运 / 整合汇编）",
+            "tier": "rewrite",
+            "credit": 20,
+            "status": "not_judged",
+            "detail": "无相似度/信息增量记录（未走改写路径或未记分）",
+            "hits": []
+          },
+          {
+            "id": "TT-07",
+            "name": "诱导交互",
+            "tier": "block",
+            "credit": 20,
+            "status": "pass",
+            "detail": "无诱导话术",
+            "hits": []
+          },
+          {
+            "id": "TT-08",
+            "name": "违规涨粉 / 引导互粉",
+            "tier": "block",
+            "credit": 20,
+            "status": "pass",
+            "detail": "无诱导话术",
+            "hits": []
+          },
+          {
+            "id": "TT-09",
+            "name": "图文不符 / 相关性差",
+            "tier": "block",
+            "credit": 10,
+            "status": "n/a",
+            "detail": "本篇无数据图锚点（只有信息图/新闻图），本条不适用",
+            "hits": []
+          },
+          {
+            "id": "TT-10",
+            "name": "格式低质",
+            "tier": "rewrite",
+            "credit": 10,
+            "status": "pass",
+            "detail": "26 段，无乱码与重复段",
+            "hits": []
+          },
+          {
+            "id": "TT-11",
+            "name": "失实表述（含 AI 生成未标识）",
+            "tier": "block",
+            "credit": 10,
+            "status": "pass",
+            "detail": "正文含 AI 标识",
+            "hits": []
+          },
+          {
+            "id": "TT-12",
+            "name": "违规声明头条首发",
+            "tier": "pass",
+            "credit": 5,
+            "status": "pass",
+            "detail": "单平台（仅头条号）：72 小时内仅在头条发布客观成立",
+            "hits": []
+          },
+          {
+            "id": "TT-13",
+            "name": "无资质发布专业领域内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无时政类表述",
+            "hits": []
+          },
+          {
+            "id": "TT-14",
+            "name": "低质 AIGC（账号级处置）",
+            "tier": "warn",
+            "credit": 0,
+            "status": "not_judged",
+            "detail": "批量级判据（需 ≥5 篇可比样本），出口单篇不判；由发布前 verify_compliance 与每日层负责",
+            "hits": []
+          }
+        ]
+      },
+      "sources_used": [
+        "football-data.org/v4 (赛程/积分榜/射手榜)"
+      ],
+      "source_post": "",
+      "originality_note": "",
+      "content_type": "数据对比",
+      "topic_category": "未分类",
+      "column_id": "fan-life",
+      "column_name": "球迷众生相",
+      "batch_name": "晚间",
+      "is_prediction": false,
+      "prediction_basis": 0,
+      "prediction_basis_items": [],
+      "is_recap": false,
+      "supply_layer": "一级·确定性",
+      "title_elements": {
+        "numbers": [],
+        "contrasts": [
+          "明示对比",
+          "差距"
+        ],
+        "proper_nouns": [
+          "法兰克福",
+          "不来梅",
+          "德甲"
+        ],
+        "has_number": false,
+        "has_contrast": true,
+        "has_proper": true,
+        "count": 2
+      },
+      "title_gate": {
+        "question_ending": false,
+        "fallback": "",
+        "anchor_kinds": [],
+        "anchor_repick": false,
+        "score": 77,
+        "pass": true,
+        "reasons": [
+          "无过程锚点(建议写第几分钟/连进几球/谁被换下)",
+          "缺冲突/反差动作"
+        ],
+        "quota": {
+          "limit": 2,
+          "used": 0,
+          "exhausted": false
+        }
+      },
+      "content_stats": {
+        "chars": 1624,
+        "han_len": 1158,
+        "paragraphs": 16,
+        "headings": 4,
+        "bullets": 0,
+        "quotes": 10,
+        "tags": [],
+        "cta": true,
+        "images": 3,
+        "degraded": []
+      }
+    },
+    {
+      "index": 2,
+      "title": "浮嶋敏 vs 中国青训，没想到答案在非洲野犬",
+      "path": "/home/runner/work/_temp/output/2026-12-02/article-2-浮嶋敏vs中国青-bb8f2f.md",
+      "slug": "浮嶋敏vs中国青-bb8f2f",
+      "tags": [
+        "China U17",
+        "Serbia U17",
+        "U17 World Cup",
+        "Shima Bin",
+        "Fujitsu",
+        "Shonan Bellmare",
+        "youth training"
+      ],
+      "keywords": [
+        "China U17",
+        "Serbia U17",
+        "U17 World Cup",
+        "Shima Bin",
+        "Fujitsu",
+        "Shonan Bellmare",
+        "youth training"
+      ],
+      "images": [
+        "/home/runner/work/_temp/output/2026-12-02/images/article-2-img-001.jpg",
+        "/home/runner/work/_temp/output/2026-12-02/images/article-2-img-002.jpg",
+        "/home/runner/work/_temp/output/2026-12-02/images/article-2-img-003.jpg"
+      ],
+      "image_anchors": [],
+      "image_cards": [
+        {
+          "file": "article-2-img-001.jpg",
+          "variant": "title",
+          "theme": "navy"
+        },
+        {
+          "file": "article-2-img-002.jpg",
+          "variant": "points",
+          "theme": "navy"
+        },
+        {
+          "file": "article-2-img-003.jpg",
+          "variant": "numbers",
+          "theme": "navy"
+        }
+      ],
+      "image_shortfall": null,
+      "image_provenance": [
+        {
+          "file": "article-2-img-001.jpg",
+          "kind": "card:title",
+          "url": "",
+          "origin": {},
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "file": "article-2-img-002.jpg",
+          "kind": "card:points",
+          "url": "",
+          "origin": {},
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "file": "article-2-img-003.jpg",
+          "kind": "card:numbers",
+          "url": "",
+          "origin": {},
+          "width": 1200,
+          "height": 675
+        }
+      ],
+      "_gate": {
+        "fact": {
+          "mode": "v2",
+          "judged": false,
+          "contradictions": [],
+          "suspicious": [],
+          "missing": [
+            "事实卡为空"
+          ],
+          "coverage": 0.0,
+          "legacy_issues": [],
+          "subject": "没想到浮嶋敏从富士通职员到国少主帅",
+          "legacy_conflicts": []
+        }
+      },
+      "_title_score": {
+        "score": 77,
+        "ok": true,
+        "reasons": [
+          "标题偏长(31字>30)",
+          "无过程锚点(建议写第几分钟/连进几球/谁被换下)",
+          "缺冲突/反差动作",
+          "R11数据:标题含悬念词「没想到」，回测点击率 +87%"
+        ],
+        "judged": true
+      },
+      "_anti_copy": {
+        "ok": false,
+        "issues": [
+          "与源文连续重合 18 字（>12，疑似洗稿）"
+        ]
+      },
+      "_fidelity": {
+        "ok": true,
+        "issues": []
+      },
+      "_interaction": null,
+      "_consistency": null,
+      "_compliance": {
+        "drop": false,
+        "blocked_by": [],
+        "risk_score": 0,
+        "judged": 9,
+        "total": 14,
+        "verdicts": [
+          {
+            "id": "TT-01",
+            "name": "违反法律法规和相关政策",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无博彩话术、合规未熔断",
+            "hits": []
+          },
+          {
+            "id": "TT-02",
+            "name": "发布谣言或不实内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "not_judged",
+            "detail": "闸门判 judged=False（空事实卡，未判定 ≠ 通过）",
+            "hits": []
+          },
+          {
+            "id": "TT-03",
+            "name": "旧闻新发 / 旧闻翻炒 / 发布已过时效内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "not_judged",
+            "detail": "无 publish_by / source_age_hours 证据；素材侧由 hot_sources 36h 闸门覆盖",
+            "hits": []
+          },
+          {
+            "id": "TT-04",
+            "name": "标题党（严重 70 / 一般 20 / 轻微 10）",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无耸动词、无传闻断言（未覆盖：「标题与内容原意有偏差」这一子类没有判据（需要标题↔正文语义比对）。 当前只覆盖…）",
+            "hits": []
+          },
+          {
+            "id": "TT-05",
+            "name": "内容中关键信息与事实不符",
+            "tier": "block",
+            "credit": 20,
+            "status": "not_judged",
+            "detail": "闸门判 judged=False（空事实卡，未判定 ≠ 通过）",
+            "hits": []
+          },
+          {
+            "id": "TT-06",
+            "name": "抄袭侵权（洗稿 / 搬运 / 整合汇编）",
+            "tier": "rewrite",
+            "credit": 20,
+            "status": "pass",
+            "detail": "轻度相似（18 字 / 9%），只记分：与源文连续重合 18 字（>12，疑似洗稿）",
+            "hits": []
+          },
+          {
+            "id": "TT-07",
+            "name": "诱导交互",
+            "tier": "block",
+            "credit": 20,
+            "status": "pass",
+            "detail": "无诱导话术",
+            "hits": []
+          },
+          {
+            "id": "TT-08",
+            "name": "违规涨粉 / 引导互粉",
+            "tier": "block",
+            "credit": 20,
+            "status": "pass",
+            "detail": "无诱导话术",
+            "hits": []
+          },
+          {
+            "id": "TT-09",
+            "name": "图文不符 / 相关性差",
+            "tier": "block",
+            "credit": 10,
+            "status": "n/a",
+            "detail": "本篇无数据图锚点（只有信息图/新闻图），本条不适用",
+            "hits": []
+          },
+          {
+            "id": "TT-10",
+            "name": "格式低质",
+            "tier": "rewrite",
+            "credit": 10,
+            "status": "pass",
+            "detail": "34 段，无乱码与重复段",
+            "hits": []
+          },
+          {
+            "id": "TT-11",
+            "name": "失实表述（含 AI 生成未标识）",
+            "tier": "block",
+            "credit": 10,
+            "status": "pass",
+            "detail": "正文含 AI 标识",
+            "hits": []
+          },
+          {
+            "id": "TT-12",
+            "name": "违规声明头条首发",
+            "tier": "pass",
+            "credit": 5,
+            "status": "pass",
+            "detail": "单平台（仅头条号）：72 小时内仅在头条发布客观成立",
+            "hits": []
+          },
+          {
+            "id": "TT-13",
+            "name": "无资质发布专业领域内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无时政类表述",
+            "hits": []
+          },
+          {
+            "id": "TT-14",
+            "name": "低质 AIGC（账号级处置）",
+            "tier": "warn",
+            "credit": 0,
+            "status": "not_judged",
+            "detail": "批量级判据（需 ≥5 篇可比样本），出口单篇不判；由发布前 verify_compliance 与每日层负责",
+            "hits": []
+          }
+        ]
+      },
+      "sources_used": [
+        "直播吧 zhibo8.cc"
+      ],
+      "source_post": "",
+      "originality_note": "",
+      "content_type": "八卦趣事",
+      "topic_category": "未分类",
+      "column_id": "world-cup-daily",
+      "column_name": "世界杯日报",
+      "batch_name": "晚间",
+      "is_prediction": false,
+      "prediction_basis": 0,
+      "prediction_basis_items": [],
+      "is_recap": false,
+      "supply_layer": "二级·突发",
+      "title_elements": {
+        "numbers": [],
+        "contrasts": [
+          "明示对比",
+          "反差"
+        ],
+        "proper_nouns": [
+          "国青"
+        ],
+        "has_number": false,
+        "has_contrast": true,
+        "has_proper": true,
+        "count": 2
+      },
+      "title_gate": {
+        "question_ending": false,
+        "fallback": "",
+        "anchor_kinds": [],
+        "anchor_repick": false,
+        "score": 89,
+        "pass": true,
+        "reasons": [
+          "无过程锚点(建议写第几分钟/连进几球/谁被换下)",
+          "缺冲突/反差动作"
+        ],
+        "quota": {
+          "limit": 2,
+          "used": 0,
+          "exhausted": false
+        }
+      },
+      "content_stats": {
+        "chars": 1436,
+        "han_len": 959,
+        "paragraphs": 23,
+        "headings": 3,
+        "bullets": 0,
+        "quotes": 4,
+        "tags": [],
+        "cta": true,
+        "images": 3,
+        "degraded": []
+      }
     }
   ],
   "topics": [
     {
-      "title": "张稀哲最后1场点破团队，国安想法多竟散了",
-      "angle": "从张稀哲“赛季最后一场大家想法有点多、每个人没有为团队去考虑”切入，明确说这比输球更扎心：老球迷最怕的不是技不如人，是心思不在一处。结合国安亚冠东亚区第8、海港第6的积分背景，聊中超球队外战里那点老毛病。",
+      "title": "原来巴西女足3.5小时卖出45万张票",
+      "angle": "把45万张票和3.5小时摆一起，不是凑热闹，是提醒老球迷：女足世界杯的市场热度和我们记忆里的看球方式，早就换了一副面孔。",
       "keywords": [
-        "Zhang Xizhe",
-        "Beijing Guoan",
-        "AFC Champions League Elite",
-        "team mentality"
+        "Brazil women",
+        "World Cup tickets",
+        "450000",
+        "3.5 hours"
       ],
       "keywords_cn": [
-        "张稀哲",
-        "北京国安",
-        "亚冠精英东亚区",
-        "团队心态"
+        "巴西女足",
+        "世界杯售票",
+        "45万张",
+        "3.5小时"
       ],
-      "content_type": "热点球评",
-      "score": 91,
-      "controversy_level": "high",
-      "target_emotion": "愤怒",
-      "resonance_angle": "国足情结",
-      "series_id": "guozu-chronicle",
-      "why_pick": "更衣室真话戳中老球迷",
-      "_category": "中国足球",
+      "content_type": "数据对比",
+      "score": 84,
+      "controversy_level": "low",
+      "target_emotion": "震惊",
+      "resonance_angle": "世界杯经典时刻",
+      "series_id": "无",
+      "why_pick": "两组硬数据，自带话题",
+      "_category": "未分类",
       "_column_id": "laoliu-hot-take",
       "_column_name": "老六辣评",
       "_column_icon": "🔥",
@@ -1829,28 +2406,28 @@
       "_rank_id": "topic-1"
     },
     {
-      "title": "林良铭南下池忠国告别，国安2人变动压着张玉宁",
-      "angle": "把记者提到的林良铭极大概率南下、池忠国挥别国安、张玉宁去留前景不明放在同一条国安人员变动线上，但重点不是重复传闻，而是讲老将告别、核心前锋被询价这种年末路口。观点很明确：中超球队别只会找人，先想清楚留下谁。",
+      "title": "没想到浮嶋敏从富士通职员到国少主帅",
+      "angle": "不吹什么救世主，只聊一个日本教练的职业路径，怎么把中国青训话题重新摆上桌。老球迷最该盯的是体系，不是一阵风。",
       "keywords": [
-        "Lin Liangming",
-        "Chi Zhongguo",
-        "Zhang Yuning",
-        "Beijing Guoan transfer"
+        "Ukishima Satoshi",
+        "China U17",
+        "Fujitsu",
+        "youth coach"
       ],
       "keywords_cn": [
-        "林良铭",
-        "池忠国",
-        "张玉宁",
-        "国安人员变动"
+        "浮嶋敏",
+        "国少主帅",
+        "富士通职员",
+        "中国青训"
       ],
-      "content_type": "转会资讯",
+      "content_type": "八卦趣事",
       "score": 88,
       "controversy_level": "medium",
       "target_emotion": "好奇",
-      "resonance_angle": "老球迷身份认同",
-      "series_id": "无",
-      "why_pick": "年末人员流动最有谈资",
-      "_category": "转会官宣",
+      "resonance_angle": "国足情结",
+      "series_id": "guozu-chronicle",
+      "why_pick": "人物反差强，接国足记忆",
+      "_category": "中国足球",
       "_column_id": "world-cup-daily",
       "_column_name": "世界杯日报",
       "_column_icon": "📰",
@@ -1870,6 +2447,11 @@
       "_reader_scenario": "下班通勤/晚饭后刷手机，需要爽感和谈资",
       "_overall_tone": "有观点、有情绪、适合截图转发和评论区讨论",
       "_rank_id": "topic-0"
+    },
+    {
+      "title": "德甲不来梅没人关注，门将算盘比法兰克福精，A vs B看落差",
+      "content_type": "数据对比",
+      "_is_fixture": true
     }
   ],
   "data_sources": {},
@@ -1883,14 +2465,14 @@
     "ok": false,
     "table": {
       "转会官宣": {
-        "count": 5,
-        "pct": 5.9,
+        "count": 4,
+        "pct": 4.7,
         "target": 30.0,
         "over": false
       },
       "中国足球": {
-        "count": 8,
-        "pct": 9.4,
+        "count": 7,
+        "pct": 8.2,
         "target": 25.0,
         "over": false
       },
@@ -1901,8 +2483,8 @@
         "over": false
       },
       "未分类": {
-        "count": 38,
-        "pct": 44.7,
+        "count": 40,
+        "pct": 47.1,
         "target": 15.0,
         "over": true
       },
@@ -1917,9 +2499,9 @@
   "mix_overshoot": [
     {
       "type": "未分类",
-      "actual": 44.7,
+      "actual": 47.1,
       "target": 15.0,
-      "delta": 29.7
+      "delta": 32.1
     },
     {
       "type": "战报比分",
@@ -1936,13 +2518,13 @@
   "supply_layers": {
     "total": 2,
     "counts": {
-      "一级·确定性": 0,
-      "二级·突发": 2,
+      "一级·确定性": 1,
+      "二级·突发": 1,
       "三级·软性": 0
     },
     "ratios": {
-      "一级·确定性": 0.0,
-      "二级·突发": 100.0,
+      "一级·确定性": 50.0,
+      "二级·突发": 50.0,
       "三级·软性": 0.0
     },
     "targets": {
@@ -1951,8 +2533,8 @@
       "三级·软性": 20.0
     },
     "deviations": {
-      "一级·确定性": -30.0,
-      "二级·突发": 50.0,
+      "一级·确定性": 20.0,
+      "二级·突发": 0.0,
       "三级·软性": -20.0
     },
     "unclassified": 0,
@@ -1967,14 +2549,26 @@
   },
   "degrade_events": [
     {
-      "环节": "赛程源",
-      "原因": "本批无可用赛程选题（源不可用或无匹配）",
-      "处置": "退化为纯新闻流驱动，选题池仅由事实卡装配",
+      "环节": "反洗稿记分",
+      "原因": "与源文连续重合 18 字（>12，疑似洗稿）",
+      "处置": "不阻断发布，已记入 metadata 的 _anti_copy（v2 只记分）",
       "数量": 1
     },
     {
       "环节": "配图补齐",
       "原因": "真实图源只拿到 1 张",
+      "处置": "用 2 张原创信息图补到 3 张",
+      "数量": 1
+    },
+    {
+      "环节": "封面兜底",
+      "原因": "图源全断，改用标题数据卡",
+      "处置": "已配图发布；数据卡只兜底观感，不替代真实图",
+      "数量": 1
+    },
+    {
+      "环节": "配图补齐",
+      "原因": "真实图源只拿到 0 张",
       "处置": "用 2 张原创信息图补到 3 张",
       "数量": 1
     }
@@ -2002,22 +2596,25 @@
     "picked": [
       {
         "slot": "main",
-        "type": "热点球评",
-        "title": "张稀哲最后1场点破团队，国安想法多竟散了"
+        "type": "数据对比",
+        "title": "原来巴西女足3.5小时卖出45万张票"
       },
       {
         "slot": "extra",
-        "type": "转会资讯",
-        "title": "林良铭南下池忠国告别，国安2人变动压着张玉宁"
+        "type": "八卦趣事",
+        "title": "没想到浮嶋敏从富士通职员到国少主帅"
       }
     ],
     "degraded": [
+      "main 槽用次优类型补位",
       "data 槽无可用候选（不凑数，本批少写 1 篇）"
     ],
     "skipped": [],
     "day_counts": {
       "战术榜单": 2,
-      "数据对比": 2
+      "数据对比": 2,
+      "热点球评": 1,
+      "转会资讯": 1
     },
     "selected": 2,
     "requested": 2
@@ -2026,10 +2623,10 @@
     "evening"
   ],
   "last_batch": "evening",
-  "last_updated": "2026-12-02 16:18:18",
+  "last_updated": "2026-12-02 16:20:04",
   "batches_completed": [
+    "evening",
     "morning",
-    "noon",
-    "evening"
+    "noon"
   ]
 }
