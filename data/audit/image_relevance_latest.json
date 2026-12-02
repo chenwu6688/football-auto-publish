@@ -1,12 +1,14 @@
 {
-  "generated_at": "2026-12-01 18:04:03",
+  "generated_at": "2026-12-02 08:09:11",
   "days": 7,
   "ok": null,
   "undetermined": [
     "E 产物闭环"
   ],
   "hard_failed": [],
-  "advisory_failed": [],
+  "advisory_failed": [
+    "F 拦截留痕"
+  ],
   "checks": [
     {
       "item": "A 接线",
@@ -56,16 +58,16 @@
       "ok": null,
       "detail": [
         "⚠️ 本批没有可复验的正文文件（记录均为其他批次遗留），未判定",
-        "ℹ️ 14 张图因正文文件不在本 runner 上（跨批次累计）未判定"
+        "ℹ️ 13 张图因正文文件不在本 runner 上（跨批次累计）未判定"
       ],
       "advisory": false
     },
     {
       "item": "F 拦截留痕",
-      "ok": true,
+      "ok": false,
       "detail": [
-        "近 7 天「配图相关性」降级 0 次",
-        "✅ 窗口内没有拦截记录"
+        "近 7 天「配图相关性」降级 1 次",
+        "❌ 其中 1 次没写原因（= 没告警）"
       ],
       "advisory": true
     }
