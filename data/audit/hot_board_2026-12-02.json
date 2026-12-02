@@ -1,8 +1,8 @@
 {
   "version": 1,
   "date": "2026-12-02",
-  "generated_at": "2026-12-02 08:07:19",
-  "board_total": 131,
+  "generated_at": "2026-12-02 12:02:28",
+  "board_total": 130,
   "diag": {
     "providers": {
       "baidu": {
@@ -10,28 +10,28 @@
         "count": 50,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.49
+        "elapsed_s": 1.43
       },
       "weibo": {
         "status": "ok",
-        "count": 51,
+        "count": 50,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.08
+        "elapsed_s": 1.12
       },
       "dongqiudi": {
         "status": "empty",
         "count": 0,
         "kind": "media",
         "tier": "P0",
-        "elapsed_s": 0.49
+        "elapsed_s": 0.88
       },
       "tieba": {
         "status": "ok",
         "count": 30,
         "kind": "ugc",
         "tier": "P0",
-        "elapsed_s": 2.9
+        "elapsed_s": 1.72
       },
       "sina_sports": {
         "status": "disabled",
@@ -70,28 +70,8 @@
   },
   "football_hits": [
     {
-      "word": "U17世界杯亚洲仅日本进16强",
-      "rank": 8,
-      "heat": 249329,
-      "source": "weibo",
-      "kind": "board",
-      "url": "",
-      "published_at": "",
-      "entities": []
-    },
-    {
-      "word": "董路谈U17国足2比4塞尔维亚",
-      "rank": 27,
-      "heat": 176422,
-      "source": "weibo",
-      "kind": "board",
-      "url": "",
-      "published_at": "",
-      "entities": []
-    },
-    {
-      "word": "国少门将心态崩了",
-      "rank": 36,
+      "word": "U17国足遗憾谢幕！队长2次痛哭",
+      "rank": 11,
       "heat": 0,
       "source": "baidu",
       "kind": "board",
@@ -100,9 +80,9 @@
       "entities": []
     },
     {
-      "word": "U17国足球员哭了",
-      "rank": 46,
-      "heat": 84251,
+      "word": "青稚青训成绩",
+      "rank": 28,
+      "heat": 284087,
       "source": "weibo",
       "kind": "board",
       "url": "",
