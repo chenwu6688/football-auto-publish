@@ -1,7 +1,7 @@
 {
   "date": "2026-12-02",
-  "generated_at": "2026-12-02T00:09:09.075358",
-  "total_articles": 2,
+  "generated_at": "2026-12-02T04:03:21.504332",
+  "total_articles": 4,
   "articles": [
     {
       "index": 1,
@@ -626,108 +626,558 @@
         "click_rate": 0.0
       },
       "platform_id": "7714492395760534031"
+    },
+    {
+      "index": 1,
+      "title": "皇家社会 vs 皇马，西甲队长这口气憋在变阵上",
+      "path": "/home/runner/work/_temp/output/2026-12-02/article-1-皇家社会vs皇马-3d1a1d.md",
+      "slug": "皇家社会vs皇马-3d1a1d",
+      "tags": [
+        "LaLiga",
+        "Real Sociedad",
+        "Real Madrid",
+        "Mbappe",
+        "tactics"
+      ],
+      "keywords": [
+        "LaLiga",
+        "Real Sociedad",
+        "Real Madrid",
+        "Mbappe",
+        "tactics"
+      ],
+      "images": [
+        "/home/runner/work/_temp/output/2026-12-02/images/article-1-img-001.jpg",
+        "/home/runner/work/_temp/output/2026-12-02/images/article-1-img-002.jpg",
+        "/home/runner/work/_temp/output/2026-12-02/images/article-1-img-003.jpg"
+      ],
+      "image_anchors": [],
+      "image_cards": [
+        {
+          "file": "article-1-img-003.jpg",
+          "variant": "points",
+          "theme": "navy"
+        }
+      ],
+      "image_shortfall": null,
+      "image_provenance": [
+        {
+          "file": "article-1-img-001.jpg",
+          "kind": "news_body",
+          "url": "https://tu.duoduocdn.com/uploads/day_261011/6acabf201bc9b_1280.jpg",
+          "origin": {
+            "article_url": "https://news.zhibo8.com/zuqiu/2026-12-02/6b0f052fc04a4native.htm",
+            "query": "皇家社会、皇马",
+            "alt": "科贝：纪律委员会驳回皇马申诉，贝林厄姆将缺席对阵皇家社会比赛"
+          },
+          "width": 1200,
+          "height": 799
+        },
+        {
+          "file": "article-1-img-002.jpg",
+          "kind": "news_body",
+          "url": "https://tu.duoduocdn.com/uploads/day_261110/6af31c2349e6d_1280.jpg",
+          "origin": {
+            "article_url": "https://news.zhibo8.com/zuqiu/2026-12-02/6b0efc7b10ff4native.htm",
+            "query": "皇家社会、皇马",
+            "alt": "科贝：科纳特左腿比目鱼肌受伤，将缺席皇马客战皇家社会的比赛"
+          },
+          "width": 1200,
+          "height": 799
+        },
+        {
+          "file": "article-1-img-003.jpg",
+          "kind": "card:points",
+          "url": "",
+          "origin": {},
+          "width": 1200,
+          "height": 675
+        }
+      ],
+      "_gate": null,
+      "_title_score": null,
+      "_anti_copy": null,
+      "_fidelity": null,
+      "_interaction": null,
+      "_consistency": null,
+      "_compliance": {
+        "drop": false,
+        "blocked_by": [],
+        "risk_score": 0,
+        "judged": 8,
+        "total": 14,
+        "verdicts": [
+          {
+            "id": "TT-01",
+            "name": "违反法律法规和相关政策",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无博彩话术、合规未熔断",
+            "hits": []
+          },
+          {
+            "id": "TT-02",
+            "name": "发布谣言或不实内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "not_judged",
+            "detail": "metadata 无 _gate.fact（这篇没经过 v2 闸门或被清空）",
+            "hits": []
+          },
+          {
+            "id": "TT-03",
+            "name": "旧闻新发 / 旧闻翻炒 / 发布已过时效内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "not_judged",
+            "detail": "无 publish_by / source_age_hours 证据；素材侧由 hot_sources 36h 闸门覆盖",
+            "hits": []
+          },
+          {
+            "id": "TT-04",
+            "name": "标题党（严重 70 / 一般 20 / 轻微 10）",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无耸动词、无传闻断言（未覆盖：「标题与内容原意有偏差」这一子类没有判据（需要标题↔正文语义比对）。 当前只覆盖…）",
+            "hits": []
+          },
+          {
+            "id": "TT-05",
+            "name": "内容中关键信息与事实不符",
+            "tier": "block",
+            "credit": 20,
+            "status": "not_judged",
+            "detail": "metadata 无 _gate.fact（这篇没经过 v2 闸门或被清空）",
+            "hits": []
+          },
+          {
+            "id": "TT-06",
+            "name": "抄袭侵权（洗稿 / 搬运 / 整合汇编）",
+            "tier": "rewrite",
+            "credit": 20,
+            "status": "not_judged",
+            "detail": "无相似度/信息增量记录（未走改写路径或未记分）",
+            "hits": []
+          },
+          {
+            "id": "TT-07",
+            "name": "诱导交互",
+            "tier": "block",
+            "credit": 20,
+            "status": "pass",
+            "detail": "无诱导话术",
+            "hits": []
+          },
+          {
+            "id": "TT-08",
+            "name": "违规涨粉 / 引导互粉",
+            "tier": "block",
+            "credit": 20,
+            "status": "pass",
+            "detail": "无诱导话术",
+            "hits": []
+          },
+          {
+            "id": "TT-09",
+            "name": "图文不符 / 相关性差",
+            "tier": "block",
+            "credit": 10,
+            "status": "n/a",
+            "detail": "本篇无数据图锚点（只有信息图/新闻图），本条不适用",
+            "hits": []
+          },
+          {
+            "id": "TT-10",
+            "name": "格式低质",
+            "tier": "rewrite",
+            "credit": 10,
+            "status": "pass",
+            "detail": "27 段，无乱码与重复段",
+            "hits": []
+          },
+          {
+            "id": "TT-11",
+            "name": "失实表述（含 AI 生成未标识）",
+            "tier": "block",
+            "credit": 10,
+            "status": "pass",
+            "detail": "正文含 AI 标识",
+            "hits": []
+          },
+          {
+            "id": "TT-12",
+            "name": "违规声明头条首发",
+            "tier": "pass",
+            "credit": 5,
+            "status": "pass",
+            "detail": "单平台（仅头条号）：72 小时内仅在头条发布客观成立",
+            "hits": []
+          },
+          {
+            "id": "TT-13",
+            "name": "无资质发布专业领域内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无时政类表述",
+            "hits": []
+          },
+          {
+            "id": "TT-14",
+            "name": "低质 AIGC（账号级处置）",
+            "tier": "warn",
+            "credit": 0,
+            "status": "not_judged",
+            "detail": "批量级判据（需 ≥5 篇可比样本），出口单篇不判；由发布前 verify_compliance 与每日层负责",
+            "hits": []
+          }
+        ]
+      },
+      "sources_used": [
+        "football-data.org/v4 (赛程/积分榜/射手榜)"
+      ],
+      "source_post": "",
+      "originality_note": "",
+      "content_type": "战术榜单",
+      "topic_category": "未分类",
+      "column_id": "tactics-board",
+      "column_name": "战术黑板",
+      "batch_name": "午间",
+      "is_prediction": false,
+      "prediction_basis": 0,
+      "prediction_basis_items": [],
+      "is_recap": false,
+      "supply_layer": "一级·确定性",
+      "title_elements": {
+        "numbers": [],
+        "contrasts": [
+          "明示对比"
+        ],
+        "proper_nouns": [
+          "皇家社会",
+          "皇马",
+          "西甲"
+        ],
+        "has_number": false,
+        "has_contrast": true,
+        "has_proper": true,
+        "count": 2
+      },
+      "title_gate": {
+        "question_ending": false,
+        "fallback": "",
+        "anchor_kinds": [],
+        "anchor_repick": false,
+        "score": 77,
+        "pass": true,
+        "reasons": [
+          "无过程锚点(建议写第几分钟/连进几球/谁被换下)",
+          "缺冲突/反差动作"
+        ],
+        "quota": {
+          "limit": 2,
+          "used": 0,
+          "exhausted": false
+        }
+      },
+      "content_stats": {
+        "chars": 1785,
+        "han_len": 1286,
+        "paragraphs": 16,
+        "headings": 4,
+        "bullets": 0,
+        "quotes": 14,
+        "tags": [],
+        "cta": true,
+        "images": 3,
+        "degraded": []
+      }
+    },
+    {
+      "index": 2,
+      "title": "齐达内3次世界杯决赛与C罗5座欧冠的落差",
+      "path": "/home/runner/work/_temp/output/2026-12-02/article-2-齐达内3次世界杯-e9a85d.md",
+      "slug": "齐达内3次世界杯-e9a85d",
+      "tags": [
+        "Zinedine Zidane",
+        "Cristiano Ronaldo",
+        "World Cup final",
+        "Champions League",
+        "data comparison",
+        "big game player"
+      ],
+      "keywords": [
+        "Zinedine Zidane",
+        "Cristiano Ronaldo",
+        "World Cup final",
+        "Champions League",
+        "data comparison",
+        "big game player"
+      ],
+      "images": [
+        "/home/runner/work/_temp/output/2026-12-02/images/article-2-img-001.jpg",
+        "/home/runner/work/_temp/output/2026-12-02/images/article-2-img-002.jpg",
+        "/home/runner/work/_temp/output/2026-12-02/images/article-2-img-003.jpg"
+      ],
+      "image_anchors": [],
+      "image_cards": [
+        {
+          "file": "article-2-img-003.jpg",
+          "variant": "points",
+          "theme": "navy"
+        }
+      ],
+      "image_shortfall": null,
+      "image_provenance": [
+        {
+          "file": "article-2-img-001.jpg",
+          "kind": "news_body",
+          "url": "https://tu.duoduocdn.com/uploads/day_261107/6aef16b6582e8.jpg",
+          "origin": {
+            "article_url": "https://news.zhibo8.com/zuqiu/2026-12-01/6b0eabdddd1e1native.htm",
+            "query": "C罗",
+            "alt": "语出惊人！卡萨诺：内马尔是仅次于梅西的球员，比C罗+小罗强得多"
+          },
+          "width": 1200,
+          "height": 800
+        },
+        {
+          "file": "article-2-img-002.jpg",
+          "kind": "news_body",
+          "url": "https://vodapphs.duoduocdn.com/dc42d44avodtranscq1251542705/9a6d9d8f5001834830189399289/coverBySnapshot/coverBySnapshot_10_0.jpg",
+          "origin": {
+            "article_url": "https://news.zhibo8.com/zuqiu/2026-12-02/6b0f91396f90dnative.htm",
+            "query": "C罗",
+            "alt": "梅罗同台还有戏！特维斯：C罗说先征求许可，如果球队允许会来"
+          },
+          "width": 720,
+          "height": 900
+        },
+        {
+          "file": "article-2-img-003.jpg",
+          "kind": "card:points",
+          "url": "",
+          "origin": {},
+          "width": 1200,
+          "height": 675
+        }
+      ],
+      "_gate": null,
+      "_title_score": 67,
+      "_anti_copy": null,
+      "_fidelity": null,
+      "_interaction": null,
+      "_consistency": null,
+      "_compliance": {
+        "drop": false,
+        "blocked_by": [],
+        "risk_score": 0,
+        "judged": 8,
+        "total": 14,
+        "verdicts": [
+          {
+            "id": "TT-01",
+            "name": "违反法律法规和相关政策",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无博彩话术、合规未熔断",
+            "hits": []
+          },
+          {
+            "id": "TT-02",
+            "name": "发布谣言或不实内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "not_judged",
+            "detail": "metadata 无 _gate.fact（这篇没经过 v2 闸门或被清空）",
+            "hits": []
+          },
+          {
+            "id": "TT-03",
+            "name": "旧闻新发 / 旧闻翻炒 / 发布已过时效内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "not_judged",
+            "detail": "无 publish_by / source_age_hours 证据；素材侧由 hot_sources 36h 闸门覆盖",
+            "hits": []
+          },
+          {
+            "id": "TT-04",
+            "name": "标题党（严重 70 / 一般 20 / 轻微 10）",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无耸动词、无传闻断言（未覆盖：「标题与内容原意有偏差」这一子类没有判据（需要标题↔正文语义比对）。 当前只覆盖…）",
+            "hits": []
+          },
+          {
+            "id": "TT-05",
+            "name": "内容中关键信息与事实不符",
+            "tier": "block",
+            "credit": 20,
+            "status": "not_judged",
+            "detail": "metadata 无 _gate.fact（这篇没经过 v2 闸门或被清空）",
+            "hits": []
+          },
+          {
+            "id": "TT-06",
+            "name": "抄袭侵权（洗稿 / 搬运 / 整合汇编）",
+            "tier": "rewrite",
+            "credit": 20,
+            "status": "not_judged",
+            "detail": "无相似度/信息增量记录（未走改写路径或未记分）",
+            "hits": []
+          },
+          {
+            "id": "TT-07",
+            "name": "诱导交互",
+            "tier": "block",
+            "credit": 20,
+            "status": "pass",
+            "detail": "无诱导话术",
+            "hits": []
+          },
+          {
+            "id": "TT-08",
+            "name": "违规涨粉 / 引导互粉",
+            "tier": "block",
+            "credit": 20,
+            "status": "pass",
+            "detail": "无诱导话术",
+            "hits": []
+          },
+          {
+            "id": "TT-09",
+            "name": "图文不符 / 相关性差",
+            "tier": "block",
+            "credit": 10,
+            "status": "n/a",
+            "detail": "本篇无数据图锚点（只有信息图/新闻图），本条不适用",
+            "hits": []
+          },
+          {
+            "id": "TT-10",
+            "name": "格式低质",
+            "tier": "rewrite",
+            "credit": 10,
+            "status": "pass",
+            "detail": "23 段，无乱码与重复段",
+            "hits": []
+          },
+          {
+            "id": "TT-11",
+            "name": "失实表述（含 AI 生成未标识）",
+            "tier": "block",
+            "credit": 10,
+            "status": "pass",
+            "detail": "正文含 AI 标识",
+            "hits": []
+          },
+          {
+            "id": "TT-12",
+            "name": "违规声明头条首发",
+            "tier": "pass",
+            "credit": 5,
+            "status": "pass",
+            "detail": "单平台（仅头条号）：72 小时内仅在头条发布客观成立",
+            "hits": []
+          },
+          {
+            "id": "TT-13",
+            "name": "无资质发布专业领域内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无时政类表述",
+            "hits": []
+          },
+          {
+            "id": "TT-14",
+            "name": "低质 AIGC（账号级处置）",
+            "tier": "warn",
+            "credit": 0,
+            "status": "not_judged",
+            "detail": "批量级判据（需 ≥5 篇可比样本），出口单篇不判；由发布前 verify_compliance 与每日层负责",
+            "hits": []
+          }
+        ]
+      },
+      "sources_used": [],
+      "source_post": "",
+      "originality_note": "",
+      "content_type": "数据对比",
+      "topic_category": "未分类",
+      "column_id": "fan-life",
+      "column_name": "战术榜单",
+      "batch_name": "午间",
+      "is_prediction": false,
+      "prediction_basis": 0,
+      "prediction_basis_items": [],
+      "is_recap": false,
+      "supply_layer": "三级·软性",
+      "title_elements": {
+        "numbers": [
+          "度量"
+        ],
+        "contrasts": [
+          "差距"
+        ],
+        "proper_nouns": [
+          "齐达内",
+          "C罗",
+          "欧冠",
+          "世界杯"
+        ],
+        "has_number": true,
+        "has_contrast": true,
+        "has_proper": true,
+        "count": 3
+      },
+      "title_gate": {
+        "question_ending": false,
+        "fallback": "",
+        "anchor_kinds": [],
+        "anchor_repick": false,
+        "score": 67,
+        "pass": true,
+        "reasons": [
+          "无过程锚点(建议写第几分钟/连进几球/谁被换下)",
+          "缺冲突/反差动作"
+        ],
+        "quota": {
+          "limit": 2,
+          "used": 0,
+          "exhausted": false
+        }
+      },
+      "content_stats": {
+        "chars": 1605,
+        "han_len": 1174,
+        "paragraphs": 12,
+        "headings": 3,
+        "bullets": 0,
+        "quotes": 17,
+        "tags": [],
+        "cta": false,
+        "images": 3,
+        "degraded": []
+      }
     }
   ],
   "topics": [
     {
-      "title": "亚足联5队进3球丢15球，没想到淘汰赛全灭了",
-      "angle": "从今日文章里的硬数据切入：亚足联5队淘汰赛全灭，合计进3球、共丢15球，日韩内战之外没有一支球队往前走。老六不唱高调，直接说亚洲足球和欧洲南美的差距不是一句拼劲就能抹平，青训和比赛节奏才是老账本。",
-      "keywords": [
-        "AFC",
-        "5 teams",
-        "3 goals",
-        "15 goals conceded",
-        "knockout stage",
-        "Japan",
-        "South Korea"
-      ],
-      "keywords_cn": [
-        "亚足联5队",
-        "进3球",
-        "丢15球",
-        "淘汰赛全灭",
-        "日韩内战",
-        "亚洲足球差距"
-      ],
-      "content_type": "数据对比",
-      "score": 90,
-      "controversy_level": "high",
-      "target_emotion": "愤怒",
-      "resonance_angle": "国足情结",
-      "series_id": "无",
-      "why_pick": "3球15球反差刺眼，能引出青训老话题",
-      "_category": "未分类",
-      "_column_id": "chen-du-kuai-xun",
-      "_column_name": "晨读快讯",
-      "_column_icon": "📰",
-      "_writing_style": "群聊播报体",
-      "_style_detail": "每条消息3-5句，格式为【事件概述】+一句话老六辣评。短句、快节奏、有信息量但不啰嗦。像一个人肉RSS但有态度。禁止长篇大论，每条独立成块。",
-      "_word_count_range": [
-        300,
-        500
-      ],
-      "_interaction_type": "prediction_poll",
-      "_interaction_guidance": "文末把判断抛给读者：'你觉得XX这笔转会能成吗？'，自己先给判断，再说理由。",
-      "_topic_domain": "足球快讯",
-      "_topic_guidance": "3-5条最新足球短消息加一句话辣评。可以是一条比赛结果+一条转会动态+一条花边/争议新闻。像微信群里的足球老哥早上发的第一条消息。每条独立成块，短句快节奏。",
-      "_data_source_hint": "match_preferred",
-      "_batch_name": "晨读",
-      "_batch_time": "08:00",
-      "_reader_scenario": "通勤/早咖啡，需要快速了解发生了什么",
-      "_overall_tone": "轻快、信息密度高、适合碎片化阅读",
-      "_rank_id": "topic-2"
-    },
-    {
-      "title": "没想到远藤航明夏合同到期，利物浦却先续约尼奥尼",
-      "angle": "从英媒两条人员动向切入：一边是远藤航预计明夏合同到期离队，基耶萨等3人也在离队名单里；一边是利物浦看好尼奥尼未来、有意加薪续约。老六的态度很明确：豪门更新换代不讲情面，先给谁合同，比嘴上说重视谁更实在。",
-      "keywords": [
-        "Liverpool",
-        "Wataru Endo",
-        "Trey Nyoni",
-        "Federico Chiesa",
-        "contract renewal"
-      ],
-      "keywords_cn": [
-        "利物浦",
-        "远藤航",
-        "尼奥尼",
-        "基耶萨",
-        "加薪续约",
-        "明夏离队"
-      ],
-      "content_type": "转会资讯",
-      "score": 92,
-      "controversy_level": "high",
-      "target_emotion": "好奇",
-      "resonance_angle": "名帅名宿沉浮",
-      "series_id": "无",
-      "why_pick": "豪门人员取舍有争议，续约离队反差足",
-      "_category": "转会官宣",
-      "_column_id": "chen-du-kuai-xun",
-      "_column_name": "晨读快讯",
-      "_column_icon": "📰",
-      "_writing_style": "群聊播报体",
-      "_style_detail": "每条消息3-5句，格式为【事件概述】+一句话老六辣评。短句、快节奏、有信息量但不啰嗦。像一个人肉RSS但有态度。禁止长篇大论，每条独立成块。",
-      "_word_count_range": [
-        300,
-        500
-      ],
-      "_interaction_type": "prediction_poll",
-      "_interaction_guidance": "文末把判断抛给读者：'你觉得XX这笔转会能成吗？'，自己先给判断，再说理由。",
-      "_topic_domain": "足球快讯",
-      "_topic_guidance": "3-5条最新足球短消息加一句话辣评。可以是一条比赛结果+一条转会动态+一条花边/争议新闻。像微信群里的足球老哥早上发的第一条消息。每条独立成块，短句快节奏。",
-      "_data_source_hint": "match_preferred",
-      "_batch_name": "晨读",
-      "_batch_time": "08:00",
-      "_reader_scenario": "通勤/早咖啡，需要快速了解发生了什么",
-      "_overall_tone": "轻快、信息密度高、适合碎片化阅读",
-      "_rank_id": "topic-0"
-    },
-    {
-      "title": "英超考文垂把半场1-0做成2-0，伊普斯维奇没把选择改回来",
+      "title": "皇家社会 vs 皇马，西甲队长这口气憋在变阵上",
       "content_type": "战术榜单",
-      "_supply_layer": "二级·突发",
-      "_is_recap": true
+      "_is_fixture": true
+    },
+    {
+      "title": "齐达内3次世界杯决赛与C罗5座欧冠的落差",
+      "content_type": "数据对比",
+      "_column_name": "战术榜单",
+      "_from_reservoir": true
     }
   ],
   "data_sources": {},
@@ -736,37 +1186,37 @@
       "2026-11-19",
       "2026-12-02"
     ],
-    "n": 81,
+    "n": 83,
     "batch_n": 2,
     "ok": false,
     "table": {
       "转会官宣": {
         "count": 4,
-        "pct": 4.9,
+        "pct": 4.8,
         "target": 30.0,
         "over": false
       },
       "中国足球": {
         "count": 7,
-        "pct": 8.6,
+        "pct": 8.4,
         "target": 25.0,
         "over": false
       },
       "冲突舆情": {
         "count": 2,
-        "pct": 2.5,
+        "pct": 2.4,
         "target": 20.0,
         "over": false
       },
       "未分类": {
-        "count": 36,
-        "pct": 44.4,
+        "count": 38,
+        "pct": 45.8,
         "target": 15.0,
         "over": true
       },
       "战报比分": {
         "count": 32,
-        "pct": 39.5,
+        "pct": 38.6,
         "target": 10.0,
         "over": true
       }
@@ -774,16 +1224,16 @@
   },
   "mix_overshoot": [
     {
-      "type": "战报比分",
-      "actual": 39.5,
-      "target": 10.0,
-      "delta": 29.5
+      "type": "未分类",
+      "actual": 45.8,
+      "target": 15.0,
+      "delta": 30.8
     },
     {
-      "type": "未分类",
-      "actual": 44.4,
-      "target": 15.0,
-      "delta": 29.4
+      "type": "战报比分",
+      "actual": 38.6,
+      "target": 10.0,
+      "delta": 28.6
     }
   ],
   "image_floor": {
@@ -794,13 +1244,13 @@
   "supply_layers": {
     "total": 2,
     "counts": {
-      "一级·确定性": 0,
-      "二级·突发": 1,
+      "一级·确定性": 1,
+      "二级·突发": 0,
       "三级·软性": 1
     },
     "ratios": {
-      "一级·确定性": 0.0,
-      "二级·突发": 50.0,
+      "一级·确定性": 50.0,
+      "二级·突发": 0.0,
       "三级·软性": 50.0
     },
     "targets": {
@@ -809,8 +1259,8 @@
       "三级·软性": 20.0
     },
     "deviations": {
-      "一级·确定性": -30.0,
-      "二级·突发": 0.0,
+      "一级·确定性": 20.0,
+      "二级·突发": -50.0,
       "三级·软性": 30.0
     },
     "unclassified": 0,
@@ -825,15 +1275,9 @@
   },
   "degrade_events": [
     {
-      "环节": "战报标题含比分",
-      "原因": "「英超考文垂把半场1-0做成2-0，伊普斯」",
-      "处置": "兜底放行，但记入待复盘（R11 口径：比分式标题 CTR 0.49%）",
-      "数量": 1
-    },
-    {
-      "环节": "标题评分记分",
-      "原因": "0分：[三要素] 标题信息量不足（三要素只命中 2/3，下限 2 项且须含专名）。缺：一个可检索的专名（球",
-      "处置": "不阻断发布，已尝试重拟与三要素兜底（v2 只记分）",
+      "环节": "配图补齐",
+      "原因": "真实图源只拿到 2 张",
+      "处置": "用 1 张原创信息图补到 3 张",
       "数量": 1
     },
     {
@@ -841,23 +1285,11 @@
       "原因": "真实图源只拿到 2 张",
       "处置": "用 1 张原创信息图补到 3 张",
       "数量": 1
-    },
-    {
-      "环节": "标题三要素",
-      "原因": "缺可用数字/专名，拼不出兜底标题",
-      "处置": "保留原题发布，metadata 记 title_elements.count",
-      "数量": 1
-    },
-    {
-      "环节": "配图补齐",
-      "原因": "真实图源只拿到 1 张",
-      "处置": "用 2 张原创信息图补到 3 张",
-      "数量": 1
     }
   ],
   "type": "match_analysis",
   "quota": {
-    "batch": "morning",
+    "batch": "noon",
     "max_articles": 2,
     "uplifted": false,
     "reason": null,
@@ -869,43 +1301,39 @@
     "detail": "常态 2 篇",
     "source": "策略手册 第五章 / 完善计划 12.1"
   },
-  "ranker_mode": "llm",
+  "ranker_mode": "rule",
   "batch_mix": {
     "slots": [
       "main",
       "data"
     ],
-    "picked": [
-      {
-        "slot": "main",
-        "type": "数据对比",
-        "title": "亚足联5队进3球丢15球，没想到淘汰赛全灭了"
-      },
-      {
-        "slot": "extra",
-        "type": "转会资讯",
-        "title": "没想到远藤航明夏合同到期，利物浦却先续约尼奥尼"
-      }
-    ],
+    "picked": [],
     "degraded": [
-      "main 槽用次优类型补位",
+      "main 槽无可用候选（不凑数，本批少写 1 篇）",
       "data 槽无可用候选（不凑数，本批少写 1 篇）"
     ],
     "skipped": [
       {
         "type": "转会资讯",
-        "title": "130万欧德国后卫伦特，原来要来中国球队了"
+        "title": "没想到张玉宁被中超队问价，于金永离队概率更大"
+      },
+      {
+        "type": "八卦趣事",
+        "title": "辽足解散6年8161万债权，曲乐恒护理费还在累计"
       }
     ],
-    "day_counts": {},
-    "selected": 2,
+    "day_counts": {
+      "战术榜单": 1,
+      "数据对比": 1
+    },
+    "selected": 0,
     "requested": 2
   },
   "batches_generated": [
-    "morning"
+    "noon"
   ],
-  "last_batch": "morning",
-  "last_updated": "2026-12-02 08:11:44",
+  "last_batch": "noon",
+  "last_updated": "2026-12-02 12:03:21",
   "batches_completed": [
     "morning"
   ]
