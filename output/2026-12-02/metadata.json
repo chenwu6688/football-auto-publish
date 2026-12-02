@@ -291,7 +291,17 @@
         "images": 3,
         "degraded": []
       },
-      "recap_match_id": "560668"
+      "recap_match_id": "560668",
+      "performance": {
+        "reads": 3,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 130,
+        "follower_reads": 0,
+        "click_rate": 0.02
+      },
+      "platform_id": "7714492135592215074"
     },
     {
       "index": 2,
@@ -605,7 +615,17 @@
         "cta": true,
         "images": 3,
         "degraded": []
-      }
+      },
+      "performance": {
+        "reads": 0,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 442,
+        "follower_reads": 0,
+        "click_rate": 0.0
+      },
+      "platform_id": "7714492395760534031"
     }
   ],
   "topics": [

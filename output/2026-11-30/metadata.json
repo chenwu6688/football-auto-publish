@@ -287,11 +287,12 @@
       },
       "recap_match_id": "565872",
       "performance": {
-        "reads": 1,
+        "reads": 3,
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 917,
+        "retention_rate": 0.6433,
+        "impressions": 2177,
         "follower_reads": 0,
         "click_rate": 0.0
       },
@@ -633,7 +634,8 @@
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 1118,
+        "retention_rate": 0.1667,
+        "impressions": 2411,
         "follower_reads": 0,
         "click_rate": 0.0
       },
@@ -920,9 +922,10 @@
         "comments": 1,
         "likes": 0,
         "shares": 0,
-        "impressions": 1121,
+        "retention_rate": 0.2926,
+        "impressions": 2450,
         "follower_reads": 0,
-        "click_rate": 0.02
+        "click_rate": 0.01
       },
       "platform_id": "7713812386959950362"
     },
@@ -1249,7 +1252,8 @@
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 705,
+        "retention_rate": 0.0,
+        "impressions": 1968,
         "follower_reads": 0,
         "click_rate": 0.0
       },
@@ -1542,11 +1546,12 @@
         "degraded": []
       },
       "performance": {
-        "reads": 1,
+        "reads": 6,
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 420,
+        "retention_rate": 0.1962,
+        "impressions": 1755,
         "follower_reads": 0,
         "click_rate": 0.0
       },
@@ -1853,13 +1858,14 @@
         "degraded": []
       },
       "performance": {
-        "reads": 18,
+        "reads": 55,
         "comments": 0,
-        "likes": 0,
+        "likes": 1,
         "shares": 0,
-        "impressions": 710,
+        "retention_rate": 0.3841,
+        "impressions": 2680,
         "follower_reads": 0,
-        "click_rate": 0.03
+        "click_rate": 0.02
       },
       "platform_id": "7713905310242505231"
     }
