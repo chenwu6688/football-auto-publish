@@ -1,7 +1,7 @@
 {
   "version": 1,
   "date": "2026-12-02",
-  "generated_at": "2026-12-02 16:14:33",
+  "generated_at": "2026-12-02 16:18:38",
   "board_total": 132,
   "diag": {
     "providers": {
@@ -10,28 +10,28 @@
         "count": 50,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 2.82
+        "elapsed_s": 2.44
       },
       "weibo": {
         "status": "ok",
         "count": 52,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.06
+        "elapsed_s": 0.97
       },
       "dongqiudi": {
         "status": "empty",
         "count": 0,
         "kind": "media",
         "tier": "P0",
-        "elapsed_s": 0.32
+        "elapsed_s": 0.43
       },
       "tieba": {
         "status": "ok",
         "count": 30,
         "kind": "ugc",
         "tier": "P0",
-        "elapsed_s": 1.59
+        "elapsed_s": 1.27
       },
       "sina_sports": {
         "status": "disabled",
@@ -71,8 +71,8 @@
   "football_hits": [
     {
       "word": "KPL转会期大换血",
-      "rank": 22,
-      "heat": 240767,
+      "rank": 9,
+      "heat": 320649,
       "source": "weibo",
       "kind": "board",
       "url": "",
@@ -81,8 +81,8 @@
     },
     {
       "word": "KPL转会期你别闹了",
-      "rank": 29,
-      "heat": 235042,
+      "rank": 28,
+      "heat": 233331,
       "source": "weibo",
       "kind": "board",
       "url": "",
