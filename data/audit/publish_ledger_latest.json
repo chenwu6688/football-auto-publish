@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "date": "2026-12-01",
-  "generated_at": "2026-12-01 10:06:37",
-  "batch_filter": "evening",
+  "date": "2026-12-02",
+  "generated_at": "2026-12-02 00:11:43",
+  "batch_filter": "morning",
   "counts": {
     "total": 2,
     "published": 2,
@@ -31,7 +31,7 @@
     "available": true,
     "reason": "",
     "scope": "day_cumulative",
-    "path": "/home/runner/work/_temp/output/2026-12-01/metadata.json",
+    "path": "/home/runner/work/_temp/output/2026-12-02/metadata.json",
     "drafts": 2,
     "dropped_compliance": 0,
     "draft_total": 2,
@@ -44,19 +44,19 @@
   },
   "records": [
     {
-      "title": "意甲罗马在聚光灯下，博洛尼亚 vs 罗马老将悄悄攒劲",
+      "title": "英超考文垂把半场1-0做成2-0，伊普斯维奇没把选择改回来",
       "slug": "",
-      "batch_name": "晚间",
-      "platform_id": "7714274394180272691",
+      "batch_name": "晨读",
+      "platform_id": "7714492135592215074",
       "reason": "",
       "images": 3,
       "status": "published"
     },
     {
-      "title": "米卢82岁探访塞尔维亚U17，原来国足主帅这样被记住",
+      "title": "没想到亚足联5队淘汰赛外战进3球丢15球",
       "slug": "",
-      "batch_name": "晚间",
-      "platform_id": "7714274695541981705",
+      "batch_name": "晨读",
+      "platform_id": "7714492395760534031",
       "reason": "",
       "images": 3,
       "status": "published"
