@@ -1,8 +1,8 @@
 {
   "version": 1,
   "date": "2026-12-02",
-  "generated_at": "2026-12-02 12:02:28",
-  "board_total": 130,
+  "generated_at": "2026-12-02 16:14:33",
+  "board_total": 132,
   "diag": {
     "providers": {
       "baidu": {
@@ -10,28 +10,28 @@
         "count": 50,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.43
+        "elapsed_s": 2.82
       },
       "weibo": {
         "status": "ok",
-        "count": 50,
+        "count": 52,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.12
+        "elapsed_s": 1.06
       },
       "dongqiudi": {
         "status": "empty",
         "count": 0,
         "kind": "media",
         "tier": "P0",
-        "elapsed_s": 0.88
+        "elapsed_s": 0.32
       },
       "tieba": {
         "status": "ok",
         "count": 30,
         "kind": "ugc",
         "tier": "P0",
-        "elapsed_s": 1.72
+        "elapsed_s": 1.59
       },
       "sina_sports": {
         "status": "disabled",
@@ -70,19 +70,19 @@
   },
   "football_hits": [
     {
-      "word": "U17国足遗憾谢幕！队长2次痛哭",
-      "rank": 11,
-      "heat": 0,
-      "source": "baidu",
+      "word": "KPL转会期大换血",
+      "rank": 22,
+      "heat": 240767,
+      "source": "weibo",
       "kind": "board",
       "url": "",
       "published_at": "",
       "entities": []
     },
     {
-      "word": "青稚青训成绩",
-      "rank": 28,
-      "heat": 284087,
+      "word": "KPL转会期你别闹了",
+      "rank": 29,
+      "heat": 235042,
       "source": "weibo",
       "kind": "board",
       "url": "",
