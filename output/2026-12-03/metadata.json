@@ -322,7 +322,17 @@
         "cta": true,
         "images": 3,
         "degraded": []
-      }
+      },
+      "performance": {
+        "reads": 19,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 497,
+        "follower_reads": 0,
+        "click_rate": 0.04
+      },
+      "platform_id": "7714864202510320128"
     },
     {
       "index": 2,
@@ -657,7 +667,17 @@
         "cta": true,
         "images": 3,
         "degraded": []
-      }
+      },
+      "performance": {
+        "reads": 9,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 550,
+        "follower_reads": 0,
+        "click_rate": 0.02
+      },
+      "platform_id": "7714864529096409640"
     },
     {
       "index": 2,
@@ -989,7 +1009,17 @@
       "hot_event_key": "阿森纳#transfer",
       "hot_rank": 30,
       "hot_source": "dongqiudi",
-      "hot_channel": "media"
+      "hot_channel": "media",
+      "performance": {
+        "reads": 0,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 116,
+        "follower_reads": 0,
+        "click_rate": 0.0
+      },
+      "platform_id": "7714924394895786539"
     },
     {
       "index": 3,
@@ -1310,7 +1340,17 @@
         "cta": true,
         "images": 3,
         "degraded": []
-      }
+      },
+      "performance": {
+        "reads": 2,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 136,
+        "follower_reads": 0,
+        "click_rate": 0.01
+      },
+      "platform_id": "7714924694599680554"
     }
   ],
   "topics": [
