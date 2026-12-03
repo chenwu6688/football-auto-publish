@@ -1,7 +1,7 @@
 {
   "version": 1,
   "date": "2026-12-03",
-  "generated_at": "2026-12-03 12:03:50",
+  "generated_at": "2026-12-03 18:03:34",
   "board_total": 131,
   "diag": {
     "providers": {
@@ -10,28 +10,28 @@
         "count": 50,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.53
+        "elapsed_s": 1.43
       },
       "weibo": {
         "status": "ok",
         "count": 51,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.07
+        "elapsed_s": 1.0
       },
       "dongqiudi": {
-        "status": "ok",
-        "count": 30,
+        "status": "empty",
+        "count": 0,
         "kind": "media",
         "tier": "P0",
-        "elapsed_s": 0.2
+        "elapsed_s": 0.55
       },
       "tieba": {
         "status": "ok",
         "count": 30,
         "kind": "ugc",
         "tier": "P0",
-        "elapsed_s": 1.52
+        "elapsed_s": 2.62
       },
       "sina_sports": {
         "status": "disabled",
@@ -66,62 +66,9 @@
     },
     "errors": [],
     "stale_dropped": 0,
-    "unknown_time": 8
+    "unknown_time": 0
   },
-  "football_hits": [
-    {
-      "word": "冷暖将大逆转",
-      "rank": 19,
-      "heat": 0,
-      "source": "baidu",
-      "kind": "board",
-      "url": "",
-      "published_at": "",
-      "entities": []
-    },
-    {
-      "word": "过日子人把399元“北大lulu”买断货",
-      "rank": 29,
-      "heat": 0,
-      "source": "baidu",
-      "kind": "board",
-      "url": "",
-      "published_at": "",
-      "entities": []
-    },
-    {
-      "word": "混团世界杯：法国vs瑞典",
-      "rank": 35,
-      "heat": 0,
-      "source": "baidu",
-      "kind": "board",
-      "url": "",
-      "published_at": "",
-      "entities": []
-    }
-  ],
-  "candidates": [
-    {
-      "word": "孔萨畅谈加盟阿森纳后初期经历、阿尔特塔影响、队内位置竞争",
-      "rank": 30,
-      "heat": 0,
-      "source": "dongqiudi",
-      "entities": [
-        "阿森纳"
-      ],
-      "support": [
-        {
-          "title": "孔萨畅谈加盟阿森纳后初期经历、阿尔特塔影响、队内位置竞争",
-          "url": "https://www.dongqiudi.com/articles/6721905.html",
-          "source": "dongqiudi"
-        }
-      ],
-      "event_key": "阿森纳#transfer",
-      "providers": [
-        "dongqiudi"
-      ],
-      "channel": "media"
-    }
-  ],
+  "football_hits": [],
+  "candidates": [],
   "note": "热搜词只作选题线索；候选必须带支撑报道才会被产出。football_hits 是榜单的足球切片，用于事后核对「今天到底热了什么」。"
 }
