@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "date": "2026-12-02",
-  "generated_at": "2026-12-02 08:22:48",
-  "batch_filter": "evening",
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03 00:15:33",
+  "batch_filter": "morning",
   "counts": {
     "total": 2,
     "published": 2,
@@ -31,7 +31,7 @@
     "available": true,
     "reason": "",
     "scope": "day_cumulative",
-    "path": "/home/runner/work/_temp/output/2026-12-02/metadata.json",
+    "path": "/home/runner/work/_temp/output/2026-12-03/metadata.json",
     "drafts": 2,
     "dropped_compliance": 0,
     "draft_total": 2,
@@ -44,19 +44,19 @@
   },
   "records": [
     {
-      "title": "德甲不来梅没人关注，门将算盘比法兰克福精，A vs B看落差",
+      "title": "切尔西补时连进2球，没想到阿隆索又完成补时绝杀",
       "slug": "",
-      "batch_name": "晚间",
-      "platform_id": "7714618697134981632",
+      "batch_name": "晨读",
+      "platform_id": "7714864202510320128",
       "reason": "",
       "images": 3,
       "status": "published"
     },
     {
-      "title": "浮嶋敏 vs 中国青训，没想到答案在非洲野犬",
+      "title": "没想到德国杯1/8，法兰克福5-2多特蒙德",
       "slug": "",
-      "batch_name": "晚间",
-      "platform_id": "7714619006069654016",
+      "batch_name": "晨读",
+      "platform_id": "7714864529096409640",
       "reason": "",
       "images": 3,
       "status": "published"
