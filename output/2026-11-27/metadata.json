@@ -332,12 +332,12 @@
         "degraded": []
       },
       "performance": {
-        "reads": 4,
+        "reads": 5,
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "retention_rate": 0.075,
-        "impressions": 2229,
+        "retention_rate": 0.05,
+        "impressions": 2696,
         "follower_reads": 0,
         "click_rate": 0.0
       },
@@ -651,12 +651,12 @@
         "degraded": []
       },
       "performance": {
-        "reads": 1,
+        "reads": 2,
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "retention_rate": 0.0,
-        "impressions": 2305,
+        "retention_rate": 0.5,
+        "impressions": 2780,
         "follower_reads": 0,
         "click_rate": 0.0
       },
@@ -934,12 +934,12 @@
         "degraded": []
       },
       "performance": {
-        "reads": 20,
+        "reads": 21,
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "retention_rate": 0.3971,
-        "impressions": 2718,
+        "retention_rate": 0.386,
+        "impressions": 3429,
         "follower_reads": 0,
         "click_rate": 0.01
       },
@@ -1217,8 +1217,8 @@
         "comments": 1,
         "likes": 0,
         "shares": 0,
-        "retention_rate": 0.1429,
-        "impressions": 2344,
+        "retention_rate": 0.1333,
+        "impressions": 3082,
         "follower_reads": 0,
         "click_rate": 0.0
       },
@@ -1523,14 +1523,14 @@
         "degraded": []
       },
       "performance": {
-        "reads": 224,
+        "reads": 244,
         "comments": 20,
         "likes": 0,
         "shares": 0,
-        "retention_rate": 0.4167,
-        "impressions": 3823,
+        "retention_rate": 0.4537,
+        "impressions": 4552,
         "follower_reads": 1,
-        "click_rate": 0.06
+        "click_rate": 0.05
       },
       "platform_id": "7712790078942233114"
     },
@@ -1804,13 +1804,13 @@
         "degraded": []
       },
       "performance": {
-        "reads": 3,
+        "reads": 4,
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "retention_rate": 0.0,
-        "impressions": 2145,
-        "follower_reads": 0,
+        "retention_rate": 0.358,
+        "impressions": 3187,
+        "follower_reads": 1,
         "click_rate": 0.0
       },
       "platform_id": "7712790389098431014"
