@@ -11,8 +11,8 @@
 
 判据（不是拍脑袋，见输出里的 monotonic / peer_gap 两项）：
   - **我方单调性**：通过组的阅读中位必须高于被拦组，否则闸门没有区分度；
-  - **不误杀头部**：头部通过率不得低于我方通过率（尺子不能比行业头部还紧）；
-  - **不误杀头部 TOP10**：头部前 10 条通过率 ≥80%；
+  - **不误杀头部**：头部通过率不得低于**校准时的固定基准**（尺子不能比行业头部还紧）；
+  - **不误杀头部 TOP10**：头部前 10 条通过率 ≥70%；
   - **有改进压力**：我方通过率落在 20%~85%（太高=形同虚设，太低=天天打回自己）。
 
 用法：
@@ -46,6 +46,17 @@ PEER_TOP_N = 10
 # 样本替换后反复红（红久必被 `|| echo` 软化，那是 11-03 已踩过的坑）。
 PEER_TOP_MIN_PASS = 0.70
 OURS_PASS_MIN, OURS_PASS_MAX = 0.20, 0.85
+
+# 头部通过率的**固定下限**＝尺子校准时我方 90 篇实发稿的通过率 0.61。
+# 来源：data/audit/title_elements_2026-11-05.md（我方 90 篇 0.61，头部 181 条 0.71，
+# TOP10 8/10，45 项口径自检全过）——当时判「头部 ≥ 我方」，即尺子没有比头部紧。
+#
+# 2026-11-23 起这条判据开始假红：供给侧注入标题素材后我方通过率 0.61→0.79，
+# 首次超过头部固定的 0.71；而头部样本 181 条、TOP10 8/10、自检 45 项**一个都没变**
+# ——尺子没动，动的是被改造对象。拿「当前我方通过率」当基准，等于拿改造效果
+# 反过来判改造是否过头，必然在成功那天翻向。红久必被 `|| echo` 软化（11-03 旧病），
+# 所以基准必须冻结在校准那天，当前我方通过率只作为观测值印在报告里。
+OURS_CALIBRATION_PASS_RATE = 0.61
 
 
 def _load_ours() -> list[dict]:
@@ -147,9 +158,11 @@ def build_report() -> dict:
         "monotonic": mono,
         "peer_top_pass": f"{top_pass}/{len(peer_rows)}" if peer_rows else None,
         "peer_top_rate": top_rate,
-        # 尺子比头部还紧 = 做紧了；可通过率过高 = 形同虚设
-        "looser_than_peers": (peer_rate is not None and ours_rate is not None
-                              and peer_rate >= ours_rate),
+        # 尺子比头部还紧 = 做紧了。基准是**冻结的校准值**，不是当前 ours_rate：
+        # 我方是被改造对象，通过率随供给侧注入持续上升，拿它当基准会把改造成功
+        # 误判成尺子做紧（11-23 起真红过）。peer_rate 为 None = 未判定，不算通过。
+        "peer_floor_ok": (peer_rate is not None
+                          and peer_rate >= OURS_CALIBRATION_PASS_RATE),
         "within_pressure_band": (ours_rate is not None
                                  and OURS_PASS_MIN <= ours_rate <= OURS_PASS_MAX),
     }
@@ -157,7 +170,8 @@ def build_report() -> dict:
             "thresholds": {"min_elements": te.MIN_ELEMENTS,
                            "require_proper": te.REQUIRE_PROPER,
                            "ours_pass_band": [OURS_PASS_MIN, OURS_PASS_MAX],
-                           "peer_top_pass_min": PEER_TOP_MIN_PASS}}
+                           "peer_top_pass_min": PEER_TOP_MIN_PASS,
+                           "peer_floor": OURS_CALIBRATION_PASS_RATE}}
 
 
 def render_md(rep: dict) -> str:
@@ -182,8 +196,9 @@ def render_md(rep: dict) -> str:
           f"{rep['thresholds']['ours_pass_band'][1]:.0%}）→ "
           f"{'✅' if v['within_pressure_band'] else '❌'}",
           f"- 单调性（通过组中位 > 被拦组）→ {'✅' if v['monotonic'] else '❌'}",
-          f"- 头部通过率 {v['peers_pass_rate']:.0%} ≥ 我方 {v['ours_pass_rate']:.0%} → "
-          f"{'✅' if v['looser_than_peers'] else '❌（尺子比行业头部还紧）'}",
+          f"- 头部通过率 {v['peers_pass_rate']:.0%} ≥ 校准基准 "
+          f"{OURS_CALIBRATION_PASS_RATE:.0%}（我方当前 {v['ours_pass_rate']:.0%}，仅观测）→ "
+          f"{'✅' if v['peer_floor_ok'] else '❌（尺子比行业头部还紧）'}",
           f"- 头部 TOP{PEER_TOP_N} 通过 {v['peer_top_pass']} → "
           f"{'✅' if (v['peer_top_rate'] or 0) >= PEER_TOP_MIN_PASS else '❌（误杀头部爆款）'}",
           "",
@@ -205,13 +220,13 @@ def main(argv=None) -> int:
         v = rep["verdict"]
         print(f"ours_pass={v['ours_pass_rate']} peers_pass={v['peers_pass_rate']} "
               f"monotonic={v['monotonic']} peer_top={v['peer_top_pass']} "
-              f"band={v['within_pressure_band']} looser={v['looser_than_peers']}")
+              f"band={v['within_pressure_band']} peer_floor={v['peer_floor_ok']}")
     else:
         print(render_md(rep))
 
     v = rep["verdict"]
     bad = (v["monotonic"] is False) or (v["within_pressure_band"] is False) \
-        or (v["looser_than_peers"] is False) \
+        or (v["peer_floor_ok"] is False) \
         or ((v["peer_top_rate"] is not None) and v["peer_top_rate"] < PEER_TOP_MIN_PASS)
     return 1 if bad else 0
 

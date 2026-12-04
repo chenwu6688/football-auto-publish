@@ -12,7 +12,10 @@
      的子集（防止同一件事两处各写各的，10-24 比分口径事故）
   B. 尺子判据（硬项）—— 用两组真实数据复算（我方 88 篇实发稿 + 头部 181 条对标）：
        · 我方单调：通过组阅读中位 > 被拦组（否则没有区分度）
-       · 头部不误杀：头部通过率 ≥ 我方，且头部 TOP10 通过率 ≥70%
+       · 头部不误杀：头部通过率 ≥ 冻结的校准基准 0.61（11-05，来源见
+         analyze_title_elements.py），且头部 TOP10 通过率 ≥70%；
+         **不能用「当前我方通过率」当基准**——我方是被改造对象，通过率随供给侧
+         注入上涨，11-23 起超过头部固定 0.71 后旧判据会把改造成功判成尺子做紧
        · 有压力：我方通过率在 20%~85%（太高=形同虚设，太低=天天打回）
   C. 出口接入（硬项）—— 两个评分器对「缺项标题」必须返回 0 分且理由带 `[三要素]`，
      对「齐全标题」必须 >0；且 `[三要素]` 分桶不能被算成 A1 硬违规（存量不该拖红）
@@ -39,6 +42,12 @@ sys.path.insert(0, str(PROJECT_ROOT))
 sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
 
 import title_elements  # noqa: E402
+from analyze_title_elements import (  # noqa: E402
+    OURS_CALIBRATION_PASS_RATE,
+    OURS_PASS_MAX,
+    OURS_PASS_MIN,
+    PEER_TOP_MIN_PASS,
+)
 
 AUDIT_DIR = PROJECT_ROOT / "data" / "audit"
 OUTPUT_DIR = PROJECT_ROOT / "output"
@@ -50,9 +59,10 @@ CST = timezone(timedelta(hours=8))
 # + `_TITLE_ELEMENTS_RULE`（2 处：预测稿/突发稿，只有规则没有结构化素材）。
 # 三者都算「把数字摊给模型」，任何一个降为 0 都应该 FAIL。
 MIN_TITLE_BLOCK_CALLS = 6
-# 尺子判据阈值与 analyze_title_elements 同源，这里只做「有没有越界」的复核
-PASS_BAND = (0.20, 0.85)
-PEER_TOP_MIN = 0.70
+# 判据阈值只在 analyze_title_elements 定义一处，这里 import 后复核有没有越界，
+# 避免「同一量两处各写各的」（10-24 比分口径事故）。
+PASS_BAND = (OURS_PASS_MIN, OURS_PASS_MAX)
+PEER_TOP_MIN = PEER_TOP_MIN_PASS
 
 
 def _today() -> str:
@@ -113,7 +123,7 @@ def _check_ruler() -> dict:
     rate = v.get("ours_pass_rate")
     band = bool(rate is not None and PASS_BAND[0] <= rate <= PASS_BAND[1])
     top_rate = v.get("peer_top_rate")
-    ok = bool(v.get("monotonic")) and bool(v.get("looser_than_peers")) and band \
+    ok = bool(v.get("monotonic")) and bool(v.get("peer_floor_ok")) and band \
         and (top_rate is not None and top_rate >= PEER_TOP_MIN)
     return {"item": "尺子判据（真实数据复算）", "ok": ok, "skipped": False,
             "verdict": v, "coverage": {"ours": ours.get("coverage"),
@@ -123,7 +133,8 @@ def _check_ruler() -> dict:
                 f"通过组中位 {ours['passed']['median']} / 被拦组中位 {ours['blocked']['median']}"
                 f"（单调 {'✅' if v.get('monotonic') else '❌'}）",
                 f"头部 {peers['n']} 条：通过 {v.get('peers_pass_rate')}"
-                f"（≥ 我方 {'✅' if v.get('looser_than_peers') else '❌'}），"
+                f"（≥ 校准基准 {OURS_CALIBRATION_PASS_RATE:.2f} "
+                f"{'✅' if v.get('peer_floor_ok') else '❌'}），"
                 f"TOP10 通过 {v.get('peer_top_pass')}"
                 f"（≥{PEER_TOP_MIN:.0%} {'✅' if (top_rate or 0) >= PEER_TOP_MIN else '❌'}）",
                 f"我方压力带 {PASS_BAND[0]:.0%}~{PASS_BAND[1]:.0%}："

@@ -308,7 +308,7 @@ items:
     tiers: [code-change]
     kind: hard
     scope: quality
-    why: 三要素口径 + 尺子校准（含 181 条头部样本的单调性判据）
+    why: 三要素口径 + 尺子校准（181 条头部样本的单调性判据；头部通过率下限用 11-05 冻结基准，不能用会随改造上涨的我方通过率）
     negative: null
   title_anchor:
     tiers: [code-change]

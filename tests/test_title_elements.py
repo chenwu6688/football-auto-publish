@@ -104,7 +104,7 @@ class TestVerifyScript(unittest.TestCase):
                       "coverage": {}},
             "verdict": {"ours_pass_rate": 0.6, "peers_pass_rate": 0.7, "monotonic": False,
                         "peer_top_pass": "8/10", "peer_top_rate": 0.8,
-                        "looser_than_peers": True, "within_pressure_band": True},
+                        "peer_floor_ok": True, "within_pressure_band": True},
         }
         with mock.patch("analyze_title_elements.build_report", return_value=fake):
             r = self.v._check_ruler()
@@ -119,11 +119,32 @@ class TestVerifyScript(unittest.TestCase):
                       "coverage": {}},
             "verdict": {"ours_pass_rate": 0.99, "peers_pass_rate": 0.83, "monotonic": True,
                         "peer_top_pass": "10/10", "peer_top_rate": 1.0,
-                        "looser_than_peers": True, "within_pressure_band": False},
+                        "peer_floor_ok": True, "within_pressure_band": False},
         }
         with mock.patch("analyze_title_elements.build_report", return_value=fake):
             r = self.v._check_ruler()
         self.assertFalse(r["ok"])
+
+    def test_ruler_not_ok_when_peer_below_floor(self):
+        """头部通过率低于冻结基准时必须 FAIL（负向：判据不是恒真）。"""
+        fake = {
+            "ours": {"n": 100, "passed": {"n": 79, "median": 10}, "blocked": {"n": 21, "median": 3},
+                     "coverage": {}},
+            "peers": {"n": 100, "passed": {"n": 50, "median": 800}, "blocked": {"n": 50, "median": 100},
+                      "coverage": {}},
+            "verdict": {"ours_pass_rate": 0.79, "peers_pass_rate": 0.50, "monotonic": True,
+                        "peer_top_pass": "8/10", "peer_top_rate": 0.8,
+                        "peer_floor_ok": False, "within_pressure_band": True},
+        }
+        with mock.patch("analyze_title_elements.build_report", return_value=fake):
+            r = self.v._check_ruler()
+        self.assertFalse(r["ok"])
+
+    def test_thresholds_single_sourced(self):
+        """阈值只在 analyze 定义一处，验收脚本不得另写一份（10-24 比分口径事故的规矩）。"""
+        import analyze_title_elements as at
+        self.assertEqual(self.v.PASS_BAND, (at.OURS_PASS_MIN, at.OURS_PASS_MAX))
+        self.assertEqual(self.v.PEER_TOP_MIN, at.PEER_TOP_MIN_PASS)
 
     def test_supply_side_fails_when_no_injection(self):
         with mock.patch.object(self.v, "_count_title_block_calls",
@@ -179,6 +200,50 @@ class TestGateEscapeHatch(unittest.TestCase):
             r = v.check_question_quota()
         self.assertIsNone(r["ok"])
         self.assertTrue(r["pending"])
+
+
+class TestRulerBaseline(unittest.TestCase):
+    """尺子松紧的基准必须冻结，不能用「当前我方通过率」这个会动的量。
+
+    11-23 起我方通过率随供给侧注入从 0.61 涨到 0.79，超过头部固定的 0.71，
+    旧判据 `peer_rate >= ours_rate` 当场翻向——尺子、头部样本、自检一个没变，
+    红的却是「改造成功」。这组用例把「改造成功不许翻红」和「真做紧仍要红」都钉住。
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.at = _load("analyze_title_elements_baseline", "scripts/analyze_title_elements.py")
+
+    @staticmethod
+    def _rows(n_pass, n_block):
+        ok = "1平2负只拿0.33分，中超这根独苗还能撑到2028吗？"
+        bad = "当年那个追风少年曲波，如今在基层默默带娃，他到底图个啥？"
+        return ([{"title": ok, "reads": 100} for _ in range(n_pass)]
+                + [{"title": bad, "reads": 1} for _ in range(n_block)])
+
+    def _verdict(self, peer_pass, peer_block, our_pass=10, our_block=0):
+        with mock.patch.object(self.at, "_load_ours",
+                               return_value=self._rows(our_pass, our_block)), \
+             mock.patch.object(self.at, "_load_peers",
+                               return_value=self._rows(peer_pass, peer_block)):
+            return self.at.build_report()["verdict"]
+
+    def test_success_does_not_flip_the_ruler(self):
+        """我方 10/10、头部 7/10：我方更高，但头部仍过冻结基准 0.61 → 判据通过。"""
+        v = self._verdict(7, 3)
+        self.assertEqual(v["ours_pass_rate"], 1.0)
+        self.assertEqual(v["peers_pass_rate"], 0.7)
+        self.assertTrue(v["peer_floor_ok"])
+
+    def test_really_tight_ruler_still_fails(self):
+        """头部 5/10 = 0.50 < 0.61 → 仍必须 FAIL（不是把红项直接删掉）。"""
+        v = self._verdict(5, 5)
+        self.assertEqual(v["peers_pass_rate"], 0.5)
+        self.assertFalse(v["peer_floor_ok"])
+
+    def test_baseline_comes_from_115_snapshot(self):
+        """冻结值必须可追溯到 11-05 校准报告（90 篇 0.61、头部 0.71）。"""
+        self.assertEqual(self.at.OURS_CALIBRATION_PASS_RATE, 0.61)
 
 
 if __name__ == "__main__":
