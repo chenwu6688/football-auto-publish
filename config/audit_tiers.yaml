@@ -289,7 +289,7 @@ items:
     kind: hard
     scope: ops
     why: 额度账本少记 = 按量扣钱；免费额度用完当天就停摆
-    negative: "把某个模型的 pct 改 1 个点，A 项必须变 FAIL（D 项）"
+    negative: "把某个模型的 pct 改 1 个点，A 项必须变 FAIL（D 项）；抹掉候选的 quota_synced_at，E 项必须变 FAIL（F 项）"
   scraper_diagnostics:
     tiers: [daily]
     kind: advisory

@@ -488,3 +488,94 @@ def test_sync_always_writes_quota_so_shrink_does_not_lag():
     usage = {"hy4": {"total_tokens": 0, "free_quota_total_tokens": 10_000_000}}
     new, _, _, _ = sq.sync(snap, usage, quota=QUOTA, rotation=[])
     assert new["hy4"]["free_quota_total_tokens"] == QUOTA
+
+
+# ============================================================
+# 10. 2026-12-04：停用模型留证 + 完整候选列表必须有后台依据
+# ============================================================
+
+def test_retired_overquota_model_keeps_evidence_but_zeroes_total():
+    """12-04 hy4 事故：已用 1,078,112 > 100 万后停用，不能抹掉事故证据。
+
+    total_tokens 必须归零（否则 0% 的模型被算成「已用 100 万」冲到用量榜首），
+    但历史用量要挪到 retired_total_tokens 留证，否则下次复盘查不到真实扣费来源。
+    """
+    snap = {"captured_at": "2026-12-04 15:19:22", "quota_total_tokens": QUOTA,
+            "models": {"hy4": {"remaining_pct": 0.0, "expires_at": "2027-11-09 11:41:10",
+                               "status": "已上线", "enabled": False}}}
+    usage = {"hy4": {"total_tokens": 1_078_112, "free_quota_pct": 26.9}}
+    new, changes, _, errors = sq.sync(snap, usage, quota=QUOTA, rotation=[])
+    assert not errors
+    assert new["hy4"]["total_tokens"] == 0
+    assert new["hy4"]["retired_total_tokens"] == 1_078_112
+    assert new["hy4"]["retired_at"] == "2026-12-04 15:19:22"
+    assert new["hy4"]["disabled"] is True
+    assert any("retired_total_tokens" in c for c in changes)
+
+
+def test_retired_zero_usage_does_not_write_fake_evidence():
+    """没用过的停用模型不该凭空多出 retired_total_tokens（缺数据不能编 0）。"""
+    snap = _snap(**{"hy3": (0.0, "2027-08-11 11:04:10", "已停止", False)})
+    new, _, _, _ = sq.sync(snap, {}, quota=QUOTA, rotation=[])
+    assert "retired_total_tokens" not in new["hy3"]
+
+
+_CAND = [("u", "k", "ok"), ("u", "k", "extra")]
+
+
+def _cand_snapshot():
+    return {"captured_at": "2026-12-04 15:19:22", "quota_total_tokens": QUOTA,
+            "models": {
+                "ok": {"remaining_pct": 80.0, "expires_at": "2027-08-11 11:04:10",
+                       "status": "已上线", "enabled": True},
+                "extra": {"remaining_pct": 90.0, "expires_at": "2027-10-26 09:32:41",
+                          "status": "已上线", "enabled": True},
+            }}
+
+
+def _cand_usage():
+    return {
+        "ok": {"total_tokens": 0, "quota_synced_at": "2026-12-04 15:19:22",
+               "free_quota_expires_at": "2027-08-11 11:04:10"},
+        "extra": {"total_tokens": 0, "quota_synced_at": "2026-12-04 15:19:22",
+                  "free_quota_expires_at": "2027-10-26 09:32:41"},
+    }
+
+
+def test_verify_candidate_backing_passes_for_evidenced_candidates():
+    rep = vq.check_candidate_backing(_cand_snapshot(), _cand_usage(), _CAND)
+    assert rep["ok"] is True
+
+
+@pytest.mark.parametrize("mutate,expect", [
+    (lambda s, u, c: (s, {**u, "extra": {k: v for k, v in u["extra"].items()
+                                        if k != "quota_synced_at"}}, c), "截图"),
+    (lambda s, u, c: (s, {**u, "extra": {**u["extra"],
+                                        "stale_since": "2026-11-17 10:25:20"}}, c), "stale_since"),
+    (lambda s, u, c: (s, {**u, "extra": {**u["extra"],
+                                        "free_quota_total_tokens": 10_000_000}}, c), "TPM"),
+    (lambda s, u, c: (s, {**u, "extra": {**u["extra"], "disabled": True}}, c), "disabled"),
+    (lambda s, u, c: ({**s, "models": {k: v for k, v in s["models"].items()
+                                      if k != "extra"}}, u, c), "查不到"),
+])
+def test_verify_candidate_backing_rejects_unbacked(mutate, expect):
+    """候选缺任一后台依据都必须 FAIL —— 只查轮换列表会漏掉 fallback 模型。"""
+    args = mutate(_cand_snapshot(), _cand_usage(), _CAND)
+    rep = vq.check_candidate_backing(*args)
+    assert rep["ok"] is False
+    assert any(expect in d for d in rep["detail"]), f"归因应含 {expect}：{rep['detail']}"
+
+
+def test_verify_candidate_negative_selftest():
+    """抹掉一个候选的截图证据，负向检查自身必须报红。"""
+    rep = vq.check_negative_candidates(_cand_snapshot(), _cand_usage(), _CAND)
+    assert rep["ok"] is True
+    assert any("抹掉" in d for d in rep["detail"])
+
+
+def test_verify_candidate_negative_selftest_fails_when_check_is_gutted(monkeypatch):
+    """负向自检的负向：把证据检查换成恒真后，负向项必须转红。"""
+    monkeypatch.setattr(vq, "check_candidate_backing",
+                        lambda *a, **k: {"ok": True, "detail": []})
+    rep = vq.check_negative_candidates(_cand_snapshot(), _cand_usage(), _CAND)
+    assert rep["ok"] is False

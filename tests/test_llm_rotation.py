@@ -40,14 +40,27 @@ _CAND = [
 ]
 
 
+def _evidenced(rec):
+    """补上后台截图确认字段（生产账本由 sync_llm_quota.py 写入，见 _has_quota_evidence）。
+
+    2026-12-04 起无这两个字段的模型一律拒调；测试夹具必须模拟真实账本，
+    否则测的是「一个生产上根本进不来的模型」。
+    """
+    rec.setdefault("quota_synced_at", "2026-12-04 15:19:22")
+    rec.setdefault("free_quota_expires_at", "2027-08-11 11:04:10")
+    return rec
+
+
 def _usage_with(**overrides):
     """构造 usage 字典：默认都未用、未禁用，overrides 覆盖个别模型。"""
     usage = {}
     for _u, _k, m in _CAND:
-        usage.setdefault(m, {"prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0})
+        usage.setdefault(m, _evidenced({"prompt_tokens": 0, "completion_tokens": 0,
+                                        "total_tokens": 0}))
     for m, v in overrides.items():
         usage.setdefault(m, {})
         usage[m].update(v)
+        _evidenced(usage[m])
     return usage
 
 
@@ -158,9 +171,9 @@ def test_is_model_available_threshold(tmp_path):
     q = utils.LLM_FREE_QUOTA_TOKENS
     th = utils.LLM_USAGE_THRESHOLD
     assert th == 0.90, f"阈值应为 0.90（剩余 10% 切换），实际 {th}"
-    assert utils._is_model_available("m", {"m": {"total_tokens": int(q * 0.91)}}) is False
-    assert utils._is_model_available("m", {"m": {"total_tokens": int(q * 0.50)}}) is True
-    assert utils._is_model_available("m", {"m": {"disabled": True}}) is False
+    assert utils._is_model_available("m", {"m": _evidenced({"total_tokens": int(q * 0.91)})}) is False
+    assert utils._is_model_available("m", {"m": _evidenced({"total_tokens": int(q * 0.50)})}) is True
+    assert utils._is_model_available("m", {"m": _evidenced({"disabled": True})}) is False
 
 
 def test_hard_cap_forces_skip(tmp_path):
@@ -170,8 +183,8 @@ def test_hard_cap_forces_skip(tmp_path):
     assert cap == 800_000, f"硬上限应为 800000，实际 {cap}"
     assert cap < q * utils.LLM_USAGE_THRESHOLD, "硬上限应低于阈值线，才能起保险丝作用"
     # 80万 / 100万 = 80% < 90% 阈值，但硬上限命中 → 不可用
-    assert utils._is_model_available("m", {"m": {"total_tokens": cap}}) is False
-    assert utils._is_model_available("m", {"m": {"total_tokens": cap - 1}}) is True
+    assert utils._is_model_available("m", {"m": _evidenced({"total_tokens": cap})}) is False
+    assert utils._is_model_available("m", {"m": _evidenced({"total_tokens": cap - 1})}) is True
 
 
 def test_stale_model_never_called(tmp_path):
@@ -182,10 +195,96 @@ def test_stale_model_never_called(tmp_path):
     锁形同不存在，只有这道还拦得住。
     """
     # 额度还剩满（100%），只有 stale 一个理由 → 也必须拒绝
-    rec = {"total_tokens": 0, "stale_since": "2026-11-17 10:25:20"}
+    rec = _evidenced({"total_tokens": 0, "stale_since": "2026-11-17 10:25:20"})
     assert utils._is_model_available("m", {"m": rec}) is False
     # 去掉 stale → 同一个记录立刻变可用（证明判据真的只看 stale，不是顺带被别的条件拦的）
-    assert utils._is_model_available("m", {"m": {"total_tokens": 0}}) is True
+    assert utils._is_model_available("m", {"m": _evidenced({"total_tokens": 0})}) is True
+
+
+def test_no_backend_evidence_is_never_available():
+    """第 4 道锁（2026-12-04）：后台截图没确认过的模型一律不可用。
+
+    账本「无记录」不等于「满额可用」—— 一旦 env 覆盖轮换列表或有人手工塞模型名，
+    旧逻辑会拿空记录算出 used=0，直接打过去产生按量费用（qwen-plus 事故的形态）。
+    两个字段缺一个都不行；补齐后同一个模型立刻可用，证明判据只看证据。
+    """
+    assert utils._is_model_available("m", {}) is False
+    assert utils._is_model_available("m", {"m": {"total_tokens": 0}}) is False
+    assert utils._is_model_available("m", {"m": {"total_tokens": 0,
+                                                  "quota_synced_at": "2026-12-04 15:19:22"}}) is False
+    assert utils._is_model_available("m", {"m": {"total_tokens": 0,
+                                                  "free_quota_expires_at": "2027-08-11 11:04:10"}}) is False
+    assert utils._is_model_available("m", {"m": _evidenced({"total_tokens": 0})}) is True
+
+
+def test_unconfirmed_candidate_is_skipped_and_reported_distinctly(tmp_path, monkeypatch):
+    """无依据的候选只跳过、不调用；异常文案与「额度耗尽」「stale」分开。"""
+    usage_file = tmp_path / "usage.json"
+    usage_file.write_text(json.dumps({"ok": _evidenced({"total_tokens": 0})}), encoding="utf-8")
+    monkeypatch.setattr(utils, "_save_llm_usage", lambda *a, **k: None)
+    calls = []
+    monkeypatch.setattr(utils, "call_llm",
+                        lambda url, key, model, messages, **kw: (calls.append(model), '{"ok": true}')[1])
+
+    out = []
+    with mock.patch("builtins.print", side_effect=lambda *a, **k: out.append(" ".join(map(str, a)))):
+        parsed, used = utils.call_llm_json(
+            [{"role": "user", "content": "x"}],
+            [("https://fake/v1", "k", "qwen-plus"), ("https://fake/v1", "k", "ok")],
+            usage_file=usage_file,
+        )
+    assert used == "ok" and parsed == {"ok": True}
+    assert "qwen-plus" not in calls, "无后台依据的模型绝不能被调用"
+    joined = "\n".join(out)
+    assert "后台截图从未确认过" in joined, f"跳过原因应指出无依据：{joined}"
+    assert "剩余 <=10%" not in joined, f"无依据被误报成额度耗尽：{joined}"
+
+
+def test_tpm_mistaken_as_quota_is_refused(tmp_path, monkeypatch):
+    """第 5 道锁（12-04 真实扣费根因）：TPM 1000 万被当免费额度时必须拒调。
+
+    账本不是「同步脚本写错」才危险：CI merge 冲突取错一侧、有人手改账本都能
+    把额度放大。运行期必须自己再验一次「大额额度有没有 paid_plan 依据」。
+    """
+    usage_file = tmp_path / "usage.json"
+    usage_file.write_text(json.dumps({
+        "hy4": _evidenced({"total_tokens": 1_000_000,
+                           "free_quota_total_tokens": 10_000_000}),
+        "ok": _evidenced({"total_tokens": 0}),
+    }), encoding="utf-8")
+    monkeypatch.setattr(utils, "_save_llm_usage", lambda *a, **k: None)
+    calls = []
+    monkeypatch.setattr(utils, "call_llm",
+                        lambda url, key, model, messages, **kw: (calls.append(model), '{"ok": true}')[1])
+
+    out = []
+    with mock.patch("builtins.print", side_effect=lambda *a, **k: out.append(" ".join(map(str, a)))):
+        _p, used = utils.call_llm_json(
+            [{"role": "user", "content": "x"}],
+            [("https://fake/v1", "k", "hy4"), ("https://fake/v1", "k", "ok")],
+            usage_file=usage_file,
+        )
+    assert used == "ok" and "hy4" not in calls
+    assert "疑似把 TPM 当额度" in "\n".join(out), f"应给出准确归因：{out}"
+
+
+def test_qwen_plus_fallback_is_not_in_candidate_list():
+    """第一道锁（候选构造）：即使注入 DashScope key，也不再产生 qwen-plus 兜底候选。
+
+    第二道锁（运行期证据）仍在，防止有人用 HY3_ROTATION_MODELS env 再把它塞回来。
+    """
+    import os
+    import subprocess
+    # 子进程隔离：避免 reload(constants) 改变本进程其他测试看到的全局候选列表。
+    env = dict(os.environ, DASHSCOPE_API_KEY="fake-key-for-test")
+    code = ("import constants, json; "
+            "print(json.dumps([[m for _u, _k, m in constants.LLM_JSON_CANDIDATES], "
+            "constants.HY3_ROTATION_MODELS]))")
+    out = subprocess.run([sys.executable, "-c", code], cwd=ROOT, env=env,
+                         capture_output=True, text=True, check=True)
+    models, rotation = json.loads(out.stdout.strip())
+    assert "qwen-plus" not in models, "无后台额度依据的模型不得出现在候选列表"
+    assert all(m in rotation for m in models), "候选必须全部来自后台对账过的轮换列表"
 
 
 def test_stale_reason_is_not_reported_as_quota_exhausted(tmp_path, monkeypatch):
@@ -196,7 +295,7 @@ def test_stale_reason_is_not_reported_as_quota_exhausted(tmp_path, monkeypatch):
     usage_file = tmp_path / "usage.json"
     usage_file.write_text(json.dumps({
         "ghost": {"total_tokens": 0, "stale_since": "2026-11-17 10:25:20"},
-        "ok":   {"total_tokens": 0},
+        "ok":   _evidenced({"total_tokens": 0}),
     }), encoding="utf-8")
     monkeypatch.setattr(utils, "_load_llm_usage", lambda p: json.loads(usage_file.read_text()))
     monkeypatch.setattr(utils, "call_llm",
@@ -575,7 +674,8 @@ def _usage_with_expiry(spec):
     usage = {}
     for m, (used, exp) in spec.items():
         usage[m] = {"prompt_tokens": 0, "completion_tokens": 0,
-                    "total_tokens": used, "free_quota_expires_at": exp}
+                    "total_tokens": used, "free_quota_expires_at": exp,
+                    "quota_synced_at": "2026-12-04 15:19:22"}
     return usage
 
 
@@ -747,22 +847,32 @@ def test_rotation_list_excludes_non_free_models():
 
 
 # ============================================================
-# 9. 单模型额度 ≠ 全局额度（hy4 = 1000 万）
+# 9. 单模型额度 ≠ 全局额度（2026-12-04 起仅付费套餐可放大）
 # ============================================================
 
-def test_big_quota_model_is_not_cut_by_global_hard_cap():
-    """1000 万额度的模型不能被 80 万这个绝对硬上限砍到 8%。
+def test_paid_plan_big_quota_is_not_cut_by_global_hard_cap():
+    """显式付费套餐的大额度不能被 80 万绝对硬上限砍到 8%。
 
-    2026-11-09 后台给 hy4 单独开了 1000 万额度。硬上限是按「已用 80%」设计的保险丝，
-    绝对值不随额度放大，就等于给 hy4 加了个「用 8% 就闭嘴」的天花板 —— 不报错，
-    只是 92% 的免费额度永远用不上。
+    2026-11-09 曾以为后台给 hy4 单独开了 1000 万额度；12-04 查明那是 **TPM 限流**
+    不是额度，官方免费体验一律 100 万。`sync_llm_quota.py` 现在禁止无 `paid_plan`
+    的模型写大额 free_quota_total_tokens。本用例保留「付费套餐按同比例放大硬上限」
+    的机制验证，同时断言 hy4 不再享受大额额度。
     """
-    usage = {"hy4": {"total_tokens": 1_000_000, "free_quota_total_tokens": 10_000_000}}
-    assert utils._effective_quota("hy4", usage) == (10_000_000, 8_000_000)
-    assert utils._is_model_available("hy4", usage) is True
-    assert utils._remaining_tokens("hy4", usage) == 9_000_000
-    usage["hy4"]["total_tokens"] = 8_100_000          # 已用 81%（> 80% 硬上限，< 90% 阈值）
-    assert utils._is_model_available("hy4", usage) is False
+    usage = {"paid-big": _evidenced({
+        "total_tokens": 1_000_000,
+        "free_quota_total_tokens": 10_000_000,
+        "paid_plan": True,
+    })}
+    assert utils._effective_quota("paid-big", usage) == (10_000_000, 8_000_000)
+    assert utils._is_model_available("paid-big", usage) is True
+    assert utils._remaining_tokens("paid-big", usage) == 9_000_000
+    usage["paid-big"]["total_tokens"] = 8_100_000     # 已用 81%（> 80% 硬上限，< 90% 阈值）
+    assert utils._is_model_available("paid-big", usage) is False
+
+    # 反例：hy4 的 1000 万是 TPM，账本已纠回 100 万；即便被手工塞了旧值也要拒调
+    bad = {"hy4": _evidenced({"total_tokens": 1_000_000,
+                              "free_quota_total_tokens": 10_000_000})}
+    assert utils._is_model_available("hy4", bad) is False
 
 
 def test_old_ledger_without_quota_field_falls_back_to_global():

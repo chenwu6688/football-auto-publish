@@ -364,6 +364,17 @@ jobs:
           python3 scripts/verify_api_budget.py --days 14 --quiet \
             || echo "::warning::接口额度台账未达 11.4 验收标准，详见 data/audit/api_budget_latest.json"
 
+      - name: LLM 额度依据验收（2026-12-04 · 生成前硬项）
+        # 2026-12-04 扣费根因：把后台 TPM 限流 1000 万误抄成免费额度，账本硬上限
+        # 同比放大 10 倍，hy4 后台 0% 后仍继续调用 → 真实按量扣费 0.61 元。
+        # 这里在所有会调 LLM 的步骤之前硬拦：候选必须逐个能在后台快照里查到、
+        # 账本必须有截图同步证据、大额额度必须显式 paid_plan。
+        # 与「流量优化项只告警不阻断」不同，这是**费用**闸门，停批只损失本轮，
+        # 放行则可能产生真实账单。
+        if: steps.params.outputs.skip != 'true'
+        run: |
+          python3 scripts/verify_llm_quota.py --quiet
+
       - name: 补充软性内容蓄水池（三级供给 · 计划 12.1）
         if: steps.params.outputs.skip != 'true'
         env:

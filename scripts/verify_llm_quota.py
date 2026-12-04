@@ -28,6 +28,12 @@ TokenHub **没有额度查询 API**，后台「模型信息」页是唯一真值
      8~4 个之间只告警（跑一天的批次约耗 5 万 tokens，池子不需要很大）
   D. 负向验证：人为把某个模型的 pct 改 1 个点，A 项必须变 FAIL ——
      证明一致性检查真的在比对，而不是恒真
+  E. **完整候选列表必须逐个有后台依据**（2026-12-04 新增）：检查
+     `LLM_JSON_CANDIDATES`（不只是 `HY3_ROTATION_MODELS`）—— 每个候选都要在
+     快照里、未停止、账本有 `quota_synced_at` + `free_quota_expires_at`、
+     无 `stale_since`、且大额额度必须显式标 `paid_plan`。挡的是 qwen-plus
+     这类「有 key 就进候选、后台从没确认过」的按量计费口子。
+  F. E 的负向验证：抹掉一个候选的 `quota_synced_at`，E 项必须变 FAIL。
 
 告警（不阻断）
 ------------
@@ -56,6 +62,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 from constants import (  # noqa: E402
     HY3_ROTATION_MODELS,
+    LLM_JSON_CANDIDATES,
     LLM_FREE_QUOTA_TOKENS,
     LLM_HARD_CAP_TOKENS,
     LLM_USAGE_FILE,
@@ -124,7 +131,8 @@ def check_ledger_matches_snapshot(snapshot=None, usage=None):
                 bad.append(f"{name}: 停用模型不应写 total_tokens"
                            f"（现值 {rec.get('total_tokens'):,}，会污染用量排行）")
             continue
-        # 额度可能按模型不同（hy4 = 1000 万，其余 100 万）。用全局值折算等于把
+        # 额度可能按模型不同（2026-12-04 起仅付费套餐可 > 100 万；hy4 的
+        # 「1000 万」是 TPM 限流，已纠回 100 万）。用全局值折算等于把
         # 「后台已用 5%」算成 5 万，而真实是 50 万 —— 少记 10 倍，A 项还判绿。
         qm = float(meta.get("quota_total_tokens") or q)
         expect = int(round(qm * (100.0 - float(pct)) / 100.0))
@@ -197,7 +205,7 @@ def check_usable_pool(snapshot=None):
         if stopped or pct <= (1 - stop) * 100:
             out.append(f"{name}（剩 {pct}%）")
         else:
-            # 额度要跟着模型走：hy4 / hy4-flash 是 1000 万，其余 100 万。
+            # 额度要跟着模型走：免费体验一律 100 万，仅显式 paid_plan 可放大。
             # 2026-11-17 修：此处原来写 `meta.get(...)` 的 **`meta` 是上一个循环的
             # 残留变量**，`usable` 里根本没存 meta，于是每项都拿到「最后一个模型」
             # 的额度再乘自己的 pct —— 印出来的合计 1136 万，实际 2936 万（差 2.6 倍）。
@@ -269,6 +277,78 @@ def check_negative(snapshot=None):
                        f"后一致性检查正确报错"]}
 
 
+# ---------------------------------------------------------------- E
+def check_candidate_backing(snapshot=None, usage=None, candidates=None):
+    """完整候选列表（不只是轮换列表）逐个必须有后台截图依据。
+
+    2026-12-04 事故的另一面：qwen-plus 从未出现在后台截图里，却因
+    `DASHSCOPE_API_KEY` 存在而成为 fallback；账本无记录 → 旧运行期判「满额可用」
+    → 按量扣钱。B 项只看 HY3_ROTATION_MODELS，漏掉的就是它。
+    """
+    snapshot = snapshot if snapshot is not None else _load(SNAPSHOT_FILE)
+    usage = usage if usage is not None else (_load(LLM_USAGE_FILE) or {})
+    candidates = candidates if candidates is not None else LLM_JSON_CANDIDATES
+    if not snapshot or not snapshot.get("models"):
+        return {"item": "候选列表有后台依据", "ok": True, "advisory": True,
+                "detail": ["⚠️ 无快照，跳过"]}
+    models = [m for _u, _k, m in candidates]
+    if not models:
+        return {"item": "候选列表有后台依据", "ok": False,
+                "detail": ["❌ 候选列表为空（生成会直接失败）"]}
+    bad = []
+    for m in dict.fromkeys(models):            # 去重，但保留候选顺序
+        meta = snapshot["models"].get(m)
+        if meta is None:
+            bad.append(f"{m}: 后台快照里查不到（无免费额度依据，按量计费风险）")
+            continue
+        stopped, why = _is_stopped(meta)
+        if stopped:
+            bad.append(f"{m}: {why} —— 不得出现在候选列表")
+        rec = usage.get(m) or {}
+        if not rec.get("quota_synced_at") or not rec.get("free_quota_expires_at"):
+            bad.append(f"{m}: 账本缺 quota_synced_at / free_quota_expires_at"
+                       f"（后台截图从未确认过额度）")
+        if rec.get("stale_since"):
+            bad.append(f"{m}: 账本已标 stale_since={rec['stale_since']}（后台查不到）")
+        if rec.get("disabled"):
+            bad.append(f"{m}: 账本标 disabled（key 失效或调用失败）")
+        try:
+            claimed = float(rec.get("free_quota_total_tokens") or 0)
+        except (TypeError, ValueError):
+            claimed = -1.0
+        if claimed > LLM_FREE_QUOTA_TOKENS and not rec.get("paid_plan"):
+            bad.append(f"{m}: 账本额度 {int(claimed):,} > 官方免费 {LLM_FREE_QUOTA_TOKENS:,}"
+                       f" 且未标 paid_plan（疑似 TPM 误抄）")
+    detail = [f"✅ {len(set(models))} 个候选模型全部在后台快照里、账本有截图证据"]
+    if bad:
+        detail = [f"❌ {len(bad)} 处候选无后台依据"] + [f"  · {b}" for b in bad[:12]]
+    return {"item": "候选列表有后台依据", "ok": not bad, "detail": detail}
+
+
+def check_negative_candidates(snapshot=None, usage=None, candidates=None):
+    """E 项负向自检：抹掉一个候选的截图证据，E 必须 FAIL。"""
+    snapshot = snapshot if snapshot is not None else _load(SNAPSHOT_FILE)
+    usage = usage if usage is not None else (_load(LLM_USAGE_FILE) or {})
+    candidates = candidates if candidates is not None else LLM_JSON_CANDIDATES
+    models = [m for _u, _k, m in candidates]
+    if not snapshot or not usage or not models:
+        return {"item": "候选负向验证", "ok": True, "advisory": True,
+                "detail": ["⚠️ 无快照/账本/候选，跳过"]}
+    name = models[0]
+    tampered = json.loads(json.dumps(usage))
+    if name not in tampered:
+        return {"item": "候选负向验证", "ok": False,
+                "detail": [f"❌ 候选 {name} 在账本里没有记录（E 项本应已 FAIL）"]}
+    tampered[name].pop("quota_synced_at", None)
+    rep = check_candidate_backing(snapshot, tampered, candidates)
+    if rep["ok"]:
+        return {"item": "候选负向验证", "ok": False,
+                "detail": [f"❌ 抹掉 {name} 的 quota_synced_at 后 E 项仍通过 —— "
+                           f"说明证据检查是恒真摆设"]}
+    return {"item": "候选负向验证", "ok": True,
+            "detail": [f"✅ 抹掉 {name} 的截图证据后 E 项正确报错"]}
+
+
 def verify():
     snap = _load(SNAPSHOT_FILE)
     usage = _load(LLM_USAGE_FILE) or {}
@@ -276,7 +356,9 @@ def verify():
               check_rotation_is_free(snap),
               check_usable_pool(snap),
               check_hard_cap_ratio(),
-              check_negative(snap)]
+              check_negative(snap),
+              check_candidate_backing(snap, usage),
+              check_negative_candidates(snap, usage)]
     hard = [c for c in checks if not c.get("advisory")]
     return {"generated_at": datetime.now(CST).strftime("%Y-%m-%d %H:%M"),
             "snapshot_at": (snap or {}).get("captured_at"),

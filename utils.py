@@ -251,14 +251,52 @@ def _model_used_tokens(model, usage):
     return usage.get(model, {}).get("total_tokens", 0)
 
 
-def _effective_quota(model, usage, quota=LLM_FREE_QUOTA_TOKENS, hard_cap=LLM_HARD_CAP_TOKENS):
-    """单模型额度可覆盖全局（hy4 后台是 1000 万，其余 100 万）。返回 (额度, 硬上限)。
+def _has_quota_evidence(model, usage):
+    """后台是否**确认过**这个模型的免费额度（2026-12-04 新增的 fail-closed 判据）。
 
-    为什么必须跟模型走（2026-11-09 同步 hy4 时暴露）：
-      ① 按全局 100 万折算「已用」→ 少记 10 倍，正是「本地以为还有额度、后台已扣钱」那条事故；
-      ② 硬上限 80 万是绝对值 → 对 1000 万的模型只有 8%，其余 92% 免费额度永远用不上，且不报错。
+    TokenHub 无额度查询 API，后台截图是唯一真值；`sync_llm_quota.py` 把「截图确认过」
+    落成账本里的 `quota_synced_at` + `free_quota_expires_at`。没有这两个字段的模型
+    有两种可能：① 从没进过后台截图（如 DASHSCOPE 的 qwen-plus 兜底）；
+    ② 账本被手工塞了一个模型名。**两种都可能按量扣钱** —— 没有证据就不许调用。
+
+    为什么不能用「账本无记录 → used=0 → 判可用」：qwen-plus 过去正是如此
+    （DASHSCOPE_API_KEY 存在时进候选，空记录判满额可用 → 按量扣钱；2026-12-04
+    已从候选列表删除，本判据是第二道锁，挡住 env 覆盖轮换列表塞进的陌生模型）。
+    """
+    rec = usage.get(model) or {}
+    return bool(rec.get("quota_synced_at")) and bool(rec.get("free_quota_expires_at"))
+
+
+def _has_valid_quota_claim(model, usage, quota=LLM_FREE_QUOTA_TOKENS):
+    """账本写的额度是否有依据（2026-12-04 第 5 道锁，防 TPM 再被当成额度）。
+
+    官方《新人免费体验包》所有语言模型都是 100 万 tokens。账本里写了更大的
+    `free_quota_total_tokens` 却没有 `paid_plan: True`，只有两种来源：
+    ① 把后台「模型限流 TPM」误抄成额度（12-04 真实扣费 0.61 元的根因）；
+    ② 有人手工改账本，试图绕过硬上限。两种都必须**拒调**，不是打日志放行。
+    """
+    rec = usage.get(model) or {}
+    raw = rec.get("free_quota_total_tokens")
+    try:
+        claimed = float(raw) if raw else 0.0
+    except (TypeError, ValueError):
+        return False
+    if claimed > 0 and claimed > float(quota) and not rec.get("paid_plan"):
+        return False
+    return True
+
+
+def _effective_quota(model, usage, quota=LLM_FREE_QUOTA_TOKENS, hard_cap=LLM_HARD_CAP_TOKENS):
+    """单模型额度可覆盖全局（仅付费套餐；免费体验一律 100 万）。返回 (额度, 硬上限)。
+
+    为什么保留按模型覆盖（2026-11-09 由 hy4「1000 万」误判暴露）：
+      ① 额度跟错 → 已用折算错 10 倍，正是「本地以为还有额度、后台已扣钱」那条事故；
+      ② 硬上限 80 万是绝对值 → 对更大额度的模型只有 8%，其余免费额度永远用不上，且不报错。
     硬上限按同比例放大后，"已用 80%"这个语义在所有模型上一致。
-    账本里没有 free_quota_total_tokens 的模型（老账本 / 手工记录）一律回落全局值。
+
+    2026-12-04 更正：hy4 的 1000 万是**限流 TPM，不是免费额度**，官方《新人免费体验包》
+    所有语言模型均为 100 万 tokens。`sync_llm_quota.py` 第 4 道硬校验禁止无 `paid_plan`
+    的模型写大额 `free_quota_total_tokens`。账本里没有该字段时一律回落全局值。
     """
     raw = (usage.get(model, {}) or {}).get("free_quota_total_tokens")
     try:
@@ -362,7 +400,7 @@ def _is_model_available(model, usage, quota=LLM_FREE_QUOTA_TOKENS, threshold=LLM
                         hard_cap=LLM_HARD_CAP_TOKENS):
     """Return True if the model has free quota remaining and is not disabled.
 
-    Three guards (2026-09-27 免费额度规则 / 2026-11-17 补第 3 道):
+    Five guards (2026-09-27 规则 / 11-17 第 3 道 / 12-04 第 4、5 道):
       1) 阈值 threshold：已用 >= quota*threshold（默认 0.90，即剩余 <=10%）→ 不可用。
       2) 硬上限 hard_cap：已用 >= hard_cap（默认 80 万 tokens）→ 不可用。
          作为「本地计数与后台实际不一致」时的保险丝，避免本地少记导致超额扣费。
@@ -376,12 +414,31 @@ def _is_model_available(model, usage, quota=LLM_FREE_QUOTA_TOKENS, threshold=LLM
          `HY3_ROTATION_MODELS` 覆盖了白名单」，那时第一道锁形同不存在。
          代价：一次 sync 之后所有模型都会带 `stale_since` 直到下次对账，所以
          只有当**本次 sync 的快照里确实没有它**时才会被打上（见 sync_llm_quota）。
+      4) **无后台依据（2026-12-04 新增）**：账本缺 `quota_synced_at` /
+         `free_quota_expires_at` → 不可用。这两字段只有 `sync_llm_quota.py`
+         从后台截图同步时才会写。挡的是「从没进过后台截图的模型」——典型是
+         DASHSCOPE 的 qwen-plus：过去有 key 就进候选，账本无记录→used=0→
+         旧逻辑判满额可用，实际按量计费直接扣钱（候选已于 12-04 删除）。
+         **这是唯一一个连 stale_since 都挡不住的口子**：它从没进过快照。
+         stale 判据优先于本判据：stale 是「曾经同步过、现在查不到」，诊断更具体，
+         不能被笼统报成「从没确认过」（两者处置不同）。
+      5) **额度声明无效（2026-12-04 新增）**：账本额度 > 官方免费额度且未标
+         `paid_plan: True` → 不可用。挡的是「把 TPM 1000 万抄成免费额度」复发
+         （12-04 真实扣费 0.61 元的根因），也挡手工改账本绕过硬上限。
     """
     rec = usage.get(model, {}) or {}
     if rec.get("disabled"):
         return False
     if rec.get("stale_since"):
         # 已下架/按量计费：宁可不跑（报 QuotaExhaustedError），也不能悄悄扣钱
+        return False
+    if not _has_quota_evidence(model, usage):
+        # 2026-12-04 第 4 道锁：后台截图从没确认过这个模型（或账本被手工塞了名字）。
+        # 典型是 DASHSCOPE 的 qwen-plus 兜底：CI 有 key 时进候选、账本无记录 →
+        # used=0 → 旧逻辑判「满额可用」，实际走的是按量计费。无证据即拒调。
+        return False
+    if not _has_valid_quota_claim(model, usage, quota):
+        # 第 5 道锁：额度声明超过官方免费额度却没有 paid_plan（TPM 误抄/手改账本）。
         return False
     used = _model_used_tokens(model, usage)
     # 额度与硬上限都可能是「本模型专属」的（见 _effective_quota）
@@ -457,6 +514,7 @@ def call_llm_json(messages, candidates, *, temperature=0.7, max_tokens=4096, tim
     exhausted = []
     disabled = []
     stale = []      # 后台查不到（下架/转按量计费）—— 与「额度耗尽」分开报，处置不同
+    unconfirmed = []  # 后台截图从没确认过（如 qwen-plus 兜底）—— 无依据，不许调用
     for url, key, model in candidates:
         if not url or not key:
             continue
@@ -478,13 +536,25 @@ def call_llm_json(messages, candidates, *, temperature=0.7, max_tokens=4096, tim
             if usage.get(model, {}).get("stale_since"):
                 why = (f"后台快照已查不到（stale_since={usage[model]['stale_since']}），"
                        f"疑似下架或转按量计费，禁止调用")
+            elif not _has_quota_evidence(model, usage):
+                why = ("后台截图从未确认过此模型有免费额度（账本无 quota_synced_at/"
+                       "free_quota_expires_at），按量计费风险，拒绝调用")
+            elif not _has_valid_quota_claim(model, usage, quota):
+                why = ("账本额度超过官方免费额度却未标 paid_plan（疑似把 TPM 当额度），"
+                       "拒绝调用")
             elif cap_hit:
                 why = f"已达本地硬上限 {int(cap_model):,}"
             else:
                 why = f"免费额度剩余 <=10% ({(1-threshold)*100:.0f}%)"
             print(f"   ⏭️ LLM({model}) 跳过：{why}（已用 {used:,}/{int(q_model):,}，"
                   f"剩余 {remaining:,} tokens）")
-            (stale if usage.get(model, {}).get("stale_since") else exhausted).append(model)
+            if usage.get(model, {}).get("stale_since"):
+                stale.append(model)
+            elif not (_has_quota_evidence(model, usage)
+                      and _has_valid_quota_claim(model, usage, quota)):
+                unconfirmed.append(model)
+            else:
+                exhausted.append(model)
             continue
         available.append((url, key, model))
 
@@ -516,6 +586,8 @@ def call_llm_json(messages, candidates, *, temperature=0.7, max_tokens=4096, tim
         reasons = []
         if exhausted:
             reasons.append(f"免费额度耗尽（剩余 <{(1-threshold)*100:.0f}%）: {', '.join(exhausted)}")
+        if unconfirmed:
+            reasons.append(f"无后台额度依据（拒绝调用，防按量扣费）: {', '.join(unconfirmed)}")
         if stale:
             reasons.append(f"后台查不到额度（疑似下架/转按量计费，已为省钱拒调）: {', '.join(stale)}")
         if disabled:

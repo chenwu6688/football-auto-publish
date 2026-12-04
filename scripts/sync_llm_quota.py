@@ -155,7 +155,16 @@ def sync(snapshot: dict, usage: dict, *, quota: int,
         if not stopped:
             rec["total_tokens"] = target_total
         else:
-            rec.setdefault("total_tokens", 0)
+            # 停用模型 total 必须为 0（否则 0% 会被算成「已用 100 万」冲到用量榜首）。
+            # 但如果它先前是**在用**且累计已超过免费额度（2026-12-04 hy4：1,078,112 > 100 万
+            # → 真实按量扣费），直接清零等于抹掉事故证据。挪到 retired_total_tokens 留证，
+            # 只有 total_tokens 参与排序/验收，两者不冲突。
+            if old_total > 0:
+                rec["retired_total_tokens"] = old_total
+                rec["retired_at"] = captured
+                changes.append(f"{name}: 已用过量的停用模型，历史用量 {old_total:,} "
+                               f"转入 retired_total_tokens 留证（total_tokens 归零避免污染排行）")
+            rec["total_tokens"] = 0
         rec.setdefault("prompt_tokens", 0)
         rec.setdefault("completion_tokens", 0)
         rec["free_quota_pct"] = pct
