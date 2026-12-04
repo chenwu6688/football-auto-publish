@@ -324,13 +324,14 @@
         "degraded": []
       },
       "performance": {
-        "reads": 19,
+        "reads": 20,
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 497,
+        "retention_rate": 0.3817,
+        "impressions": 1944,
         "follower_reads": 0,
-        "click_rate": 0.04
+        "click_rate": 0.01
       },
       "platform_id": "7714864202510320128"
     },
@@ -669,13 +670,14 @@
         "degraded": []
       },
       "performance": {
-        "reads": 9,
+        "reads": 12,
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 550,
+        "retention_rate": 0.2244,
+        "impressions": 2160,
         "follower_reads": 0,
-        "click_rate": 0.02
+        "click_rate": 0.01
       },
       "platform_id": "7714864529096409640"
     },
@@ -1015,7 +1017,8 @@
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 116,
+        "retention_rate": 0.0,
+        "impressions": 1594,
         "follower_reads": 0,
         "click_rate": 0.0
       },
@@ -1342,13 +1345,14 @@
         "degraded": []
       },
       "performance": {
-        "reads": 2,
+        "reads": 3,
         "comments": 0,
-        "likes": 0,
+        "likes": 1,
         "shares": 0,
-        "impressions": 136,
+        "retention_rate": 0.6,
+        "impressions": 1711,
         "follower_reads": 0,
-        "click_rate": 0.01
+        "click_rate": 0.0
       },
       "platform_id": "7714924694599680554"
     },
@@ -1649,7 +1653,18 @@
         "cta": true,
         "images": 3,
         "degraded": []
-      }
+      },
+      "performance": {
+        "reads": 85,
+        "comments": 0,
+        "likes": 1,
+        "shares": 0,
+        "retention_rate": 0.4905,
+        "impressions": 2739,
+        "follower_reads": 0,
+        "click_rate": 0.03
+      },
+      "platform_id": "7715016771618472488"
     }
   ],
   "topics": [
