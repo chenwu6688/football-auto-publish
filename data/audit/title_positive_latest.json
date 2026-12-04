@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30 23:52",
+  "generated_at": "2026-12-04 15:01",
   "ok": true,
   "checks": [
     {
@@ -50,13 +50,13 @@
       "item": "近 14 天成稿 R11 采用率（告警，仅可观测）",
       "ok": true,
       "advisory": true,
-      "total": 91,
-      "event_noun": 3,
+      "total": 88,
+      "event_noun": 5,
       "emotion": 2,
-      "suspense": 37,
-      "optimal_band": 77,
+      "suspense": 38,
+      "optimal_band": 75,
       "detail": [
-        "近 14 天成稿 91 条：悬念词 37（41%，阈值 20%）| 21-30字 77（85%，阈值 50%）| 赛事名词 3 | 情绪词 2"
+        "近 14 天成稿 88 条：悬念词 38（43%，阈值 20%）| 21-30字 75（85%，阈值 50%）| 赛事名词 5 | 情绪词 2"
       ]
     }
   ],
