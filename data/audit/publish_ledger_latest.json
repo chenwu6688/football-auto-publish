@@ -1,24 +1,24 @@
 {
   "version": 2,
-  "date": "2026-12-03",
-  "generated_at": "2026-12-03 10:06:17",
-  "batch_filter": "evening",
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04 00:17:13",
+  "batch_filter": "morning",
   "counts": {
-    "total": 1,
-    "published": 1,
+    "total": 2,
+    "published": 2,
     "failed": 0,
     "skipped_prediction": 0,
     "skipped_already_published": 0,
     "published_without_id": 0,
     "published_without_cover": 0,
-    "drafts": 1,
-    "dropped_compliance": 1,
+    "drafts": 2,
+    "dropped_compliance": 0,
     "lost_upstream": null,
     "published_with_title_gate_issue": 0
   },
   "identity": {
-    "n_records": 1,
-    "known_status": 1,
+    "n_records": 2,
+    "known_status": 2,
     "unaccounted_status": 0,
     "records_identity_ok": true,
     "cover_ok": null,
@@ -31,23 +31,32 @@
     "available": true,
     "reason": "",
     "scope": "day_cumulative",
-    "path": "/home/runner/work/_temp/output/2026-12-03/metadata.json",
-    "drafts": 1,
-    "dropped_compliance": 1,
+    "path": "/home/runner/work/_temp/output/2026-12-04/metadata.json",
+    "drafts": 2,
+    "dropped_compliance": 0,
     "draft_total": 2,
     "title_gate_blocked_published": 0
   },
   "platform_id_binding": {
-    "bound": 1,
+    "bound": 2,
     "unmatched": [],
     "missing_meta": false
   },
   "records": [
     {
-      "title": "特谢拉告别战背后，申花与柴桢竟然都要翻篇",
+      "title": "热刺19分排第8，贝里瓦尔替补进球也没拿下富勒姆",
       "slug": "",
-      "batch_name": "晚间",
-      "platform_id": "7715016771618472488",
+      "batch_name": "晨读",
+      "platform_id": "7715235737750258191",
+      "reason": "",
+      "images": 3,
+      "status": "published"
+    },
+    {
+      "title": "没想到法兰克福5-2多特蒙德，90+4还在补刀",
+      "slug": "",
+      "batch_name": "晨读",
+      "platform_id": "7715236035592077839",
       "reason": "",
       "images": 3,
       "status": "published"
