@@ -1,7 +1,7 @@
 {
   "version": 1,
   "date": "2026-12-04",
-  "generated_at": "2026-12-04 12:03:36",
+  "generated_at": "2026-12-04 18:07:50",
   "board_total": 132,
   "diag": {
     "providers": {
@@ -10,28 +10,28 @@
         "count": 50,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.47
+        "elapsed_s": 1.54
       },
       "weibo": {
         "status": "ok",
         "count": 52,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.25
+        "elapsed_s": 1.06
       },
       "dongqiudi": {
         "status": "empty",
         "count": 0,
         "kind": "media",
         "tier": "P0",
-        "elapsed_s": 0.37
+        "elapsed_s": 0.48
       },
       "tieba": {
         "status": "ok",
         "count": 30,
         "kind": "ugc",
         "tier": "P0",
-        "elapsed_s": 1.82
+        "elapsed_s": 1.58
       },
       "sina_sports": {
         "status": "disabled",
@@ -70,8 +70,8 @@
   },
   "football_hits": [
     {
-      "word": "冷暖大逆转！几天内“夏天变冬天”",
-      "rank": 40,
+      "word": "曝三家英超豪门关注赵松源",
+      "rank": 26,
       "heat": 0,
       "source": "baidu",
       "kind": "board",

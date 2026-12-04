@@ -4,10 +4,10 @@
     "prompt_tokens": 447,
     "completion_tokens": 591,
     "total_tokens": 309000,
-    "fail_streak": 15,
+    "fail_streak": 16,
     "free_quota_pct": 69.1,
     "free_quota_expires_at": "2027-08-11 11:04:10",
-    "last_fail_at": "2026-11-16T18:05:10+08:00",
+    "last_fail_at": "2026-12-04T18:04:19+08:00",
     "quota_synced_at": "2026-12-04 15:19:22",
     "free_quota_total_tokens": 1000000
   },
@@ -27,10 +27,10 @@
     "prompt_tokens": 2575,
     "completion_tokens": 3165,
     "total_tokens": 209000,
-    "fail_streak": 3,
+    "fail_streak": 4,
     "free_quota_pct": 79.1,
     "free_quota_expires_at": "2027-08-27 13:40:03",
-    "last_fail_at": "2026-11-09T08:04:13+08:00",
+    "last_fail_at": "2026-12-04T18:05:14+08:00",
     "quota_synced_at": "2026-12-04 15:19:22",
     "free_quota_total_tokens": 1000000
   },
@@ -38,10 +38,10 @@
     "prompt_tokens": 0,
     "completion_tokens": 0,
     "total_tokens": 127000,
-    "fail_streak": 12,
+    "fail_streak": 13,
     "free_quota_pct": 87.3,
     "free_quota_expires_at": "2027-09-14 09:24:30",
-    "last_fail_at": "2026-11-09T08:05:31+08:00",
+    "last_fail_at": "2026-12-04T18:06:13+08:00",
     "quota_synced_at": "2026-12-04 15:19:22",
     "free_quota_total_tokens": 1000000
   },
@@ -117,11 +117,12 @@
     "prompt_tokens": 0,
     "completion_tokens": 0,
     "total_tokens": 147000,
-    "fail_streak": 0,
+    "fail_streak": 1,
     "free_quota_pct": 85.3,
     "free_quota_expires_at": "2027-09-27 10:07:07",
     "quota_synced_at": "2026-12-04 15:19:22",
-    "free_quota_total_tokens": 1000000
+    "free_quota_total_tokens": 1000000,
+    "last_fail_at": "2026-12-04T18:06:27+08:00"
   },
   "step-5-preview": {
     "prompt_tokens": 26491,
@@ -172,31 +173,34 @@
     "prompt_tokens": 0,
     "completion_tokens": 0,
     "total_tokens": 60000,
-    "fail_streak": 0,
+    "fail_streak": 1,
     "free_quota_pct": 94.0,
     "free_quota_expires_at": "2027-10-26 09:32:41",
     "quota_synced_at": "2026-12-04 15:19:22",
-    "free_quota_total_tokens": 1000000
+    "free_quota_total_tokens": 1000000,
+    "last_fail_at": "2026-12-04T18:07:08+08:00"
   },
   "kimi-k3.1-pro-highspeed": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
     "total_tokens": 103000,
-    "fail_streak": 0,
+    "fail_streak": 1,
     "free_quota_pct": 89.7,
     "free_quota_expires_at": "2027-10-26 09:32:41",
     "quota_synced_at": "2026-12-04 15:19:22",
-    "free_quota_total_tokens": 1000000
+    "free_quota_total_tokens": 1000000,
+    "last_fail_at": "2026-12-04T18:07:27+08:00"
   },
   "minimax-m3.1-flash": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
     "total_tokens": 104000,
-    "fail_streak": 0,
+    "fail_streak": 1,
     "free_quota_pct": 89.6,
     "free_quota_expires_at": "2027-10-26 09:32:41",
     "quota_synced_at": "2026-12-04 15:19:22",
-    "free_quota_total_tokens": 1000000
+    "free_quota_total_tokens": 1000000,
+    "last_fail_at": "2026-12-04T18:07:45+08:00"
   },
   "deepseek-v4.1-flash-1017": {
     "prompt_tokens": 0,
@@ -245,8 +249,8 @@
     "free_quota_total_tokens": 1000000,
     "free_quota_expires_at": "2027-08-11 11:04:10",
     "quota_synced_at": "2026-12-04 15:19:22",
-    "fail_streak": 0,
-    "last_fail_at": "2026-11-15T08:05:21+08:00"
+    "fail_streak": 1,
+    "last_fail_at": "2026-12-04T18:04:38+08:00"
   },
   "minimax-m3": {
     "total_tokens": 243000,
@@ -256,8 +260,8 @@
     "free_quota_total_tokens": 1000000,
     "free_quota_expires_at": "2027-08-11 11:04:10",
     "quota_synced_at": "2026-12-04 15:19:22",
-    "fail_streak": 4,
-    "last_fail_at": "2026-11-16T08:04:46+08:00"
+    "fail_streak": 5,
+    "last_fail_at": "2026-12-04T18:03:20+08:00"
   },
   "deepseek-v4-pro-202606": {
     "total_tokens": 834000,
@@ -307,9 +311,9 @@
     "stale_since": "2026-12-04 15:19:22"
   },
   "hy4-flash": {
-    "total_tokens": 76000,
-    "prompt_tokens": 452,
-    "completion_tokens": 125,
+    "total_tokens": 89195,
+    "prompt_tokens": 11701,
+    "completion_tokens": 2071,
     "free_quota_pct": 92.4,
     "free_quota_total_tokens": 1000000,
     "free_quota_expires_at": "2027-11-17 10:17:01",
