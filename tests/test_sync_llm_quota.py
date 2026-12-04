@@ -169,6 +169,29 @@ def test_stopped_model_in_rotation_is_error():
     assert any("hy3" in e for e in errors)
 
 
+def test_tpm_mistaken_for_free_quota_is_error():
+    """2026-12-04：hy4 的 TPM=1000 万曾被误抄成免费额度，停用线放大 10 倍 → 真实扣费。
+
+    官方规则：所有语言模型免费额度均 100 万。TPM 是「每分钟限流」，不是额度总量。
+    这个错不报错、只是让本地一直以为没到线，等账单来了才发现已经按量扣费，
+    所以必须在同步入口硬拦，而不是靠人肉记性。
+    """
+    snap = _snap(**{"hy4": (26.9, "2027-11-09 11:41:10", "已上线", True)})
+    snap["models"]["hy4"]["quota_total_tokens"] = 10_000_000
+    _, _, _, errors = sq.sync(snap, {}, quota=QUOTA, rotation=[])
+    assert any("hy4" in e and "TPM" in e and "10 倍" in e for e in errors), errors
+
+
+def test_paid_plan_may_exceed_free_quota_explicitly():
+    """显式标 paid_plan 才允许超额，别把合法的付费套餐也一刀切掉。"""
+    snap = _snap(**{"paid-model": (50.0, "2027-01-01 00:00:00", "已上线", True)})
+    snap["models"]["paid-model"]["quota_total_tokens"] = 5_000_000
+    snap["models"]["paid-model"]["paid_plan"] = True
+    new, _, _, errors = sq.sync(snap, {}, quota=QUOTA, rotation=[])
+    assert not errors, errors
+    assert new["paid-model"]["total_tokens"] == 2_500_000
+
+
 def test_stale_ledger_entry_warns_but_is_not_deleted():
     """账本有、快照无 → 只警告 + 标 stale，绝不自动删（可能只是这次截图没截到）。"""
     snap = _snap(**{"kimi-k3": (86.7, "2027-08-11 11:04:10", "运行中", True)})
@@ -436,23 +459,25 @@ def test_verify_stop_line_is_80pct():
 
 
 # ============================================================
-# 9. 单模型额度 ≠ 全局额度（hy4 = 1000 万，其余 100 万）
+# 9. 单模型额度 ≠ 全局额度（仅显式付费套餐可超 100 万）
 # ============================================================
 
-def test_per_model_quota_overrides_global():
-    """条目里的 quota_total_tokens 必须压过全局值。
+def test_per_model_quota_overrides_global_for_paid_plan():
+    """付费套餐的 quota_total_tokens 必须压过全局值。
 
-    若按全局 100 万折算：hy4 后台剩 95%（= 已用 50 万）会被算成「已用 5 万」，
-    本地少记 10 倍，正是「以为还有额度、后台已扣钱」那条事故的原样复现。
+    2026-12-04 纠错：原用例拿 hy4 的「1000 万」当正例，但那是 TPM 限流被误抄成额度，
+    官方所有语言模型免费额度都是 100 万。改成显式 paid_plan 的付费模型，
+    既保留「单模型额度覆盖全局」的测试意图，又不把已证伪的口径留在测试里当范例。
     """
     snap = {"captured_at": "2026-11-09 11:45:57", "quota_total_tokens": QUOTA,
-            "models": {"hy4": {"quota_total_tokens": 10_000_000, "remaining_pct": 95.0,
-                               "expires_at": "2027-11-09 11:41:10",
-                               "status": "已上线", "enabled": True}}}
+            "models": {"paid-hy4": {"quota_total_tokens": 10_000_000, "remaining_pct": 95.0,
+                                    "expires_at": "2027-11-09 11:41:10",
+                                    "status": "已上线", "enabled": True,
+                                    "paid_plan": True}}}
     new, _, _, errors = sq.sync(snap, {}, quota=QUOTA, rotation=[])
     assert not errors
-    assert new["hy4"]["total_tokens"] == 500_000          # 1000 万 × 5%
-    assert new["hy4"]["free_quota_total_tokens"] == 10_000_000
+    assert new["paid-hy4"]["total_tokens"] == 500_000      # 1000 万 × 5%
+    assert new["paid-hy4"]["free_quota_total_tokens"] == 10_000_000
 
 
 def test_sync_always_writes_quota_so_shrink_does_not_lag():

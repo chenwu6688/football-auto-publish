@@ -292,9 +292,11 @@ def render_md(rep):
          f"- 生成时间：{rep['generated_at']}｜后台快照：{rep.get('snapshot_at') or 'missing'}"
          f"｜模型 {rep['models']} 个｜轮换 {rep['rotation']} 个",
          f"- 验收结论：**{'通过 ✅' if rep['ok'] else '未通过 ❌'}**",
-         "- 口径：`total_tokens = 本模型额度 × (100-剩余%)`，额度缺省 1,000,000、"
-         "条目里可覆盖（hy4 = 10,000,000），以后台截图为准；"
-         "实际停用线 = min(threshold 90%, 硬上限 80%) = **80%**，硬上限随模型额度同比放大",
+         "- 口径：`total_tokens = 本模型额度 × (100-剩余%)`，官方免费额度 1,000,000/模型"
+         "（付费套餐须显式标 paid_plan 才可覆盖）；"
+         "实际停用线 = min(threshold 90%, 硬上限 80%) = **80%**；"
+         "**后台「模型限流 TPM」不是额度总量**（2026-12-04 纠错：hy4 的 TPM 1000 万"
+         "曾被误抄成额度，停用线放大 10 倍导致真实扣费）",
          ""]
     if rep.get("hard_failed"):
         L += [f"> 未通过硬项：{'、'.join(rep['hard_failed'])}", ""]

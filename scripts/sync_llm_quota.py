@@ -34,7 +34,7 @@ total 是后台真值，前两者是本地累计明细，两者本来就不对�
     status 含「已停止」/ enabled=false / remaining_pct<=0  → disabled=true + disabled_reason
     status 含「待下线」                                    → 不 disabled，但打 note（末位备援）
 
-三道硬校验（任一不过 → 退出码 1）
+四道硬校验（任一不过 → 退出码 1）
 --------------------------------
   1. 轮换列表里的 TokenHub 模型必须在快照里（否则等于在用一个「后台查不到额度」的
      模型 —— 那就是按量计费，实测不报错、直接扣钱，最危险的一类）；
@@ -42,6 +42,8 @@ total 是后台真值，前两者是本地累计明细，两者本来就不对�
   3. 账本里有、快照里没有的模型 → 报 stale 警告（不自动删，等人工确认）；
      反过来，账本带 stale_since 但快照重新出现的模型 → 自动清除 stale 并留证
      （2026-11-30：回归模型不清除会被运行期永久拒调，有免费额度也用不上）。
+  4. 单模型额度不得超过官方免费额度 100 万（除非显式标 paid_plan）
+     （2026-12-04：曾把 hy4 的 TPM=1000 万误当额度，停用线放大 10 倍导致真实扣费）。
 
 用法
 ----
@@ -68,6 +70,12 @@ from constants import (  # noqa: E402
 )
 
 SNAPSHOT_FILE = ROOT / "data" / "llm_quota_snapshot.json"
+
+# 腾讯云官方文档《新人免费体验包》：所有语言模型均提供 100 万 Tokens 免费额度。
+# 后台截图里的「模型限流 TPM」不是额度总量 —— hy4 TPM=10,000,000，
+# 2026-11-17 曾把它误抄进 quota_total_tokens，停用线被放大 10 倍，
+# 免费额度实际上早就用完了，本地还以为没到线，继续调用 → 12 月真实产生按量扣费。
+OFFICIAL_FREE_QUOTA_TOKENS = 1_000_000
 
 
 def _load_json(path: Path) -> dict:
@@ -124,6 +132,17 @@ def sync(snapshot: dict, usage: dict, *, quota: int,
         # 一律按全局 100 万折算会**少记 10 倍**（本地以为还剩 95 万、后台只剩 500 万），
         # 这正是「本地少记 → 按量扣钱」那条事故的原样复现，所以额度要跟模型走。
         q_model = float(meta.get("quota_total_tokens") or q)
+        # 硬校验：额度只能是官方 100 万，除非显式声明是付费套餐。
+        # 把 TPM 当额度是最危险的一类错 —— 它不报错、只是让停用线悄悄放大 10 倍，
+        # 等账单来了才发现「免费额度明明没用完」（其实是本地口径错了）。
+        if q_model > OFFICIAL_FREE_QUOTA_TOKENS and not meta.get("paid_plan"):
+            errors.append(
+                f"{name}: quota_total_tokens={int(q_model):,} 超过官方免费额度 "
+                f"{OFFICIAL_FREE_QUOTA_TOKENS:,} —— 疑似把后台「模型限流 TPM」误当额度总量。"
+                f"这会把停用线放大 {int(q_model / OFFICIAL_FREE_QUOTA_TOKENS)} 倍，"
+                f"免费额度耗尽后仍继续按量调用并扣钱。若确为付费套餐，"
+                f"请在快照条目显式标 paid_plan=true"
+            )
         target_total = int(round(q_model * (100.0 - pct) / 100.0))
         rec = new.setdefault(name, {})
         old_total = _used_tokens(rec)

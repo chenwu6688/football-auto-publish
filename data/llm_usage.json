@@ -218,11 +218,11 @@
     "free_quota_total_tokens": 1000000
   },
   "hy4": {
-    "total_tokens": 7310000,
+    "total_tokens": 1078112,
     "prompt_tokens": 452,
     "completion_tokens": 156,
     "free_quota_pct": 26.9,
-    "free_quota_total_tokens": 10000000,
+    "free_quota_total_tokens": 1000000,
     "free_quota_expires_at": "2027-11-09 11:41:10",
     "quota_synced_at": "2026-11-30 14:34:57",
     "note": "后台额度是其它模型的 10 倍（1000 万 vs 100 万）；按到期时间排在最后，其它额度耗尽才轮得到它",
@@ -296,11 +296,11 @@
     "quota_restored_at": "2026-11-30 14:34:57"
   },
   "hy4-flash": {
-    "total_tokens": 760000,
+    "total_tokens": 76000,
     "prompt_tokens": 452,
     "completion_tokens": 125,
     "free_quota_pct": 92.4,
-    "free_quota_total_tokens": 10000000,
+    "free_quota_total_tokens": 1000000,
     "free_quota_expires_at": "2027-11-17 10:17:01",
     "quota_synced_at": "2026-11-30 14:34:57",
     "fail_streak": 0
