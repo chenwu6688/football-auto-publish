@@ -1,7 +1,7 @@
 {
   "date": "2026-12-04",
-  "generated_at": "2026-12-04T04:04:44.602779",
-  "total_articles": 4,
+  "generated_at": "2026-12-04T10:08:24.395486",
+  "total_articles": 6,
   "articles": [
     {
       "index": 1,
@@ -1220,91 +1220,554 @@
         "images": 3,
         "degraded": []
       }
+    },
+    {
+      "index": 1,
+      "title": "阿斯顿维拉主帅压力vs巴黎圣日耳曼，欧冠这场真不好混",
+      "path": "/home/runner/work/_temp/output/2026-12-04/article-1-阿斯顿维拉主帅压-853f87.md",
+      "slug": "阿斯顿维拉主帅压-853f87",
+      "tags": [
+        "Champions League",
+        "Aston Villa",
+        "Paris Saint-Germain",
+        "manager pressure",
+        "tactical analysis"
+      ],
+      "keywords": [
+        "Champions League",
+        "Aston Villa",
+        "Paris Saint-Germain",
+        "manager pressure",
+        "tactical analysis"
+      ],
+      "images": [
+        "/home/runner/work/_temp/output/2026-12-04/images/article-1-img-001.jpg",
+        "/home/runner/work/_temp/output/2026-12-04/images/article-1-img-002.jpg",
+        "/home/runner/work/_temp/output/2026-12-04/images/article-1-img-003.jpg"
+      ],
+      "image_anchors": [],
+      "image_cards": [
+        {
+          "file": "article-1-img-001.jpg",
+          "variant": "title",
+          "theme": "navy"
+        },
+        {
+          "file": "article-1-img-002.jpg",
+          "variant": "points",
+          "theme": "navy"
+        },
+        {
+          "file": "article-1-img-003.jpg",
+          "variant": "numbers",
+          "theme": "navy"
+        }
+      ],
+      "image_shortfall": null,
+      "image_provenance": [
+        {
+          "file": "article-1-img-001.jpg",
+          "kind": "card:title",
+          "url": "",
+          "origin": {},
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "file": "article-1-img-002.jpg",
+          "kind": "card:points",
+          "url": "",
+          "origin": {},
+          "width": 1200,
+          "height": 675
+        },
+        {
+          "file": "article-1-img-003.jpg",
+          "kind": "card:numbers",
+          "url": "",
+          "origin": {},
+          "width": 1200,
+          "height": 675
+        }
+      ],
+      "_gate": null,
+      "_title_score": null,
+      "_anti_copy": null,
+      "_fidelity": null,
+      "_interaction": null,
+      "_consistency": null,
+      "_compliance": {
+        "drop": false,
+        "blocked_by": [],
+        "risk_score": 0,
+        "judged": 8,
+        "total": 14,
+        "verdicts": [
+          {
+            "id": "TT-01",
+            "name": "违反法律法规和相关政策",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无博彩话术、合规未熔断",
+            "hits": []
+          },
+          {
+            "id": "TT-02",
+            "name": "发布谣言或不实内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "not_judged",
+            "detail": "metadata 无 _gate.fact（这篇没经过 v2 闸门或被清空）",
+            "hits": []
+          },
+          {
+            "id": "TT-03",
+            "name": "旧闻新发 / 旧闻翻炒 / 发布已过时效内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "not_judged",
+            "detail": "无 publish_by / source_age_hours 证据；素材侧由 hot_sources 36h 闸门覆盖",
+            "hits": []
+          },
+          {
+            "id": "TT-04",
+            "name": "标题党（严重 70 / 一般 20 / 轻微 10）",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无耸动词、无传闻断言（未覆盖：「标题与内容原意有偏差」这一子类没有判据（需要标题↔正文语义比对）。 当前只覆盖…）",
+            "hits": []
+          },
+          {
+            "id": "TT-05",
+            "name": "内容中关键信息与事实不符",
+            "tier": "block",
+            "credit": 20,
+            "status": "not_judged",
+            "detail": "metadata 无 _gate.fact（这篇没经过 v2 闸门或被清空）",
+            "hits": []
+          },
+          {
+            "id": "TT-06",
+            "name": "抄袭侵权（洗稿 / 搬运 / 整合汇编）",
+            "tier": "rewrite",
+            "credit": 20,
+            "status": "not_judged",
+            "detail": "无相似度/信息增量记录（未走改写路径或未记分）",
+            "hits": []
+          },
+          {
+            "id": "TT-07",
+            "name": "诱导交互",
+            "tier": "block",
+            "credit": 20,
+            "status": "pass",
+            "detail": "无诱导话术",
+            "hits": []
+          },
+          {
+            "id": "TT-08",
+            "name": "违规涨粉 / 引导互粉",
+            "tier": "block",
+            "credit": 20,
+            "status": "pass",
+            "detail": "无诱导话术",
+            "hits": []
+          },
+          {
+            "id": "TT-09",
+            "name": "图文不符 / 相关性差",
+            "tier": "block",
+            "credit": 10,
+            "status": "n/a",
+            "detail": "本篇无数据图锚点（只有信息图/新闻图），本条不适用",
+            "hits": []
+          },
+          {
+            "id": "TT-10",
+            "name": "格式低质",
+            "tier": "rewrite",
+            "credit": 10,
+            "status": "pass",
+            "detail": "34 段，无乱码与重复段",
+            "hits": []
+          },
+          {
+            "id": "TT-11",
+            "name": "失实表述（含 AI 生成未标识）",
+            "tier": "block",
+            "credit": 10,
+            "status": "pass",
+            "detail": "正文含 AI 标识",
+            "hits": []
+          },
+          {
+            "id": "TT-12",
+            "name": "违规声明头条首发",
+            "tier": "pass",
+            "credit": 5,
+            "status": "pass",
+            "detail": "单平台（仅头条号）：72 小时内仅在头条发布客观成立",
+            "hits": []
+          },
+          {
+            "id": "TT-13",
+            "name": "无资质发布专业领域内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无时政类表述",
+            "hits": []
+          },
+          {
+            "id": "TT-14",
+            "name": "低质 AIGC（账号级处置）",
+            "tier": "warn",
+            "credit": 0,
+            "status": "not_judged",
+            "detail": "批量级判据（需 ≥5 篇可比样本），出口单篇不判；由发布前 verify_compliance 与每日层负责",
+            "hits": []
+          }
+        ]
+      },
+      "sources_used": [
+        "football-data.org/v4 (赛程/积分榜/射手榜)"
+      ],
+      "source_post": "",
+      "originality_note": "",
+      "content_type": "战术榜单",
+      "topic_category": "未分类",
+      "column_id": "tactics-board",
+      "column_name": "战术黑板",
+      "batch_name": "晚间",
+      "is_prediction": false,
+      "prediction_basis": 0,
+      "prediction_basis_items": [],
+      "is_recap": false,
+      "supply_layer": "一级·确定性",
+      "title_elements": {
+        "numbers": [],
+        "contrasts": [
+          "明示对比"
+        ],
+        "proper_nouns": [
+          "巴黎圣日耳曼",
+          "阿斯顿维拉",
+          "欧冠"
+        ],
+        "has_number": false,
+        "has_contrast": true,
+        "has_proper": true,
+        "count": 2
+      },
+      "title_gate": {
+        "question_ending": false,
+        "fallback": "",
+        "anchor_kinds": [],
+        "anchor_repick": false,
+        "score": 77,
+        "pass": true,
+        "reasons": [
+          "无过程锚点(建议写第几分钟/连进几球/谁被换下)",
+          "缺冲突/反差动作"
+        ],
+        "quota": {
+          "limit": 2,
+          "used": 0,
+          "exhausted": false
+        }
+      },
+      "content_stats": {
+        "chars": 1938,
+        "han_len": 1437,
+        "paragraphs": 23,
+        "headings": 5,
+        "bullets": 0,
+        "quotes": 10,
+        "tags": [],
+        "cta": false,
+        "images": 3,
+        "degraded": []
+      }
+    },
+    {
+      "index": 2,
+      "title": "梅西672球到800球，第7次金球后仍被叫体系球员",
+      "path": "/home/runner/work/_temp/output/2026-12-04/article-2-梅西672球到8-24780e.md",
+      "slug": "梅西672球到8-24780e",
+      "tags": [
+        "Messi",
+        "Cristiano Ronaldo",
+        "all-time club goals",
+        "Ballon d'Or",
+        "false nine",
+        "World Cup memories"
+      ],
+      "keywords": [
+        "Messi",
+        "Cristiano Ronaldo",
+        "all-time club goals",
+        "Ballon d'Or",
+        "false nine",
+        "World Cup memories"
+      ],
+      "images": [
+        "/home/runner/work/_temp/output/2026-12-04/images/article-2-img-001.jpg",
+        "/home/runner/work/_temp/output/2026-12-04/images/article-2-img-002.jpg",
+        "/home/runner/work/_temp/output/2026-12-04/images/article-2-img-003.jpg"
+      ],
+      "image_anchors": [],
+      "image_cards": [],
+      "image_shortfall": null,
+      "image_provenance": [
+        {
+          "file": "article-2-img-001.jpg",
+          "kind": "news_body",
+          "url": "https://tu.duoduocdn.com/uploads/day_261107/6aef16b6582e8.jpg",
+          "origin": {
+            "article_url": "https://news.zhibo8.com/zuqiu/2026-12-01/6b0eabdddd1e1native.htm",
+            "query": "梅西",
+            "alt": "语出惊人！卡萨诺：内马尔是仅次于梅西的球员，比C罗+小罗强得多"
+          },
+          "width": 1200,
+          "height": 800
+        },
+        {
+          "file": "article-2-img-002.jpg",
+          "kind": "news_body",
+          "url": "https://tu.duoduocdn.com/uploads/day_261026/6aded44b07a0c_1280.jpg",
+          "origin": {
+            "article_url": "https://news.zhibo8.com/zuqiu/2026-12-04/6b126479c617fnative.htm",
+            "query": "梅西",
+            "alt": "迪尼谈亚马尔受伤：梅西几乎从不被换下，但巴萨比赛风格已不同"
+          },
+          "width": 720,
+          "height": 479
+        },
+        {
+          "file": "article-2-img-003.jpg",
+          "kind": "news_body",
+          "url": "https://tu.duoduocdn.com/uploads/day_230304/6403302707819.JPG",
+          "origin": {
+            "article_url": "https://news.zhibo8.com/zuqiu/2026-12-04/6b120a8412acdnative.htm",
+            "query": "梅西",
+            "alt": "梅罗无缘同队！媒体曝特维斯告别赛名单:梅西领衔 鲁尼巴蒂等在列"
+          },
+          "width": 1200,
+          "height": 796
+        }
+      ],
+      "_gate": null,
+      "_title_score": 77,
+      "_anti_copy": null,
+      "_fidelity": null,
+      "_interaction": null,
+      "_consistency": null,
+      "_compliance": {
+        "drop": false,
+        "blocked_by": [],
+        "risk_score": 0,
+        "judged": 8,
+        "total": 14,
+        "verdicts": [
+          {
+            "id": "TT-01",
+            "name": "违反法律法规和相关政策",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无博彩话术、合规未熔断",
+            "hits": []
+          },
+          {
+            "id": "TT-02",
+            "name": "发布谣言或不实内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "not_judged",
+            "detail": "metadata 无 _gate.fact（这篇没经过 v2 闸门或被清空）",
+            "hits": []
+          },
+          {
+            "id": "TT-03",
+            "name": "旧闻新发 / 旧闻翻炒 / 发布已过时效内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "not_judged",
+            "detail": "无 publish_by / source_age_hours 证据；素材侧由 hot_sources 36h 闸门覆盖",
+            "hits": []
+          },
+          {
+            "id": "TT-04",
+            "name": "标题党（严重 70 / 一般 20 / 轻微 10）",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无耸动词、无传闻断言（未覆盖：「标题与内容原意有偏差」这一子类没有判据（需要标题↔正文语义比对）。 当前只覆盖…）",
+            "hits": []
+          },
+          {
+            "id": "TT-05",
+            "name": "内容中关键信息与事实不符",
+            "tier": "block",
+            "credit": 20,
+            "status": "not_judged",
+            "detail": "metadata 无 _gate.fact（这篇没经过 v2 闸门或被清空）",
+            "hits": []
+          },
+          {
+            "id": "TT-06",
+            "name": "抄袭侵权（洗稿 / 搬运 / 整合汇编）",
+            "tier": "rewrite",
+            "credit": 20,
+            "status": "not_judged",
+            "detail": "无相似度/信息增量记录（未走改写路径或未记分）",
+            "hits": []
+          },
+          {
+            "id": "TT-07",
+            "name": "诱导交互",
+            "tier": "block",
+            "credit": 20,
+            "status": "pass",
+            "detail": "无诱导话术",
+            "hits": []
+          },
+          {
+            "id": "TT-08",
+            "name": "违规涨粉 / 引导互粉",
+            "tier": "block",
+            "credit": 20,
+            "status": "pass",
+            "detail": "无诱导话术",
+            "hits": []
+          },
+          {
+            "id": "TT-09",
+            "name": "图文不符 / 相关性差",
+            "tier": "block",
+            "credit": 10,
+            "status": "n/a",
+            "detail": "本篇无数据图锚点（只有信息图/新闻图），本条不适用",
+            "hits": []
+          },
+          {
+            "id": "TT-10",
+            "name": "格式低质",
+            "tier": "rewrite",
+            "credit": 10,
+            "status": "pass",
+            "detail": "25 段，无乱码与重复段",
+            "hits": []
+          },
+          {
+            "id": "TT-11",
+            "name": "失实表述（含 AI 生成未标识）",
+            "tier": "block",
+            "credit": 10,
+            "status": "pass",
+            "detail": "正文含 AI 标识",
+            "hits": []
+          },
+          {
+            "id": "TT-12",
+            "name": "违规声明头条首发",
+            "tier": "pass",
+            "credit": 5,
+            "status": "pass",
+            "detail": "单平台（仅头条号）：72 小时内仅在头条发布客观成立",
+            "hits": []
+          },
+          {
+            "id": "TT-13",
+            "name": "无资质发布专业领域内容",
+            "tier": "block",
+            "credit": 70,
+            "status": "pass",
+            "detail": "无时政类表述",
+            "hits": []
+          },
+          {
+            "id": "TT-14",
+            "name": "低质 AIGC（账号级处置）",
+            "tier": "warn",
+            "credit": 0,
+            "status": "not_judged",
+            "detail": "批量级判据（需 ≥5 篇可比样本），出口单篇不判；由发布前 verify_compliance 与每日层负责",
+            "hits": []
+          }
+        ]
+      },
+      "sources_used": [],
+      "source_post": "",
+      "originality_note": "",
+      "content_type": "榜单",
+      "topic_category": "未分类",
+      "column_id": "fan-life",
+      "column_name": "战术榜单",
+      "batch_name": "晚间",
+      "is_prediction": false,
+      "prediction_basis": 0,
+      "prediction_basis_items": [],
+      "is_recap": false,
+      "supply_layer": "三级·软性",
+      "title_elements": {
+        "numbers": [
+          "序次",
+          "度量"
+        ],
+        "contrasts": [],
+        "proper_nouns": [
+          "梅西"
+        ],
+        "has_number": true,
+        "has_contrast": false,
+        "has_proper": true,
+        "count": 2
+      },
+      "title_gate": {
+        "question_ending": false,
+        "fallback": "",
+        "anchor_kinds": [],
+        "anchor_repick": false,
+        "score": 77,
+        "pass": true,
+        "reasons": [
+          "无过程锚点(建议写第几分钟/连进几球/谁被换下)",
+          "缺冲突/反差动作"
+        ],
+        "quota": {
+          "limit": 2,
+          "used": 0,
+          "exhausted": false
+        }
+      },
+      "content_stats": {
+        "chars": 1552,
+        "han_len": 1125,
+        "paragraphs": 14,
+        "headings": 3,
+        "bullets": 0,
+        "quotes": 17,
+        "tags": [],
+        "cta": false,
+        "images": 3,
+        "degraded": []
+      }
     }
   ],
   "topics": [
     {
-      "title": "特谢拉下场全场欢呼，还与吴曦交换球衣",
-      "angle": "这条告别细节比单纯喊情怀更有味道：全场欢呼、赛后特意交换球衣，说明老球迷认的不是热闹，是这些年一起熬过的比赛记忆。立场很明确，中超外援里有人是真把球踢进人心里了。",
-      "keywords": [
-        "Teixeira",
-        "Wu Xi"
-      ],
-      "keywords_cn": [
-        "特谢拉",
-        "吴曦"
-      ],
-      "content_type": "热点球评",
-      "score": 86,
-      "controversy_level": "medium",
-      "target_emotion": "怀旧",
-      "resonance_angle": "老球迷身份认同",
-      "series_id": "old-fan-night",
-      "why_pick": "告别画面有温度，避开申花队题",
-      "_category": "中国足球",
-      "_column_id": "wu-jian-kuai-xun",
-      "_column_name": "午间快讯",
-      "_column_icon": "⚡",
-      "_writing_style": "群聊播报体",
-      "_style_detail": "3-5条消息，每条3-5句。格式：【事件概述】+ 一句话老六辣评。短句、快节奏、有信息量但不啰嗦。每条独立成块。",
-      "_word_count_range": [
-        300,
-        500
-      ],
-      "_interaction_type": "prediction_poll",
-      "_interaction_guidance": "文末列三个选项让读者挑：'今天上午最劲爆的消息是？A.XX B.XX C.XX，我选A，你呢？'",
-      "_topic_domain": "足球快讯",
-      "_topic_guidance": "上午最新足球消息精选：比赛结果、转会动态、突发事件。用短句快节奏呈现，每条独立成块，每条包含事件概述+一句话老六辣评。像中午在食堂打开手机扫一眼就知道上午发生了什么。",
-      "_data_source_hint": "match_preferred",
-      "_batch_name": "午间",
-      "_batch_time": "12:00",
-      "_reader_scenario": "午休刷手机，需要快速了解上午发生了什么",
-      "_overall_tone": "信息密度高、快节奏、适合午休碎片阅读",
-      "_rank_id": "topic-2"
-    },
-    {
-      "title": "海港89%国安降至20%，亚冠概率竟然两重天",
-      "angle": "拿素材里可核对的出线概率做横向对比：海港89%、国安20%，神户和鹿岛已锁定。观点不绕弯，数字摆出来就是压力，老球迷都懂这种从希望到算分的煎熬。",
-      "keywords": [
-        "Shanghai Port",
-        "Beijing Guoan"
-      ],
-      "keywords_cn": [
-        "海港89%",
-        "国安20%"
-      ],
-      "content_type": "数据对比",
-      "score": 84,
-      "controversy_level": "medium",
-      "target_emotion": "好奇",
-      "resonance_angle": "国足情结",
-      "series_id": "无",
-      "why_pick": "两个真实概率，天然带讨论",
-      "_category": "中国足球",
-      "_column_id": "re-dian-su-ping",
-      "_column_name": "热点速评",
-      "_column_icon": "🔥",
-      "_writing_style": "赛后快刀体",
-      "_style_detail": "直接砸观点不铺垫 → 2-3个论据支撑 → 亮明立场。像从沙发上跳起来说的第一句话，锋利不留余地。500字以内，短平快。",
-      "_word_count_range": [
-        400,
-        600
-      ],
-      "_interaction_type": "side_taking_vote",
-      "_interaction_guidance": "文末说：'我这话是不是太极端了？你先说说你的判断，我先来——…'",
-      "_topic_domain": "足球热点评论",
-      "_topic_guidance": "从上午的比赛/新闻中选一个最值得聊的话题，快速给出观点和点评。不是深度分析，是'看完比赛后和朋友说的第一句话'。可以是一场精彩比赛的快速复盘，也可以是一个转会传闻的犀利点评。",
-      "_data_source_hint": "match_preferred",
-      "_batch_name": "午间",
-      "_batch_time": "12:00",
-      "_reader_scenario": "午休刷手机，需要快速了解上午发生了什么",
-      "_overall_tone": "信息密度高、快节奏、适合午休碎片阅读",
-      "_rank_id": "topic-3"
-    },
-    {
-      "title": "德甲莱比锡 vs 美因茨，没人盯的门将最会算账",
-      "content_type": "数据对比",
+      "title": "阿斯顿维拉主帅压力vs巴黎圣日耳曼，欧冠这场真不好混",
+      "content_type": "战术榜单",
       "_is_fixture": true
+    },
+    {
+      "title": "梅西672球到800球，第7次金球后仍被叫体系球员",
+      "content_type": "榜单",
+      "_column_name": "战术榜单",
+      "_from_reservoir": true
     }
   ],
   "data_sources": {},
@@ -1313,37 +1776,37 @@
       "2026-11-21",
       "2026-12-04"
     ],
-    "n": 80,
+    "n": 82,
     "batch_n": 2,
     "ok": false,
     "table": {
       "转会官宣": {
         "count": 2,
-        "pct": 2.5,
+        "pct": 2.4,
         "target": 30.0,
         "over": false
       },
       "中国足球": {
         "count": 8,
-        "pct": 10.0,
+        "pct": 9.8,
         "target": 25.0,
         "over": false
       },
       "冲突舆情": {
         "count": 2,
-        "pct": 2.5,
+        "pct": 2.4,
         "target": 20.0,
         "over": false
       },
       "未分类": {
-        "count": 32,
-        "pct": 40.0,
+        "count": 34,
+        "pct": 41.5,
         "target": 15.0,
         "over": true
       },
       "战报比分": {
         "count": 36,
-        "pct": 45.0,
+        "pct": 43.9,
         "target": 10.0,
         "over": true
       }
@@ -1352,15 +1815,15 @@
   "mix_overshoot": [
     {
       "type": "战报比分",
-      "actual": 45.0,
+      "actual": 43.9,
       "target": 10.0,
-      "delta": 35.0
+      "delta": 33.9
     },
     {
       "type": "未分类",
-      "actual": 40.0,
+      "actual": 41.5,
       "target": 15.0,
-      "delta": 25.0
+      "delta": 26.5
     }
   ],
   "image_floor": {
@@ -1372,13 +1835,13 @@
     "total": 2,
     "counts": {
       "一级·确定性": 1,
-      "二级·突发": 1,
-      "三级·软性": 0
+      "二级·突发": 0,
+      "三级·软性": 1
     },
     "ratios": {
       "一级·确定性": 50.0,
-      "二级·突发": 50.0,
-      "三级·软性": 0.0
+      "二级·突发": 0.0,
+      "三级·软性": 50.0
     },
     "targets": {
       "一级·确定性": 30.0,
@@ -1387,12 +1850,12 @@
     },
     "deviations": {
       "一级·确定性": 20.0,
-      "二级·突发": 0.0,
-      "三级·软性": -20.0
+      "二级·突发": -50.0,
+      "三级·软性": 30.0
     },
     "unclassified": 0,
     "l3_breakdown": {
-      "data_driven": 0,
+      "data_driven": 1,
       "other": 0,
       "data_types": [
         "数据对比",
@@ -1401,24 +1864,6 @@
     }
   },
   "degrade_events": [
-    {
-      "环节": "反洗稿记分",
-      "原因": "与源文连续重合 17 字（>12，疑似洗稿）",
-      "处置": "不阻断发布，已记入 metadata 的 _anti_copy（v2 只记分）",
-      "数量": 1
-    },
-    {
-      "环节": "封面兜底",
-      "原因": "图源全断，改用标题数据卡",
-      "处置": "已配图发布；数据卡只兜底观感，不替代真实图",
-      "数量": 1
-    },
-    {
-      "环节": "配图补齐",
-      "原因": "真实图源只拿到 0 张",
-      "处置": "用 2 张原创信息图补到 3 张",
-      "数量": 1
-    },
     {
       "环节": "封面兜底",
       "原因": "图源全断，改用标题数据卡",
@@ -1434,16 +1879,16 @@
   ],
   "type": "match_analysis",
   "quota": {
-    "batch": "noon",
+    "batch": "evening",
     "max_articles": 2,
     "uplifted": false,
     "reason": null,
     "requested_reason": null,
     "normal_max": 2,
-    "uplift_max": 3,
+    "uplift_max": 2,
     "weekly_limit": 2,
     "weekly_used": 2,
-    "detail": "常态 2 篇",
+    "detail": "常态 2 篇（该批次不加发）",
     "source": "策略手册 第五章 / 完善计划 12.1"
   },
   "ranker_mode": "rule",
@@ -1452,40 +1897,33 @@
       "main",
       "data"
     ],
-    "picked": [
-      {
-        "slot": "main",
-        "type": "热点球评",
-        "title": "特谢拉下场全场欢呼，还与吴曦交换球衣"
-      },
-      {
-        "slot": "data",
-        "type": "数据对比",
-        "title": "海港89%国安降至20%，亚冠概率竟然两重天"
-      }
+    "picked": [],
+    "degraded": [
+      "main 槽无可用候选（不凑数，本批少写 1 篇）",
+      "data 槽无可用候选（不凑数，本批少写 1 篇）"
     ],
-    "degraded": [],
     "skipped": [
       {
-        "type": "转会资讯",
-        "title": "没想到赵松源被欧洲多队问询，29字不够装冷静"
+        "type": "八卦趣事",
+        "title": "李昊40分钟地铁回家，没想到chino这声更扎心"
       },
       {
-        "type": "转会资讯",
-        "title": "迪尼点名曼联要即战力，原来不是买名气"
+        "type": "八卦趣事",
+        "title": "卡卡明天重庆开球，没想到铜梁南岸请来世界杯旧人"
       }
     ],
     "day_counts": {
-      "热点球评": 2
+      "热点球评": 3,
+      "数据对比": 1
     },
-    "selected": 2,
+    "selected": 0,
     "requested": 2
   },
   "batches_generated": [
-    "noon"
+    "evening"
   ],
-  "last_batch": "noon",
-  "last_updated": "2026-12-04 12:07:18",
+  "last_batch": "evening",
+  "last_updated": "2026-12-04 18:08:24",
   "batches_completed": [
     "morning",
     "noon"
