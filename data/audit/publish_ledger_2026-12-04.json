@@ -1,14 +1,15 @@
 {
   "version": 2,
   "date": "2026-12-04",
-  "generated_at": "2026-12-04 00:17:13",
-  "batch_filter": "morning",
+  "generated_at": "2026-12-04 04:07:18",
+  "batch_filter": "morning+noon",
   "batches": [
-    "morning"
+    "morning",
+    "noon"
   ],
   "counts": {
-    "total": 2,
-    "published": 2,
+    "total": 4,
+    "published": 4,
     "failed": 0,
     "skipped_prediction": 0,
     "skipped_already_published": 0,
@@ -16,16 +17,16 @@
     "published_without_cover": 0,
     "drafts": 2,
     "dropped_compliance": 0,
-    "lost_upstream": 0,
+    "lost_upstream": -2,
     "published_with_title_gate_issue": 0
   },
   "identity": {
-    "n_records": 2,
-    "known_status": 2,
+    "n_records": 4,
+    "known_status": 4,
     "unaccounted_status": 0,
     "records_identity_ok": true,
-    "cover_ok": true,
-    "lost_upstream": 0,
+    "cover_ok": false,
+    "lost_upstream": -2,
     "scope": "day_cumulative",
     "available": true,
     "reason": ""
@@ -55,6 +56,26 @@
       "images": 3,
       "status": "published",
       "batch": "morning"
+    },
+    {
+      "title": "德甲莱比锡 vs 美因茨，没人盯的门将最会算账",
+      "slug": "",
+      "batch_name": "午间",
+      "platform_id": "7715295034001719871",
+      "reason": "",
+      "images": 3,
+      "status": "published",
+      "batch": "noon"
+    },
+    {
+      "title": "特谢拉告别申花，吴曦15号球衣原来这样收尾",
+      "slug": "",
+      "batch_name": "午间",
+      "platform_id": "7715295341544817193",
+      "reason": "",
+      "images": 3,
+      "status": "published",
+      "batch": "noon"
     }
   ],
   "no_publishable": null,
