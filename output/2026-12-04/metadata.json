@@ -324,7 +324,8 @@
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 668,
+        "retention_rate": 0.16,
+        "impressions": 1641,
         "follower_reads": 1,
         "click_rate": 0.0
       },
@@ -657,13 +658,14 @@
         "degraded": []
       },
       "performance": {
-        "reads": 5,
+        "reads": 6,
         "comments": 0,
-        "likes": 0,
+        "likes": 1,
         "shares": 0,
-        "impressions": 747,
+        "retention_rate": 0.5125,
+        "impressions": 1802,
         "follower_reads": 0,
-        "click_rate": 0.01
+        "click_rate": 0.0
       },
       "platform_id": "7715236035592077839"
     },
@@ -941,13 +943,14 @@
         "degraded": []
       },
       "performance": {
-        "reads": 16,
+        "reads": 983,
         "comments": 0,
-        "likes": 0,
+        "likes": 3,
         "shares": 0,
-        "impressions": 959,
+        "retention_rate": 0.5822,
+        "impressions": 14486,
         "follower_reads": 0,
-        "click_rate": 0.02
+        "click_rate": 0.07
       },
       "platform_id": "7715295034001719871"
     },
@@ -1251,13 +1254,14 @@
         "degraded": []
       },
       "performance": {
-        "reads": 184,
+        "reads": 256,
         "comments": 0,
         "likes": 1,
         "shares": 0,
-        "impressions": 2749,
+        "retention_rate": 0.236,
+        "impressions": 4989,
         "follower_reads": 0,
-        "click_rate": 0.07
+        "click_rate": 0.05
       },
       "platform_id": "7715295341544817193"
     },
@@ -1531,13 +1535,14 @@
         "degraded": []
       },
       "performance": {
-        "reads": 8,
+        "reads": 9,
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 311,
+        "retention_rate": 0.3114,
+        "impressions": 1546,
         "follower_reads": 1,
-        "click_rate": 0.03
+        "click_rate": 0.01
       },
       "platform_id": "7715388751946220032"
     },
@@ -1806,11 +1811,12 @@
         "degraded": []
       },
       "performance": {
-        "reads": 1,
+        "reads": 2,
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 522,
+        "retention_rate": 0.0,
+        "impressions": 1736,
         "follower_reads": 0,
         "click_rate": 0.0
       },

@@ -271,7 +271,17 @@
         "cta": true,
         "images": 3,
         "degraded": []
-      }
+      },
+      "performance": {
+        "reads": 12,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 848,
+        "follower_reads": 0,
+        "click_rate": 0.01
+      },
+      "platform_id": "7715604993604108815"
     },
     {
       "index": 2,
@@ -588,7 +598,17 @@
         "cta": true,
         "images": 3,
         "degraded": []
-      }
+      },
+      "performance": {
+        "reads": 7,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 906,
+        "follower_reads": 0,
+        "click_rate": 0.01
+      },
+      "platform_id": "7715605298845450787"
     },
     {
       "index": 1,
@@ -872,7 +892,17 @@
         "images": 3,
         "degraded": []
       },
-      "recap_match_id": "565882"
+      "recap_match_id": "565882",
+      "performance": {
+        "reads": 4,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 798,
+        "follower_reads": 0,
+        "click_rate": 0.01
+      },
+      "platform_id": "7715665843832570383"
     },
     {
       "index": 2,
@@ -1174,7 +1204,17 @@
         "cta": true,
         "images": 3,
         "degraded": []
-      }
+      },
+      "performance": {
+        "reads": 255,
+        "comments": 4,
+        "likes": 1,
+        "shares": 0,
+        "impressions": 4196,
+        "follower_reads": 0,
+        "click_rate": 0.06
+      },
+      "platform_id": "7715666141745578511"
     },
     {
       "index": 1,
@@ -1448,7 +1488,17 @@
         "cta": true,
         "images": 3,
         "degraded": []
-      }
+      },
+      "performance": {
+        "reads": 3,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 559,
+        "follower_reads": 1,
+        "click_rate": 0.01
+      },
+      "platform_id": "7715758679387144704"
     },
     {
       "index": 2,
@@ -1749,7 +1799,17 @@
       "hot_event_key": "皇马|贝林厄姆#contract",
       "hot_rank": 9,
       "hot_source": "dongqiudi",
-      "hot_channel": "media"
+      "hot_channel": "media",
+      "performance": {
+        "reads": 168,
+        "comments": 1,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 1457,
+        "follower_reads": 0,
+        "click_rate": 0.12
+      },
+      "platform_id": "7715759002383041064"
     }
   ],
   "topics": [
