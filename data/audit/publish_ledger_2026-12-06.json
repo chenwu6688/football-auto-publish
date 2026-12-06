@@ -1,15 +1,16 @@
 {
   "version": 2,
   "date": "2026-12-06",
-  "generated_at": "2026-12-06 04:05:55",
-  "batch_filter": "morning+noon",
+  "generated_at": "2026-12-06 10:05:40",
+  "batch_filter": "evening+morning+noon",
   "batches": [
+    "evening",
     "morning",
     "noon"
   ],
   "counts": {
-    "total": 3,
-    "published": 3,
+    "total": 5,
+    "published": 5,
     "failed": 0,
     "skipped_prediction": 0,
     "skipped_already_published": 0,
@@ -17,16 +18,16 @@
     "published_without_cover": 0,
     "drafts": 2,
     "dropped_compliance": 0,
-    "lost_upstream": -1,
+    "lost_upstream": -3,
     "published_with_title_gate_issue": 0
   },
   "identity": {
-    "n_records": 3,
-    "known_status": 3,
+    "n_records": 5,
+    "known_status": 5,
     "unaccounted_status": 0,
     "records_identity_ok": true,
     "cover_ok": false,
-    "lost_upstream": -1,
+    "lost_upstream": -3,
     "scope": "day_cumulative",
     "available": true,
     "reason": ""
@@ -37,6 +38,26 @@
     "missing_meta": false
   },
   "records": [
+    {
+      "title": "上海海港对云南玉昆，足协杯决赛竟然藏着亚冠门票",
+      "slug": "",
+      "batch_name": "晚间",
+      "platform_id": "7716129541584749096",
+      "reason": "",
+      "images": 3,
+      "status": "published",
+      "batch": "evening"
+    },
+    {
+      "title": "马纳法离沪，太太纹身上海vs感谢信的反转",
+      "slug": "",
+      "batch_name": "晚间",
+      "platform_id": "7716129827875226146",
+      "reason": "",
+      "images": 3,
+      "status": "published",
+      "batch": "evening"
+    },
     {
       "title": "切尔西3-0利物浦，第60分钟红牌改写英超夜",
       "slug": "",
