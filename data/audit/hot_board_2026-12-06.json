@@ -1,8 +1,8 @@
 {
   "version": 1,
   "date": "2026-12-06",
-  "generated_at": "2026-12-06 12:02:28",
-  "board_total": 131,
+  "generated_at": "2026-12-06 18:02:38",
+  "board_total": 132,
   "diag": {
     "providers": {
       "baidu": {
@@ -10,28 +10,28 @@
         "count": 50,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.71
+        "elapsed_s": 2.71
       },
       "weibo": {
         "status": "ok",
-        "count": 51,
+        "count": 52,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.21
+        "elapsed_s": 0.99
       },
       "dongqiudi": {
         "status": "empty",
         "count": 0,
         "kind": "media",
         "tier": "P0",
-        "elapsed_s": 0.43
+        "elapsed_s": 0.47
       },
       "tieba": {
         "status": "ok",
         "count": 30,
         "kind": "ugc",
         "tier": "P0",
-        "elapsed_s": 1.63
+        "elapsed_s": 4.05
       },
       "sina_sports": {
         "status": "disabled",
@@ -68,38 +68,7 @@
     "stale_dropped": 0,
     "unknown_time": 0
   },
-  "football_hits": [
-    {
-      "word": "安东尼奥出任U21国足主帅",
-      "rank": 11,
-      "heat": 0,
-      "source": "baidu",
-      "kind": "board",
-      "url": "",
-      "published_at": "",
-      "entities": []
-    },
-    {
-      "word": "安东尼奥出任U21国足主帅",
-      "rank": 47,
-      "heat": 146312,
-      "source": "weibo",
-      "kind": "board",
-      "url": "",
-      "published_at": "",
-      "entities": []
-    },
-    {
-      "word": "混团世界杯将迎中日大战 王楚钦发声",
-      "rank": 50,
-      "heat": 0,
-      "source": "baidu",
-      "kind": "board",
-      "url": "",
-      "published_at": "",
-      "entities": []
-    }
-  ],
+  "football_hits": [],
   "candidates": [],
   "note": "热搜词只作选题线索；候选必须带支撑报道才会被产出。football_hits 是榜单的足球切片，用于事后核对「今天到底热了什么」。"
 }
