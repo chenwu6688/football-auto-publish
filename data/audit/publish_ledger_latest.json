@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "date": "2026-12-06",
-  "generated_at": "2026-12-06 10:05:40",
-  "batch_filter": "evening",
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07 00:06:26",
+  "batch_filter": "morning",
   "counts": {
     "total": 2,
     "published": 2,
@@ -31,7 +31,7 @@
     "available": true,
     "reason": "",
     "scope": "day_cumulative",
-    "path": "/home/runner/work/_temp/output/2026-12-06/metadata.json",
+    "path": "/home/runner/work/_temp/output/2026-12-07/metadata.json",
     "drafts": 2,
     "dropped_compliance": 0,
     "draft_total": 2,
@@ -44,19 +44,19 @@
   },
   "records": [
     {
-      "title": "上海海港对云南玉昆，足协杯决赛竟然藏着亚冠门票",
+      "title": "半场1-0的英超热刺，1-1阿森纳把选择摆上台面",
       "slug": "",
-      "batch_name": "晚间",
-      "platform_id": "7716129541584749096",
+      "batch_name": "晨读",
+      "platform_id": "7716346048310002191",
       "reason": "",
       "images": 3,
       "status": "published"
     },
     {
-      "title": "马纳法离沪，太太纹身上海vs感谢信的反转",
+      "title": "没想到阿森纳1-1热刺后还能压着曼城",
       "slug": "",
-      "batch_name": "晚间",
-      "platform_id": "7716129827875226146",
+      "batch_name": "晨读",
+      "platform_id": "7716346495804490240",
       "reason": "",
       "images": 3,
       "status": "published"
