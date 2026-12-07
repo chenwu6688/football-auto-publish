@@ -1,12 +1,12 @@
 {
   "version": 2,
   "date": "2026-12-07",
-  "generated_at": "2026-12-07 04:11:23",
-  "batch_filter": "noon",
+  "generated_at": "2026-12-07 10:05:28",
+  "batch_filter": "evening",
   "counts": {
     "total": 2,
-    "published": 2,
-    "failed": 0,
+    "published": 1,
+    "failed": 1,
     "skipped_prediction": 0,
     "skipped_already_published": 0,
     "published_without_id": 0,
@@ -38,28 +38,28 @@
     "title_gate_blocked_published": 0
   },
   "platform_id_binding": {
-    "bound": 2,
+    "bound": 1,
     "unmatched": [],
     "missing_meta": false
   },
   "records": [
     {
-      "title": "半场2-1的马德里竞技，被皇家贝蒂斯5-6改写结局",
+      "title": "布尼亚明痛哭致歉，云南玉昆vs足协杯决赛亚军补助",
       "slug": "",
-      "batch_name": "午间",
-      "platform_id": "7716409195147133440",
+      "batch_name": "晚间",
+      "platform_id": "7716500639869616703",
       "reason": "",
       "images": 3,
       "status": "published"
     },
     {
-      "title": "第88分钟替补登场就进球，刘凯源赛季首球来了",
+      "status": "failed",
+      "title": "穆斯卡特续约到2027，海港这套班底真要熬成老球迷的青春",
       "slug": "",
-      "batch_name": "午间",
-      "platform_id": "7716409651121635875",
-      "reason": "",
-      "images": 3,
-      "status": "published"
+      "batch_name": "晚间",
+      "platform_id": "",
+      "reason": "异常: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://mp.toutiao.com/profile_v4/graphic/publish\", waiting until \"domcontentloaded\"\n",
+      "images": 3
     }
   ],
   "note": "成稿数 ≠ 发布数。published_without_id > 0 说明平台没返回作品 ID，这些篇只能等后台导出按标题回填，跨 7 天窗口就永久缺失。"

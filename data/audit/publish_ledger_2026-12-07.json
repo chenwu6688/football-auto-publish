@@ -1,42 +1,63 @@
 {
   "version": 2,
   "date": "2026-12-07",
-  "generated_at": "2026-12-07 04:11:23",
-  "batch_filter": "morning+noon",
+  "generated_at": "2026-12-07 10:05:28",
+  "batch_filter": "evening+morning+noon",
   "batches": [
+    "evening",
     "morning",
     "noon"
   ],
   "counts": {
-    "total": 4,
-    "published": 4,
-    "failed": 0,
+    "total": 6,
+    "published": 5,
+    "failed": 1,
     "skipped_prediction": 0,
     "skipped_already_published": 0,
     "published_without_id": 0,
     "published_without_cover": 0,
     "drafts": 2,
     "dropped_compliance": 0,
-    "lost_upstream": -2,
+    "lost_upstream": -4,
     "published_with_title_gate_issue": 0
   },
   "identity": {
-    "n_records": 4,
-    "known_status": 4,
+    "n_records": 6,
+    "known_status": 6,
     "unaccounted_status": 0,
     "records_identity_ok": true,
     "cover_ok": false,
-    "lost_upstream": -2,
+    "lost_upstream": -4,
     "scope": "day_cumulative",
     "available": true,
     "reason": ""
   },
   "platform_id_binding": {
-    "bound": 2,
+    "bound": 1,
     "unmatched": [],
     "missing_meta": false
   },
   "records": [
+    {
+      "title": "布尼亚明痛哭致歉，云南玉昆vs足协杯决赛亚军补助",
+      "slug": "",
+      "batch_name": "晚间",
+      "platform_id": "7716500639869616703",
+      "reason": "",
+      "images": 3,
+      "status": "published",
+      "batch": "evening"
+    },
+    {
+      "status": "failed",
+      "title": "穆斯卡特续约到2027，海港这套班底真要熬成老球迷的青春",
+      "slug": "",
+      "batch_name": "晚间",
+      "platform_id": "",
+      "reason": "异常: Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://mp.toutiao.com/profile_v4/graphic/publish\", waiting until \"domcontentloaded\"\n",
+      "images": 3,
+      "batch": "evening"
+    },
     {
       "title": "半场1-0的英超热刺，1-1阿森纳把选择摆上台面",
       "slug": "",
