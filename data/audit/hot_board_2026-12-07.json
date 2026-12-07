@@ -1,7 +1,7 @@
 {
   "version": 1,
   "date": "2026-12-07",
-  "generated_at": "2026-12-07 08:02:29",
+  "generated_at": "2026-12-07 12:07:27",
   "board_total": 131,
   "diag": {
     "providers": {
@@ -10,28 +10,28 @@
         "count": 50,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.77
+        "elapsed_s": 1.59
       },
       "weibo": {
         "status": "ok",
         "count": 51,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.07
+        "elapsed_s": 1.04
       },
       "dongqiudi": {
         "status": "empty",
         "count": 0,
         "kind": "media",
         "tier": "P0",
-        "elapsed_s": 0.39
+        "elapsed_s": 0.86
       },
       "tieba": {
         "status": "ok",
         "count": 30,
         "kind": "ugc",
         "tier": "P0",
-        "elapsed_s": 1.74
+        "elapsed_s": 1.73
       },
       "sina_sports": {
         "status": "disabled",
@@ -70,9 +70,19 @@
   },
   "football_hits": [
     {
+      "word": "京介疑似被猎鹰下放替补席",
+      "rank": 2,
+      "heat": 1264748,
+      "source": "tieba",
+      "kind": "ugc",
+      "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28373395&amp;topic_name=%E4%BA%AC%E4%BB%8B%E7%96%91%E4%BC%BC%E8%A2%AB%E7%8C%8E%E9%B9%B0%E4%B8%8B%E6%94%BE%E6%9B%BF%E8%A1%A5%E5%B8%AD",
+      "published_at": "",
+      "entities": []
+    },
+    {
       "word": "国乒混团世界杯4连冠",
-      "rank": 7,
-      "heat": 687048,
+      "rank": 6,
+      "heat": 492700,
       "source": "tieba",
       "kind": "ugc",
       "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28373362&amp;topic_name=%E5%9B%BD%E4%B9%92%E6%B7%B7%E5%9B%A2%E4%B8%96%E7%95%8C%E6%9D%AF4%E8%BF%9E%E5%86%A0",
@@ -80,10 +90,30 @@
       "entities": []
     },
     {
-      "word": "本届混团世界杯国乒夺冠之路",
-      "rank": 38,
+      "word": "国家队入市不是为了赚钱",
+      "rank": 16,
+      "heat": 337975,
+      "source": "weibo",
+      "kind": "board",
+      "url": "",
+      "published_at": "",
+      "entities": []
+    },
+    {
+      "word": "“国家队”入市并非为了赚钱",
+      "rank": 20,
       "heat": 0,
       "source": "baidu",
+      "kind": "board",
+      "url": "",
+      "published_at": "",
+      "entities": []
+    },
+    {
+      "word": "KPL冬季转会期结束",
+      "rank": 47,
+      "heat": 203551,
+      "source": "weibo",
       "kind": "board",
       "url": "",
       "published_at": "",
