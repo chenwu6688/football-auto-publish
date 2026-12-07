@@ -277,8 +277,8 @@
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "retention_rate": 0.7925,
-        "impressions": 1976,
+        "retention_rate": 0.2907,
+        "impressions": 2752,
         "follower_reads": 0,
         "click_rate": 0.01
       },
@@ -606,7 +606,7 @@
         "likes": 0,
         "shares": 0,
         "retention_rate": 0.13,
-        "impressions": 1944,
+        "impressions": 2789,
         "follower_reads": 0,
         "click_rate": 0.0
       },
@@ -901,7 +901,7 @@
         "likes": 0,
         "shares": 0,
         "retention_rate": 1.0,
-        "impressions": 1836,
+        "impressions": 2779,
         "follower_reads": 0,
         "click_rate": 0.0
       },
@@ -1209,12 +1209,12 @@
         "degraded": []
       },
       "performance": {
-        "reads": 308,
+        "reads": 357,
         "comments": 4,
         "likes": 1,
         "shares": 0,
-        "retention_rate": 0.6295,
-        "impressions": 6050,
+        "retention_rate": 0.6229,
+        "impressions": 7796,
         "follower_reads": 0,
         "click_rate": 0.05
       },
@@ -1494,14 +1494,14 @@
         "degraded": []
       },
       "performance": {
-        "reads": 3,
+        "reads": 38,
         "comments": 0,
         "likes": 0,
         "shares": 0,
         "retention_rate": 0.55,
-        "impressions": 2008,
+        "impressions": 4315,
         "follower_reads": 1,
-        "click_rate": 0.0
+        "click_rate": 0.01
       },
       "platform_id": "7715758679387144704"
     },
@@ -1806,14 +1806,14 @@
       "hot_source": "dongqiudi",
       "hot_channel": "media",
       "performance": {
-        "reads": 1443,
+        "reads": 1581,
         "comments": 2,
-        "likes": 12,
+        "likes": 13,
         "shares": 0,
-        "retention_rate": 0.3596,
-        "impressions": 14434,
+        "retention_rate": 0.4965,
+        "impressions": 17374,
         "follower_reads": 4,
-        "click_rate": 0.1
+        "click_rate": 0.09
       },
       "platform_id": "7715759002383041064"
     }
