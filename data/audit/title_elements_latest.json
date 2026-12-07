@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04 15:51",
+  "generated_at": "2026-12-07 23:51",
   "min_elements": 2,
   "require_proper": true,
   "ok": true,
@@ -83,17 +83,17 @@
       "advisory": true,
       "skipped": false,
       "coverage": {
-        "n": 41,
-        "number": 58.5,
-        "contrast": 97.6,
-        "proper": 85.4,
-        "all_three": 46.3,
-        "pass_rate": 85.4,
-        "median_count": 2
+        "n": 42,
+        "number": 61.9,
+        "contrast": 83.3,
+        "proper": 88.1,
+        "all_three": 42.9,
+        "pass_rate": 88.1,
+        "median_count": 2.0
       },
       "detail": [
-        "成稿 41 条：数字 58.5% / 对比 97.6% / 专名 85.4% / 三项全过 46.3%",
-        "达下限通过率 85.4%（上不设目标：这是存量+新管线混合值，只看趋势）"
+        "成稿 42 条：数字 61.9% / 对比 83.3% / 专名 88.1% / 三项全过 42.9%",
+        "达下限通过率 88.1%（上不设目标：这是存量+新管线混合值，只看趋势）"
       ]
     }
   ],
