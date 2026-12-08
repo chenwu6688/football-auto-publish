@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-07 18:03",
+  "generated_at": "2026-12-08 08:03",
   "summary": {
-    "total": 63,
+    "total": 59,
     "by_kind": {
-      "ok": 53,
-      "empty": 2,
+      "ok": 51,
+      "empty": 0,
       "blocked": 8,
       "challenge": 0,
       "network": 0,
@@ -13,16 +13,16 @@
     },
     "by_source": {
       "http": {
-        "ok": 53
+        "ok": 43
       },
       "dongqiudi": {
         "blocked": 8
       },
       "news_body": {
-        "empty": 1
+        "ok": 7
       },
-      "gallery": {
-        "empty": 1
+      "wikimedia": {
+        "ok": 1
       }
     },
     "attention_sources": {
@@ -32,142 +32,25 @@
   },
   "records": [
     {
-      "at": "2026-12-07 18:01:30",
+      "at": "2026-12-08 08:01:38",
       "source": "http",
       "url": "https://www.zhibo8.cc/",
       "kind": "ok",
       "status": 200,
-      "count": 604958,
-      "detail": "604958 字符"
+      "count": 575817,
+      "detail": "575817 字符"
     },
     {
-      "at": "2026-12-07 18:01:31",
+      "at": "2026-12-08 08:01:39",
       "source": "http",
       "url": "https://www.zhibo8.cc/",
       "kind": "ok",
       "status": 200,
-      "count": 604958,
-      "detail": "604958 字符"
+      "count": 575817,
+      "detail": "575817 字符"
     },
     {
-      "at": "2026-12-07 18:01:32",
-      "source": "http",
-      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2348097v.htm",
-      "kind": "ok",
-      "status": 200,
-      "count": 34720,
-      "detail": "34720 字符"
-    },
-    {
-      "at": "2026-12-07 18:01:33",
-      "source": "http",
-      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2172311v.htm",
-      "kind": "ok",
-      "status": 200,
-      "count": 34769,
-      "detail": "34769 字符"
-    },
-    {
-      "at": "2026-12-07 18:01:35",
-      "source": "http",
-      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2348089v.htm",
-      "kind": "ok",
-      "status": 200,
-      "count": 34724,
-      "detail": "34724 字符"
-    },
-    {
-      "at": "2026-12-07 18:01:36",
-      "source": "http",
-      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2348096v.htm",
-      "kind": "ok",
-      "status": 200,
-      "count": 34728,
-      "detail": "34728 字符"
-    },
-    {
-      "at": "2026-12-07 18:01:37",
-      "source": "http",
-      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2348095v.htm",
-      "kind": "ok",
-      "status": 200,
-      "count": 34727,
-      "detail": "34727 字符"
-    },
-    {
-      "at": "2026-12-07 18:01:38",
-      "source": "http",
-      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2172322v.htm",
-      "kind": "ok",
-      "status": 200,
-      "count": 34753,
-      "detail": "34753 字符"
-    },
-    {
-      "at": "2026-12-07 18:01:39",
-      "source": "http",
-      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2172327v.htm",
-      "kind": "ok",
-      "status": 200,
-      "count": 34757,
-      "detail": "34757 字符"
-    },
-    {
-      "at": "2026-12-07 18:01:41",
-      "source": "http",
-      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2057517v.htm",
-      "kind": "ok",
-      "status": 200,
-      "count": 34713,
-      "detail": "34713 字符"
-    },
-    {
-      "at": "2026-12-07 18:01:42",
-      "source": "http",
-      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2172293v.htm",
-      "kind": "ok",
-      "status": 200,
-      "count": 34768,
-      "detail": "34768 字符"
-    },
-    {
-      "at": "2026-12-07 18:01:43",
-      "source": "http",
-      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2172295v.htm",
-      "kind": "ok",
-      "status": 200,
-      "count": 34750,
-      "detail": "34750 字符"
-    },
-    {
-      "at": "2026-12-07 18:01:44",
-      "source": "http",
-      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2172344v.htm",
-      "kind": "ok",
-      "status": 200,
-      "count": 34742,
-      "detail": "34742 字符"
-    },
-    {
-      "at": "2026-12-07 18:01:45",
-      "source": "http",
-      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2057518v.htm",
-      "kind": "ok",
-      "status": 200,
-      "count": 34722,
-      "detail": "34722 字符"
-    },
-    {
-      "at": "2026-12-07 18:01:47",
-      "source": "http",
-      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2075551v.htm",
-      "kind": "ok",
-      "status": 200,
-      "count": 34718,
-      "detail": "34718 字符"
-    },
-    {
-      "at": "2026-12-07 18:01:48",
+      "at": "2026-12-08 08:01:40",
       "source": "http",
       "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2347333v.htm",
       "kind": "ok",
@@ -176,7 +59,7 @@
       "detail": "34722 字符"
     },
     {
-      "at": "2026-12-07 18:01:49",
+      "at": "2026-12-08 08:01:41",
       "source": "http",
       "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2172306v.htm",
       "kind": "ok",
@@ -185,7 +68,7 @@
       "detail": "34748 字符"
     },
     {
-      "at": "2026-12-07 18:01:50",
+      "at": "2026-12-08 08:01:42",
       "source": "http",
       "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2272761v.htm",
       "kind": "ok",
@@ -194,7 +77,7 @@
       "detail": "34738 字符"
     },
     {
-      "at": "2026-12-07 18:01:51",
+      "at": "2026-12-08 08:01:44",
       "source": "http",
       "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2272807v.htm",
       "kind": "ok",
@@ -203,7 +86,7 @@
       "detail": "34736 字符"
     },
     {
-      "at": "2026-12-07 18:01:53",
+      "at": "2026-12-08 08:01:45",
       "source": "http",
       "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2172337v.htm",
       "kind": "ok",
@@ -212,7 +95,7 @@
       "detail": "34746 字符"
     },
     {
-      "at": "2026-12-07 18:01:54",
+      "at": "2026-12-08 08:01:46",
       "source": "http",
       "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2272627v.htm",
       "kind": "ok",
@@ -221,7 +104,7 @@
       "detail": "34722 字符"
     },
     {
-      "at": "2026-12-07 18:01:55",
+      "at": "2026-12-08 08:01:47",
       "source": "http",
       "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2272658v.htm",
       "kind": "ok",
@@ -230,7 +113,7 @@
       "detail": "34746 字符"
     },
     {
-      "at": "2026-12-07 18:01:56",
+      "at": "2026-12-08 08:01:48",
       "source": "http",
       "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2272712v.htm",
       "kind": "ok",
@@ -239,7 +122,7 @@
       "detail": "34750 字符"
     },
     {
-      "at": "2026-12-07 18:01:57",
+      "at": "2026-12-08 08:01:49",
       "source": "http",
       "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2272729v.htm",
       "kind": "ok",
@@ -248,7 +131,7 @@
       "detail": "34723 字符"
     },
     {
-      "at": "2026-12-07 18:01:58",
+      "at": "2026-12-08 08:01:51",
       "source": "http",
       "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2272752v.htm",
       "kind": "ok",
@@ -257,7 +140,7 @@
       "detail": "34723 字符"
     },
     {
-      "at": "2026-12-07 18:02:00",
+      "at": "2026-12-08 08:01:52",
       "source": "http",
       "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2272773v.htm",
       "kind": "ok",
@@ -266,7 +149,7 @@
       "detail": "34721 字符"
     },
     {
-      "at": "2026-12-07 18:02:01",
+      "at": "2026-12-08 08:01:53",
       "source": "http",
       "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2272816v.htm",
       "kind": "ok",
@@ -275,7 +158,160 @@
       "detail": "34750 字符"
     },
     {
-      "at": "2026-12-07 18:02:03",
+      "at": "2026-12-08 08:01:54",
+      "source": "http",
+      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2339629v.htm",
+      "kind": "ok",
+      "status": 200,
+      "count": 34749,
+      "detail": "34749 字符"
+    },
+    {
+      "at": "2026-12-08 08:01:55",
+      "source": "http",
+      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2272797v.htm",
+      "kind": "ok",
+      "status": 200,
+      "count": 34726,
+      "detail": "34726 字符"
+    },
+    {
+      "at": "2026-12-08 08:01:57",
+      "source": "http",
+      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2272815v.htm",
+      "kind": "ok",
+      "status": 200,
+      "count": 34753,
+      "detail": "34753 字符"
+    },
+    {
+      "at": "2026-12-08 08:01:58",
+      "source": "http",
+      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2075480v.htm",
+      "kind": "ok",
+      "status": 200,
+      "count": 34735,
+      "detail": "34735 字符"
+    },
+    {
+      "at": "2026-12-08 08:01:59",
+      "source": "http",
+      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2272601v.htm",
+      "kind": "ok",
+      "status": 200,
+      "count": 34730,
+      "detail": "34730 字符"
+    },
+    {
+      "at": "2026-12-08 08:02:00",
+      "source": "http",
+      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2272637v.htm",
+      "kind": "ok",
+      "status": 200,
+      "count": 34731,
+      "detail": "34731 字符"
+    },
+    {
+      "at": "2026-12-08 08:02:01",
+      "source": "http",
+      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2272653v.htm",
+      "kind": "ok",
+      "status": 200,
+      "count": 34739,
+      "detail": "34739 字符"
+    },
+    {
+      "at": "2026-12-08 08:02:03",
+      "source": "http",
+      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2272674v.htm",
+      "kind": "ok",
+      "status": 200,
+      "count": 34716,
+      "detail": "34716 字符"
+    },
+    {
+      "at": "2026-12-08 08:02:04",
+      "source": "http",
+      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2272766v.htm",
+      "kind": "ok",
+      "status": 200,
+      "count": 34732,
+      "detail": "34732 字符"
+    },
+    {
+      "at": "2026-12-08 08:02:05",
+      "source": "http",
+      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2272770v.htm",
+      "kind": "ok",
+      "status": 200,
+      "count": 34736,
+      "detail": "34736 字符"
+    },
+    {
+      "at": "2026-12-08 08:02:06",
+      "source": "http",
+      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2272810v.htm",
+      "kind": "ok",
+      "status": 200,
+      "count": 34717,
+      "detail": "34717 字符"
+    },
+    {
+      "at": "2026-12-08 08:02:07",
+      "source": "http",
+      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2348098v.htm",
+      "kind": "ok",
+      "status": 200,
+      "count": 34729,
+      "detail": "34729 字符"
+    },
+    {
+      "at": "2026-12-08 08:02:08",
+      "source": "http",
+      "url": "https://www.zhibo8.cc/zhibo/zuqiu/2026/match2274866v.htm",
+      "kind": "ok",
+      "status": 200,
+      "count": 34764,
+      "detail": "34764 字符"
+    },
+    {
+      "at": "2026-12-08 08:02:11",
+      "source": "http",
+      "url": "https://news.zhibo8.com/zuqiu/2026-12-08/6b16f2ec36a27native.htm",
+      "kind": "ok",
+      "status": 200,
+      "count": 18323,
+      "detail": "18323 字符"
+    },
+    {
+      "at": "2026-12-08 08:02:12",
+      "source": "http",
+      "url": "https://news.zhibo8.com/zuqiu/2026-12-08/6b16f719d99ecnative.htm",
+      "kind": "ok",
+      "status": 200,
+      "count": 18174,
+      "detail": "18174 字符"
+    },
+    {
+      "at": "2026-12-08 08:02:13",
+      "source": "http",
+      "url": "https://news.zhibo8.com/zuqiu/2026-12-08/6b1703910d099native.htm",
+      "kind": "ok",
+      "status": 200,
+      "count": 21747,
+      "detail": "21747 字符"
+    },
+    {
+      "at": "2026-12-08 08:02:14",
+      "source": "http",
+      "url": "https://news.zhibo8.com/zuqiu/2026-12-08/match2172344date2026vnative.htm",
+      "kind": "ok",
+      "status": 200,
+      "count": 16908,
+      "detail": "16908 字符"
+    },
+    {
+      "at": "2026-12-08 08:02:15",
       "source": "http",
       "url": "https://news.zhibo8.com/zuqiu/2026-12-07/match2075545date2026vnative.htm",
       "kind": "ok",
@@ -284,7 +320,7 @@
       "detail": "17389 字符"
     },
     {
-      "at": "2026-12-07 18:02:04",
+      "at": "2026-12-08 08:02:16",
       "source": "http",
       "url": "https://news.zhibo8.com/zuqiu/2026-12-07/match2057515date2026vnative.htm",
       "kind": "ok",
@@ -293,7 +329,7 @@
       "detail": "16908 字符"
     },
     {
-      "at": "2026-12-07 18:02:05",
+      "at": "2026-12-08 08:02:18",
       "source": "http",
       "url": "https://news.zhibo8.com/zuqiu/2026-12-07/match2057523date2026vnative.htm",
       "kind": "ok",
@@ -302,7 +338,7 @@
       "detail": "17005 字符"
     },
     {
-      "at": "2026-12-07 18:02:06",
+      "at": "2026-12-08 08:02:19",
       "source": "http",
       "url": "https://news.zhibo8.com/zuqiu/2026-12-07/match2067767date2026vnative.htm",
       "kind": "ok",
@@ -311,7 +347,7 @@
       "detail": "17557 字符"
     },
     {
-      "at": "2026-12-07 18:02:08",
+      "at": "2026-12-08 08:02:20",
       "source": "http",
       "url": "https://news.zhibo8.com/zuqiu/2026-12-07/match2075544date2026vnative.htm",
       "kind": "ok",
@@ -320,7 +356,7 @@
       "detail": "16182 字符"
     },
     {
-      "at": "2026-12-07 18:02:09",
+      "at": "2026-12-08 08:02:21",
       "source": "http",
       "url": "https://news.zhibo8.com/zuqiu/2026-12-06/match2067765date2026vnative.htm",
       "kind": "ok",
@@ -329,7 +365,7 @@
       "detail": "16933 字符"
     },
     {
-      "at": "2026-12-07 18:02:10",
+      "at": "2026-12-08 08:02:22",
       "source": "http",
       "url": "https://news.zhibo8.com/zuqiu/2026-12-06/match2057522date2026vnative.htm",
       "kind": "ok",
@@ -338,7 +374,7 @@
       "detail": "17127 字符"
     },
     {
-      "at": "2026-12-07 18:02:11",
+      "at": "2026-12-08 08:02:24",
       "source": "http",
       "url": "https://news.zhibo8.com/zuqiu/2026-12-06/match2067762date2026vnative.htm",
       "kind": "ok",
@@ -347,115 +383,16 @@
       "detail": "17262 字符"
     },
     {
-      "at": "2026-12-07 18:02:12",
-      "source": "http",
-      "url": "https://news.zhibo8.com/zuqiu/2026-12-06/match2067760date2026vnative.htm",
-      "kind": "ok",
-      "status": 200,
-      "count": 16731,
-      "detail": "16731 字符"
-    },
-    {
-      "at": "2026-12-07 18:02:14",
-      "source": "http",
-      "url": "https://news.zhibo8.com/zuqiu/2026-12-06/match2075546date2026vnative.htm",
-      "kind": "ok",
-      "status": 200,
-      "count": 17197,
-      "detail": "17197 字符"
-    },
-    {
-      "at": "2026-12-07 18:02:15",
-      "source": "http",
-      "url": "https://news.zhibo8.com/zuqiu/2026-12-06/match2067766date2026vnative.htm",
-      "kind": "ok",
-      "status": 200,
-      "count": 16554,
-      "detail": "16554 字符"
-    },
-    {
-      "at": "2026-12-07 18:02:16",
-      "source": "http",
-      "url": "https://news.zhibo8.com/zuqiu/2026-12-06/match2057519date2026vnative.htm",
-      "kind": "ok",
-      "status": 200,
-      "count": 17339,
-      "detail": "17339 字符"
-    },
-    {
-      "at": "2026-12-07 18:02:17",
-      "source": "http",
-      "url": "https://news.zhibo8.com/zuqiu/2026-12-06/match2067764date2026vnative.htm",
-      "kind": "ok",
-      "status": 200,
-      "count": 17407,
-      "detail": "17407 字符"
-    },
-    {
-      "at": "2026-12-07 18:02:18",
-      "source": "http",
-      "url": "https://news.zhibo8.com/zuqiu/2026-12-06/match2059585date2026vnative.htm",
-      "kind": "ok",
-      "status": 200,
-      "count": 16616,
-      "detail": "16616 字符"
-    },
-    {
-      "at": "2026-12-07 18:02:20",
-      "source": "http",
-      "url": "https://news.zhibo8.com/zuqiu/2026-12-06/match2067758date2026vnative.htm",
-      "kind": "ok",
-      "status": 200,
-      "count": 17095,
-      "detail": "17095 字符"
-    },
-    {
-      "at": "2026-12-07 18:02:21",
-      "source": "http",
-      "url": "https://news.zhibo8.com/zuqiu/2026-12-06/match2067759date2026vnative.htm",
-      "kind": "ok",
-      "status": 200,
-      "count": 17039,
-      "detail": "17039 字符"
-    },
-    {
-      "at": "2026-12-07 18:02:22",
-      "source": "http",
-      "url": "https://news.zhibo8.com/zuqiu/2026-12-06/match2067763date2026vnative.htm",
-      "kind": "ok",
-      "status": 200,
-      "count": 16629,
-      "detail": "16629 字符"
-    },
-    {
-      "at": "2026-12-07 18:02:23",
-      "source": "http",
-      "url": "https://news.zhibo8.com/zuqiu/2026-12-05/match2057520date2026vnative.htm",
-      "kind": "ok",
-      "status": 200,
-      "count": 16622,
-      "detail": "16622 字符"
-    },
-    {
-      "at": "2026-12-07 18:02:25",
-      "source": "http",
-      "url": "https://news.zhibo8.com/zuqiu/2026-12-05/match2067761date2026vnative.htm",
-      "kind": "ok",
-      "status": 200,
-      "count": 17886,
-      "detail": "17886 字符"
-    },
-    {
-      "at": "2026-12-07 18:02:26",
+      "at": "2026-12-08 08:02:25",
       "source": "http",
       "url": "https://news.zhibo8.com/zuqiu/",
       "kind": "ok",
       "status": 200,
-      "count": 318993,
-      "detail": "318993 字符"
+      "count": 318048,
+      "detail": "318048 字符"
     },
     {
-      "at": "2026-12-07 18:02:28",
+      "at": "2026-12-08 08:02:26",
       "source": "dongqiudi",
       "url": "https://www.dongqiudi.com/",
       "kind": "blocked",
@@ -464,7 +401,7 @@
       "detail": "HTTP 403"
     },
     {
-      "at": "2026-12-07 18:02:28",
+      "at": "2026-12-08 08:02:26",
       "source": "dongqiudi",
       "url": "https://www.dongqiudi.com/",
       "kind": "blocked",
@@ -473,16 +410,16 @@
       "detail": "ScraperBlockedError: HTTP 403"
     },
     {
-      "at": "2026-12-07 18:02:29",
+      "at": "2026-12-08 08:02:27",
       "source": "http",
       "url": "https://news.zhibo8.com/zuqiu/",
       "kind": "ok",
       "status": 200,
-      "count": 318993,
-      "detail": "318993 字符"
+      "count": 318048,
+      "detail": "318048 字符"
     },
     {
-      "at": "2026-12-07 18:02:30",
+      "at": "2026-12-08 08:02:28",
       "source": "dongqiudi",
       "url": "https://www.dongqiudi.com/",
       "kind": "blocked",
@@ -491,7 +428,7 @@
       "detail": "HTTP 403"
     },
     {
-      "at": "2026-12-07 18:02:30",
+      "at": "2026-12-08 08:02:28",
       "source": "dongqiudi",
       "url": "https://www.dongqiudi.com/",
       "kind": "blocked",
@@ -500,16 +437,16 @@
       "detail": "ScraperBlockedError: HTTP 403"
     },
     {
-      "at": "2026-12-07 18:02:31",
+      "at": "2026-12-08 08:02:29",
       "source": "http",
       "url": "https://news.zhibo8.com/zuqiu/",
       "kind": "ok",
       "status": 200,
-      "count": 318993,
-      "detail": "318993 字符"
+      "count": 318048,
+      "detail": "318048 字符"
     },
     {
-      "at": "2026-12-07 18:02:32",
+      "at": "2026-12-08 08:02:29",
       "source": "dongqiudi",
       "url": "https://www.dongqiudi.com/",
       "kind": "blocked",
@@ -518,7 +455,7 @@
       "detail": "HTTP 403"
     },
     {
-      "at": "2026-12-07 18:02:32",
+      "at": "2026-12-08 08:02:29",
       "source": "dongqiudi",
       "url": "https://www.dongqiudi.com/",
       "kind": "blocked",
@@ -527,7 +464,7 @@
       "detail": "ScraperBlockedError: HTTP 403"
     },
     {
-      "at": "2026-12-07 18:02:34",
+      "at": "2026-12-08 08:02:32",
       "source": "dongqiudi",
       "url": "https://www.dongqiudi.com/",
       "kind": "blocked",
@@ -536,7 +473,7 @@
       "detail": "HTTP 403"
     },
     {
-      "at": "2026-12-07 18:02:34",
+      "at": "2026-12-08 08:02:32",
       "source": "dongqiudi",
       "url": "https://www.dongqiudi.com/",
       "kind": "blocked",
@@ -545,58 +482,85 @@
       "detail": "ScraperBlockedError: HTTP 403"
     },
     {
-      "at": "2026-12-07 18:02:42",
+      "at": "2026-12-08 08:03:23",
       "source": "news_body",
       "url": "https://news.zhibo8.com/zuqiu/",
-      "kind": "empty",
-      "status": null,
-      "count": 0,
-      "detail": "无正文实体，不爬新闻图（避免不限主题的随机配图）"
-    },
-    {
-      "at": "2026-12-07 18:02:42",
-      "source": "gallery",
-      "url": "skipped",
-      "kind": "empty",
-      "status": null,
-      "count": 0,
-      "detail": "实体不在图库白名单 []，不查英文图库 → 走数据卡"
-    },
-    {
-      "at": "2026-12-07 18:02:42",
-      "source": "http",
-      "url": "https://news.zhibo8.com/zuqiu/2026-12-07/6b16746b6034bnative.htm",
       "kind": "ok",
       "status": 200,
-      "count": 18067,
-      "detail": "18067 字符"
+      "count": 571,
+      "detail": "新闻列表 571 条（缓存 600s）"
     },
     {
-      "at": "2026-12-07 18:02:42",
-      "source": "http",
-      "url": "https://news.zhibo8.com/zuqiu/2026-12-07/6b16192f33d53native.htm",
+      "at": "2026-12-08 08:03:24",
+      "source": "news_body",
+      "url": "https://news.zhibo8.com/zuqiu/2026-12-07/6b163366378a7native.htm",
       "kind": "ok",
       "status": 200,
-      "count": 19414,
-      "detail": "19414 字符"
+      "count": 1,
+      "detail": "《西甲彩经：塞维利亚轻取升班马》命中 ['塞维利亚']"
     },
     {
-      "at": "2026-12-07 18:02:59",
-      "source": "http",
-      "url": "https://www.zhibo8.cc/",
+      "at": "2026-12-08 08:03:25",
+      "source": "wikimedia",
+      "url": "https://commons.wikimedia.org/w/api.php",
       "kind": "ok",
       "status": 200,
-      "count": 604958,
-      "detail": "604958 字符"
+      "count": 1,
+      "detail": "query=Sevilla FC 拒={size:3}"
     },
     {
-      "at": "2026-12-07 18:03:01",
-      "source": "http",
-      "url": "https://www.zhibo8.cc/",
+      "at": "2026-12-08 08:03:26",
+      "source": "news_body",
+      "url": "https://news.zhibo8.com/zuqiu/2026-12-08/6b17364c95134native.htm",
       "kind": "ok",
       "status": 200,
-      "count": 604958,
-      "detail": "604958 字符"
+      "count": 1,
+      "detail": "《这次如何？巴萨对阵曼城战绩5胜1负，上次交手1-》命中 ['曼城', '巴萨']"
+    },
+    {
+      "at": "2026-12-08 08:03:26",
+      "source": "news_body",
+      "url": "https://news.zhibo8.com/zuqiu/2026-12-08/6b17214972e1enative.htm",
+      "kind": "ok",
+      "status": 200,
+      "count": 1,
+      "detail": "《科贝电台：谢尔基能否出战巴萨存疑，他没有参加曼城》命中 ['曼城', '巴萨']"
+    },
+    {
+      "at": "2026-12-08 08:03:27",
+      "source": "news_body",
+      "url": "https://news.zhibo8.com/zuqiu/2026-12-07/6b16b9511e058native.htm",
+      "kind": "ok",
+      "status": 200,
+      "count": 1,
+      "detail": "《英媒：阿森纳关注国米前锋皮奥，曼城、拜仁、巴萨也》命中 ['曼城', '巴萨']"
+    },
+    {
+      "at": "2026-12-08 08:03:28",
+      "source": "news_body",
+      "url": "https://news.zhibo8.com/zuqiu/2026-12-07/6b1658952f152native.htm",
+      "kind": "ok",
+      "status": 200,
+      "count": 2,
+      "detail": "《即将交手！世体：2021年至今，曼城转会支出比巴》命中 ['曼城', '巴萨']"
+    },
+    {
+      "at": "2026-12-08 08:03:29",
+      "source": "news_body",
+      "url": "https://news.zhibo8.com/zuqiu/2026-12-05/6b13e486cf624native.htm",
+      "kind": "ok",
+      "status": 200,
+      "count": 1,
+      "detail": "《巴萨有意！每体介绍赵松源：巴萨为B队考察的中国伊》命中 ['巴萨']"
+    },
+    {
+      "at": "2026-12-08 08:03:30",
+      "source": "http",
+      "url": "https://news.zhibo8.com/zuqiu/2026-12-08/6b17406407e60native.htm",
+      "kind": "ok",
+      "status": 200,
+      "count": 18451,
+      "detail": "18451 字符"
     }
   ]
 }
