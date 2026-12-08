@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-07 23:51",
+  "generated_at": "2026-12-08 10:20",
   "ok": true,
   "checks": [
     {
       "item": "主键唯一性（slug 每天唯一；index 会重复故不可作键）",
       "ok": true,
       "advisory": false,
-      "days": 179,
+      "days": 180,
       "dup_slug": [],
       "dup_index_count": 588,
       "detail": [
-        "扫描 179 天：slug 全部唯一 ✅",
+        "扫描 180 天：slug 全部唯一 ✅",
         "同期 index 重复 588 处（正是本次把主键从 index 换成 slug 的原因）"
       ]
     },
