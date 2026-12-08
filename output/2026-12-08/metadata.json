@@ -276,7 +276,17 @@
         "images": 3,
         "degraded": []
       },
-      "recap_match_id": "564769"
+      "recap_match_id": "564769",
+      "performance": {
+        "reads": 3,
+        "comments": 0,
+        "likes": 1,
+        "shares": 0,
+        "impressions": 789,
+        "follower_reads": 0,
+        "click_rate": 0.0
+      },
+      "platform_id": "7716717362992497187"
     },
     {
       "index": 2,
@@ -569,7 +579,17 @@
         "cta": true,
         "images": 3,
         "degraded": []
-      }
+      },
+      "performance": {
+        "reads": 0,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 761,
+        "follower_reads": 0,
+        "click_rate": 0.0
+      },
+      "platform_id": "7716717666848752143"
     },
     {
       "index": 1,
@@ -1407,7 +1427,17 @@
         "cta": true,
         "images": 3,
         "degraded": []
-      }
+      },
+      "performance": {
+        "reads": 67,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 1920,
+        "follower_reads": 2,
+        "click_rate": 0.03
+      },
+      "platform_id": "7716872821535719978"
     },
     {
       "index": 2,
@@ -1714,7 +1744,17 @@
       "hot_event_key": "利兹联|门兴#transfer",
       "hot_rank": 3,
       "hot_source": "dongqiudi",
-      "hot_channel": "media"
+      "hot_channel": "media",
+      "performance": {
+        "reads": 0,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 323,
+        "follower_reads": 0,
+        "click_rate": 0.0
+      },
+      "platform_id": "7716873125467587126"
     }
   ],
   "topics": [
