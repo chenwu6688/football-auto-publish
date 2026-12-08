@@ -81,17 +81,37 @@ class NoPublishableBatch(Exception):
 
 
 def send_wxpusher(title, content):
+    """发布结果通知。推送失败只留证，绝不影响发布结论（退出码）。
+
+    2026-12-08 修复两处静默：
+      ① 此前 CI 的「发布到头条号」步骤没注入凭据，这里恒为空 → 直接 return，
+         日志连一行提示都没有，用户只看到「推送没了」却查不到原因；
+      ② 此前不检查 HTTP 状态和 WxPusher 的 code，token 失效/取关/额度用尽
+         全都长得像发送成功。现在必须打印受理结果，且只认 code==1000。
+    """
     if not WXPUSHER_APPTOKEN or not WXPUSHER_UID:
+        print("  ⚠️ WxPusher 未配置（WXPUSHER_APPTOKEN / WXPUSHER_UID 缺失），跳过推送")
         return
     try:
-        requests.post(
+        r = requests.post(
             "https://wxpusher.zjiecode.com/api/send/message",
             json={"appToken": WXPUSHER_APPTOKEN, "content": f"{title}\n\n{content}",
                   "contentType": 1, "uids": [WXPUSHER_UID]},
             timeout=10,
         )
-    except Exception:
-        pass
+        try:
+            body = r.json()
+        except Exception:
+            body = {}
+        code = body.get("code")
+        if r.status_code == 200 and code == 1000:
+            print(f"  ✅ WxPusher 推送已受理：{title}")
+        else:
+            # code 1000 只代表受理，不代表送达；这里只判受理，送达仍要靠手机确认。
+            print(f"  ⚠️ WxPusher 推送未受理：HTTP {r.status_code} code={code} "
+                  f"msg={body.get('msg')}（不影响发布结果）")
+    except Exception as e:
+        print(f"  ⚠️ WxPusher 推送异常：{e}（不影响发布结果）")
 
 
 def login_and_save_auth():

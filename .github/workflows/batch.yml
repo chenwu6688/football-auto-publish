@@ -653,6 +653,11 @@ jobs:
           FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
           TOUTIAO_AUTH_FILE: /tmp/auth/toutiao_auth.json
           OUTPUT_DIR: ${{ runner.temp }}/output
+          # 2026-12-08：补上发布成功/失败通知的凭据。publisher.py 的 send_wxpusher
+          # 读这两个变量；此前发布步骤没注入，CI 里恒为空 → 静默 return，
+          # 「发布完成 ✅」从未真正发出，且日志没有任何痕迹。
+          WXPUSHER_APPTOKEN: ${{ secrets.WXPUSHER_APPTOKEN }}
+          WXPUSHER_UID: ${{ secrets.WXPUSHER_UID }}
         run: |
           # 三态退出码（publisher.py 顶部 EXIT_*）：
           #   0 = 至少一篇发出去了

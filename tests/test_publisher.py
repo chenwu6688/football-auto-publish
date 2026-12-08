@@ -160,6 +160,54 @@ def test_send_wxpusher_noop():
     print("  PASS test_send_wxpusher_noop")
 
 
+def test_publish_step_injects_wxpusher_secrets():
+    """发布步骤必须注入推送凭据——漏注入时 publisher 静默 return，日志零痕迹（12-08 事故）。"""
+    import yaml
+    import publisher as pub
+    wf = yaml.safe_load((Path(pub.__file__).parent / ".github" / "workflows" /
+                         "batch.yml").read_text(encoding="utf-8"))
+    steps = wf["jobs"]["publish"]["steps"]
+    step = next(s for s in steps if s.get("name") == "发布到头条号")
+    env = step.get("env", {})
+    assert env.get("WXPUSHER_APPTOKEN", "").startswith("${{"), \
+        "发布步骤缺 WXPUSHER_APPTOKEN 注入：发布完成通知会静默跳过"
+    assert env.get("WXPUSHER_UID", "").startswith("${{"), \
+        "发布步骤缺 WXPUSHER_UID 注入：发布完成通知会静默跳过"
+    print("  PASS test_publish_step_injects_wxpusher_secrets")
+
+
+def test_send_wxpusher_records_api_result(monkeypatch, capsys):
+    """只有 code==1000 算已受理；其他情况必须留证且绝不抛给发布主流程。"""
+    import publisher as pub
+    monkeypatch.setattr(pub, "WXPUSHER_APPTOKEN", "fake-token")
+    monkeypatch.setattr(pub, "WXPUSHER_UID", "fake-uid")
+
+    class Resp:
+        status_code = 200
+        def json(self):
+            return {"code": 1000, "msg": "处理成功"}
+
+    monkeypatch.setattr(pub.requests, "post", lambda *a, **k: Resp())
+    pub.send_wxpusher("t", "c")
+    assert "推送已受理" in capsys.readouterr().out
+
+    class BadResp(Resp):
+        def json(self):
+            return {"code": 1003, "msg": "token 无效"}
+
+    monkeypatch.setattr(pub.requests, "post", lambda *a, **k: BadResp())
+    pub.send_wxpusher("t", "c")
+    out = capsys.readouterr().out
+    assert "推送未受理" in out and "1003" in out, f"API 拒收必须留下 code：{out}"
+
+    def boom(*a, **k):
+        raise RuntimeError("network down")
+
+    monkeypatch.setattr(pub.requests, "post", boom)
+    pub.send_wxpusher("t", "c")  # 不得抛异常
+    assert "推送异常" in capsys.readouterr().out
+
+
 def test_publisher_no_dead_code_in_else():
     """#6 bugfix: else branch in login flow should not have dead save code.
 
@@ -201,6 +249,7 @@ if __name__ == "__main__":
         ("extract_images: empty for no images", test_extract_images_none),
         ("import: all key functions importable", test_publisher_importable),
         ("send_wxpusher: no-op without credentials", test_send_wxpusher_noop),
+        ("publish step injects WxPusher secrets", test_publish_step_injects_wxpusher_secrets),
         ("#6 bugfix: no dead code in login else-branch", test_publisher_no_dead_code_in_else),
     ]
 
