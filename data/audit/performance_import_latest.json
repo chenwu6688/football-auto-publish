@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09 11:49",
+  "generated_at": "2026-12-09 12:09",
   "ok": true,
   "checks": [
     {
@@ -8,10 +8,10 @@
       "advisory": false,
       "days": 181,
       "dup_slug": [],
-      "dup_index_count": 592,
+      "dup_index_count": 594,
       "detail": [
         "扫描 181 天：slug 全部唯一 ✅",
-        "同期 index 重复 592 处（正是本次把主键从 index 换成 slug 的原因）"
+        "同期 index 重复 594 处（正是本次把主键从 index 换成 slug 的原因）"
       ]
     },
     {

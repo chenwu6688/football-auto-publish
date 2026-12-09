@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09 11:49",
+  "generated_at": "2026-12-09 12:09",
   "window_days": 7,
   "ok": false,
   "checks": [
@@ -7,11 +7,11 @@
       "item": "发布成功率（近 7 天）",
       "ok": true,
       "pending": false,
-      "published": 35,
+      "published": 37,
       "failed": 1,
-      "rate": 97.2,
+      "rate": 97.4,
       "detail": [
-        "✅ 近 7 天：成功 35 / 尝试 36 篇，成功率 97.2%（下限 85%）",
+        "✅ 近 7 天：成功 37 / 尝试 38 篇，成功率 97.4%（下限 85%）",
         "台账覆盖 7 天，缺 0 天",
         "失败原因 TOP：异常: Page.goto: Timeout 60000ms exceeded.×1"
       ]
@@ -46,9 +46,9 @@
       "ok": true,
       "advisory": true,
       "no_cover": 0,
-      "published": 35,
+      "published": 37,
       "detail": [
-        "已发布 35 篇，其中零配图 0 篇（0.0%）",
+        "已发布 37 篇，其中零配图 0 篇（0.0%）",
         "判定权在 verify_cover_coverage（上限 5%）；本项只报数不回滚"
       ]
     },
@@ -56,14 +56,14 @@
       "item": "成稿口径成功率（近 7 天，只报数）",
       "ok": true,
       "advisory": true,
-      "draft_rate": 250.0,
+      "draft_rate": 264.3,
       "drafts": 13,
       "dropped_compliance": 1,
-      "lost_upstream": -23,
-      "published": 35,
+      "lost_upstream": -25,
+      "published": 37,
       "detail": [
-        "成稿 13 篇 + 合规剔除 1 篇 − 按设计跳过 0 篇 = 应发 14 篇；实发 35 篇 → **250.0%**",
-        "缺口拆解：成稿在但台账无记录 -23 篇、合规剔除 1 篇（后者是规则挡下的稿子，不是发失败）",
+        "成稿 13 篇 + 合规剔除 1 篇 − 按设计跳过 0 篇 = 应发 14 篇；实发 37 篇 → **264.3%**",
+        "缺口拆解：成稿在但台账无记录 -25 篇、合规剔除 1 篇（后者是规则挡下的稿子，不是发失败）",
         "对照 A 项（尝试口径）只算 published/(published+failed)，两数并列看；把取证缺口读成发失败，会去修发布器——修错了地方"
       ]
     },
@@ -72,11 +72,11 @@
       "ok": false,
       "pending": false,
       "partition_bad": 0,
-      "cover_bad": 6,
+      "cover_bad": 7,
       "cover_judged": 7,
       "detail": [
         "✅ I1 记录分区成立：7 天，counts.total = 记录数 = 已登记 status 之和",
-        "❌ I2 成稿覆盖不成立 6 天：",
+        "❌ I2 成稿覆盖不成立 7 天：",
         "   · 2026-12-03：成稿 1 篇 < 台账记录 5 条",
         "   · 2026-12-04：成稿 2 篇 < 台账记录 6 条",
         "   · 2026-12-05：成稿 2 篇 < 台账记录 6 条",
