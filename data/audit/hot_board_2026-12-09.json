@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "date": "2026-12-09",
+  "generated_at": "2026-12-09 08:03:20",
+  "board_total": 130,
+  "diag": {
+    "providers": {
+      "baidu": {
+        "status": "ok",
+        "count": 50,
+        "kind": "board",
+        "tier": "P0",
+        "elapsed_s": 1.69
+      },
+      "weibo": {
+        "status": "ok",
+        "count": 50,
+        "kind": "board",
+        "tier": "P0",
+        "elapsed_s": 1.48
+      },
+      "dongqiudi": {
+        "status": "empty",
+        "count": 0,
+        "kind": "media",
+        "tier": "P0",
+        "elapsed_s": 0.09
+      },
+      "tieba": {
+        "status": "ok",
+        "count": 30,
+        "kind": "ugc",
+        "tier": "P0",
+        "elapsed_s": 1.87
+      },
+      "sina_sports": {
+        "status": "disabled",
+        "count": 0,
+        "note": "首页可解析；RSS pubDate 全为 2018-09（死档），接入前必须先修时效"
+      },
+      "tencent_sports": {
+        "status": "disabled",
+        "count": 0,
+        "note": "纯 JS 壳，需 API"
+      },
+      "hupu": {
+        "status": "disabled",
+        "count": 0,
+        "note": "全 JS 渲染，朴素抓取 0 条"
+      },
+      "goal_cn": {
+        "status": "disabled",
+        "count": 0,
+        "note": "年龄门 + 博彩广告同页，需合规评审"
+      },
+      "qiutianxia": {
+        "status": "disabled",
+        "count": 0,
+        "note": "Cloudflare 挑战页"
+      },
+      "k7": {
+        "status": "disabled",
+        "count": 0,
+        "note": "查不到正规新闻站，命中结果均为博彩平台 SEO（用户未提供域名前不接）"
+      }
+    },
+    "errors": [],
+    "stale_dropped": 0,
+    "unknown_time": 0
+  },
+  "football_hits": [
+    {
+      "word": "欧冠",
+      "rank": 10,
+      "heat": 197759,
+      "source": "weibo",
+      "kind": "board",
+      "url": "",
+      "published_at": "",
+      "entities": []
+    },
+    {
+      "word": "京介疑似被猎鹰下放替补席",
+      "rank": 16,
+      "heat": 430890,
+      "source": "tieba",
+      "kind": "ugc",
+      "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28373395&amp;topic_name=%E4%BA%AC%E4%BB%8B%E7%96%91%E4%BC%BC%E8%A2%AB%E7%8C%8E%E9%B9%B0%E4%B8%8B%E6%94%BE%E6%9B%BF%E8%A1%A5%E5%B8%AD",
+      "published_at": "",
+      "entities": []
+    },
+    {
+      "word": "国乒混团世界杯4连冠",
+      "rank": 20,
+      "heat": 202532,
+      "source": "tieba",
+      "kind": "ugc",
+      "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28373362&amp;topic_name=%E5%9B%BD%E4%B9%92%E6%B7%B7%E5%9B%A2%E4%B8%96%E7%95%8C%E6%9D%AF4%E8%BF%9E%E5%86%A0",
+      "published_at": "",
+      "entities": []
+    }
+  ],
+  "candidates": [],
+  "note": "热搜词只作选题线索；候选必须带支撑报道才会被产出。football_hits 是榜单的足球切片，用于事后核对「今天到底热了什么」。"
+}
