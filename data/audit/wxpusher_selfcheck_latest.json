@@ -1,6 +1,6 @@
 {
-  "checked_at_bj": "2026-12-09 10:04:45",
-  "epoch": 1796781885,
+  "checked_at_bj": "2026-12-09 10:48:24",
+  "epoch": 1796784504,
   "token_configured": true,
   "uid_configured": true,
   "token_masked": "AT_*** (len=35)",
@@ -9,6 +9,7 @@
   "http_status": 200,
   "code": 1001,
   "msg": "appToken不正确",
-  "success_field": false,
-  "result": "rejected"
+  "result": "credential_invalid",
+  "detail": "appToken 不正确，请到 WxPusher 后台核对/重建应用（重试无效）",
+  "attempts": 1
 }
