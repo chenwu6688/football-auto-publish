@@ -925,3 +925,98 @@ def test_usable_pool_sum_uses_each_model_quota():
     txt = " ".join(r["detail"])
     assert "11,000,000" in txt, f"应按 1000 万 + 100 万 = 1100 万，实际：{txt}"
     assert "1,100,000" not in txt, "差额 10 倍会被读成正常值，正是这个 bug 的形态"
+
+
+def test_empty_response_still_records_usage(monkeypatch, tmp_path):
+    """空内容 / 不可解析的响应也必须记账 —— 它们是真花了钱的。
+
+    2026-12-09 真机试跑抓到：首选 kimi-k3 因 reasoning 吃满 max_tokens 返回空，
+    日志明写「已用 token=8933」，账本 `total_tokens` 却停在原值不动。
+    原因是 call_llm_json 的两个失败分支只 `_bump_fail_streak`、不 `_add_llm_usage`。
+
+    后果不是「数字不好看」，而是**本地额度比后台乐观**：闸门以为还剩名额，
+    实际已经烧掉，正是 12-04 按量扣费那条事故的入口形态。
+    """
+    usage_file = tmp_path / "usage.json"
+    # 必须带额度证据（quota_synced_at / free_quota_expires_at），否则会先被
+    # 「后台没确认过的不许调用」闸门拦掉，根本走不到记账这一步 —— 这也是好行为。
+    usage_file.write_text(json.dumps({"m1": {
+        "prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 1000,
+        "quota_synced_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "free_quota_expires_at": "2027-11-17 10:17:01",
+        "free_quota_total_tokens": 1000000}}), encoding="utf-8")
+
+    class FakeResp:
+        status_code = 200
+        text = ""
+
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"choices": [{"message": {"content": "", "reasoning_content": "x" * 900},
+                                 "finish_reason": "length"}],
+                    "usage": {"prompt_tokens": 400, "completion_tokens": 800,
+                              "total_tokens": 1200}}
+
+    monkeypatch.setattr(utils.requests, "post", lambda *a, **k: FakeResp())
+    with mock.patch("builtins.print"):
+        with pytest.raises(ValueError):
+            utils.call_llm_json([{"role": "user", "content": "hi"}],
+                                [("https://x/v1", "k", "m1")],
+                                usage_file=str(usage_file), max_tokens=512)
+
+    after = json.loads(usage_file.read_text(encoding="utf-8"))["m1"]
+    assert after["total_tokens"] == 2200, f"截断那次的 1200 被漏记了：{after}"
+    assert after["completion_tokens"] == 800
+
+
+def test_unparseable_response_still_records_usage(monkeypatch, tmp_path):
+    """返回了内容但解析不出 JSON，同样记账（同一条漏记通道）。"""
+    usage_file = tmp_path / "usage.json"
+    usage_file.write_text(json.dumps({"m2": {
+        "prompt_tokens": 0, "completion_tokens": 0, "total_tokens": 0,
+        "quota_synced_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "free_quota_expires_at": "2027-11-17 10:17:01",
+        "free_quota_total_tokens": 1000000}}), encoding="utf-8")
+
+    class FakeResp:
+        status_code = 200
+        text = ""
+
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"choices": [{"message": {"content": "The user is asking me to..."},
+                                 "finish_reason": "stop"}],
+                    "usage": {"total_tokens": 777}}
+
+    monkeypatch.setattr(utils.requests, "post", lambda *a, **k: FakeResp())
+    with mock.patch("builtins.print"):
+        with pytest.raises(ValueError):
+            utils.call_llm_json([{"role": "user", "content": "hi"}],
+                                [("https://x/v1", "k", "m2")],
+                                usage_file=str(usage_file))
+
+    assert json.loads(usage_file.read_text(encoding="utf-8"))["m2"]["total_tokens"] == 777
+
+
+def test_usage_file_accepts_str_path(tmp_path):
+    """账本路径传 str 也必须能用（2026-12-09 抓到的静默故障）。
+
+    原来 `_load_llm_usage` 直接 `path.read_text()`：传 str 时抛 AttributeError，
+    被 `except Exception: return {}` 吞掉 → **返回空账本**。后果不是报错，而是
+    所有模型都被判「后台从没确认过额度」→ 整池拒绝调用（QuotaExhaustedError）。
+    这是最坏的一种失败方式：账面看是「额度全没了」，真实原因是路径类型不对。
+
+    生产默认传 Path 所以没暴露，但脚本/测试/CALLER 传 str 是常态。
+    """
+    p = tmp_path / "usage.json"
+    p.write_text('{"m": {"total_tokens": 42}}', encoding="utf-8")
+
+    assert utils._load_llm_usage(str(p)) == {"m": {"total_tokens": 42}}
+    assert utils._load_llm_usage(p) == {"m": {"total_tokens": 42}}
+
+    utils._save_llm_usage({"m": {"total_tokens": 7}}, str(tmp_path / "sub" / "u.json"))
+    assert (tmp_path / "sub" / "u.json").exists(), "str 路径保存失败（父目录要能自动建）"

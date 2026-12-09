@@ -4,10 +4,10 @@
     "prompt_tokens": 447,
     "completion_tokens": 591,
     "total_tokens": 309000,
-    "fail_streak": 19,
+    "fail_streak": 20,
     "free_quota_pct": 69.1,
     "free_quota_expires_at": "2027-08-11 11:04:10",
-    "last_fail_at": "2026-12-08T12:03:24+08:00",
+    "last_fail_at": "2026-12-09T14:38:42+08:00",
     "quota_synced_at": "2026-12-04 15:19:22",
     "free_quota_total_tokens": 1000000
   },
@@ -311,9 +311,9 @@
     "stale_since": "2026-12-04 15:19:22"
   },
   "hy4-flash": {
-    "total_tokens": 438050,
-    "prompt_tokens": 289354,
-    "completion_tokens": 73273,
+    "total_tokens": 499816,
+    "prompt_tokens": 346268,
+    "completion_tokens": 78125,
     "free_quota_pct": 92.4,
     "free_quota_total_tokens": 1000000,
     "free_quota_expires_at": "2027-11-17 10:17:01",

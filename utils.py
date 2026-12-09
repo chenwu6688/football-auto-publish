@@ -235,13 +235,14 @@ def try_parse_json(text):
 def _load_llm_usage(path=LLM_USAGE_FILE):
     """Load accumulated LLM token usage from disk."""
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        return json.loads(Path(path).read_text(encoding="utf-8"))
     except Exception:
         return {}
 
 
 def _save_llm_usage(usage, path=LLM_USAGE_FILE):
     """Persist accumulated LLM token usage to disk."""
+    path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(usage, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -611,12 +612,25 @@ def call_llm_json(messages, candidates, *, temperature=0.7, max_tokens=4096, tim
                                  max_retries=llm_max_retries)
             if not resp_text or not resp_text.strip():
                 print(f"   ⚠️ LLM({model}) 返回空内容，跳过")
+                # 空内容也要记账（2026-12-09 真机试跑抓出来的漏记）。
+                # 截断/空返回是**真花钱**的：kimi-k3 那天 reasoning 吃满 2048，
+                # 日志写着「已用 token=8933」，账本 total_tokens 却一动不动——
+                # 因为这里只 bump fail_streak、不记账。首选模型每次截断都漏一笔，
+                # 正是「额度少记 = 按量扣费」那条事故的入口。
+                # usage_ref 在 HTTP 200 后就已填好（call_llm 里 data["usage"]），
+                # 拿不到就是 {}，`_add_llm_usage` 自己会跳过，不会写脏数。
+                usage = _add_llm_usage(usage, usage_ref.get("model", model),
+                                       usage_ref.get("usage", {}))
                 _bump_fail_streak(usage, model)
                 _save_llm_usage(usage, usage_file)
                 continue
             parsed = parser(resp_text)
             if parsed is None:
                 print(f"   ⚠️ LLM({model}) 返回内容无法解析为 JSON，尝试下一个模型")
+                # 同理：不可解析的响应同样消耗了 token（且往往就是被 reasoning 吃掉的），
+                # 不记 = 本地额度比后台乐观，闸门放行一个其实已经用过的模型。
+                usage = _add_llm_usage(usage, usage_ref.get("model", model),
+                                       usage_ref.get("usage", {}))
                 _bump_fail_streak(usage, model)
                 _save_llm_usage(usage, usage_file)
                 continue
