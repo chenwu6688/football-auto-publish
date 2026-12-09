@@ -264,3 +264,40 @@ class TestCallersRecordEmptiness(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestStripBettingBlock(unittest.TestCase):
+    """战报正文里的开奖段必须在**采集入口**剥掉（2026-12-09）。
+
+    直播吧战报尾巴固定跟一段开奖赔率：「【开奖数据】胜平负：胜 奖金2.04
+    让球胜平负-1：平」+「胜平负：负 奖金 3.40」。
+
+    为什么在采集侧剥而不是选题侧过滤：
+    下游有多个消费者（选题 prompt、正文生成、配图检索），漏一个就漏一条路；
+    采集入口只有一个。而且这类内容一旦被写进稿子就是合规硬伤。
+    另一条路走不通：在 `orchestrator.py` 里写字面量过滤会被
+    `verify_rule_coverage.H`（提示词方向一致，零容忍）判红 —— 它扫的就是
+    生成侧的字符串字面量，不允许「判定侧判违规、生成侧还在提」。
+    """
+
+    def test_bracket_block_removed(self):
+        raw = ("直播吧12月06日讯，K联赛第38轮。补时阶段，莫塔门前推射绝杀。\n"
+               "【开奖数据】胜平负: 胜 奖金2.04 让球胜平负-1：平 奖金3.45\n"
+               "【关键事件】第3分钟，金永彬染黄")
+        out = ms.SportsScraper.strip_betting_block(raw)
+        self.assertIn("莫塔门前推射绝杀", out)
+        self.assertNotIn("奖金", out)
+        self.assertIn("【关键事件】", out, "剥到下一个【】为止，后面的正文必须留着")
+
+    def test_odds_line_removed_without_bracket(self):
+        raw = "上半场1-0。\n胜平负：负 奖金 3.40\n让球胜平负（-1）负 奖金 1.76\n下半场再无进球。"
+        out = ms.SportsScraper.strip_betting_block(raw)
+        self.assertIn("下半场再无进球", out)
+        self.assertNotIn("3.40", out)
+
+    def test_normal_report_untouched(self):
+        raw = "比赛第90+2分钟，门将谷晃生飞身踹射破门，町田1-1绝平。"
+        self.assertEqual(ms.SportsScraper.strip_betting_block(raw), raw)
+
+    def test_empty_input(self):
+        self.assertEqual(ms.SportsScraper.strip_betting_block(""), "")

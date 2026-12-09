@@ -1,0 +1,102 @@
+[
+ {
+  "group": "zhibo8:2026-12-06",
+  "articles": 2,
+  "required_types": [
+   [
+    "热点球评",
+    "紧急球评"
+   ],
+   [
+    "数据对比",
+    "排行榜"
+   ]
+  ],
+  "material_count": 0,
+  "topics_returned": 2,
+  "type_dist": {
+   "数据对比": 1,
+   "热点球评": 1
+  },
+  "data_candidates": 1,
+  "number_check": [
+   {
+    "title": "52分压52分，大连英博凭相互战绩抢下首冠",
+    "number": "相互战绩优势"
+   },
+   {
+    "title": "52分压52分，大连英博凭相互战绩抢下首冠",
+    "number": "队史首座中超冠军"
+   },
+   {
+    "kept": 7,
+    "dropped": 2
+   }
+  ],
+  "assign_report": {
+   "slots": [
+    "main",
+    "data"
+   ],
+   "picked": [
+    {
+     "slot": "main",
+     "type": "热点球评",
+     "title": "第90+2分钟门将飞身踹射，町田1-1绝平冈山"
+    },
+    {
+     "slot": "data",
+     "type": "数据对比",
+     "title": "52分压52分，大连英博凭相互战绩抢下首冠"
+    }
+   ],
+   "degraded": [],
+   "skipped": [],
+   "day_counts": {},
+   "selected": 2,
+   "requested": 2
+  },
+  "chosen": [
+   {
+    "title": "第90+2分钟门将飞身踹射，町田1-1绝平冈山",
+    "content_type": "热点球评",
+    "key_numbers": [
+     "第18轮",
+     "1-1",
+     "第88分钟",
+     "第90+2分钟"
+    ],
+    "numbers": [
+     "第18轮",
+     "1-1",
+     "第88分钟",
+     "第90+2分钟"
+    ],
+    "process": [
+     "第88分钟",
+     "第90+2分钟"
+    ],
+    "title_anchor_kinds": [
+     "第N分钟"
+    ],
+    "title_has_anchor": true
+   },
+   {
+    "title": "52分压52分，大连英博凭相互战绩抢下首冠",
+    "content_type": "数据对比",
+    "key_numbers": [
+     "52分",
+     "52分",
+     "末轮3-1"
+    ],
+    "numbers": [
+     "52分",
+     "末轮3-1"
+    ],
+    "process": [],
+    "title_anchor_kinds": [],
+    "title_has_anchor": false
+   }
+  ]
+ }
+]

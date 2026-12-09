@@ -56,6 +56,75 @@ def load_real(date_str: str) -> dict:
     return md
 
 
+def load_zhibo8(date_str: str, *, max_articles: int = 12, fetch_body: bool = True,
+                report_only: bool = False) -> dict:
+    """抓直播吧当日新闻列表（+ 正文），组成一组「球评/赛事快讯」素材。
+
+    ## 为什么要专门一条通道（2026-12-09）
+
+    懂球帝首页给的是「当时最新」的十几条（历史日期返回同一批），而直播吧新闻
+    列表 URL 带日期，**能取到指定那天的列表** —— 这是唯一能按日期取素材的源。
+
+    ## 战报优先（report_only）
+
+    列表里混着快讯/转会/彩经，其中**只有战报带单场过程数据**
+    （「比赛第90+2分钟…绝平」「第52分钟破门」），这才是能产出锚点的素材。
+    实测 URL 规律：战报页是 `match{id}date{年}vnative.htm`，
+    普通新闻是 `{hash}vnative.htm` —— 别只看标题，标题党的「补时绝杀」
+    正文可能只是一篇赛前彩经。
+
+    ## 彩经必须剔除
+
+    「XX彩经：枪手客场难胜热刺」这类是博彩预测稿，正文里全是让球/盘口/推荐。
+    绝不能进选题素材：①内容涉赌不合规；②它的「近10场4胜3平3负」看着像过程统计，
+    但来源是博彩分析而不是赛事事实。宁可少几条候选，也不碰这条线。
+    """
+    from media_scraper import SportsScraper
+
+    _BET = ("彩经", "推荐", "让球", "盘口", "亚指", "欧赔", "方案:", "北单", "竞彩")
+    s = SportsScraper()
+    arts = s.scrape_football_news(date_str, max_articles=max(max_articles * 8, 60)) or []
+
+    def _is_report(a) -> bool:
+        return "/match" in (a.get("url") or "")
+
+    picked = []
+    for a in arts:
+        t = a.get("title") or ""
+        if not t or any(k in t for k in _BET):
+            continue
+        if report_only and not _is_report(a):
+            continue
+        picked.append(a)
+
+    out = []
+    for a in picked[:max_articles]:
+        body = ""
+        if fetch_body:
+            try:
+                body = s.scrape_zhibo8_article_content(a.get("url")) or ""
+            except Exception:
+                body = ""
+        out.append({"source": "zhibo8", "title": a.get("title") or "",
+                    "url": a.get("url") or "", "article_text": body})
+
+    reports = sum(1 for a in out if "/match" in a.get("url", ""))
+    bodies = sum(1 for a in out if a.get("article_text"))
+    print(f"  📥 直播吧({date_str}): {len(out)} 篇（其中战报 {reports} 篇，"
+          f"带正文 {bodies} 篇；已剔彩经）")
+    return {
+        "date": date_str,
+        "total_matches": len(out),
+        "fixtures_by_league": {},
+        "all_fixtures": [],
+        "standings": {},
+        "data_source": "zhibo8",
+        "media_reports": {},
+        "news_articles": out,
+        "transfer_news": [],
+    }
+
+
 def strip_digit_material(md: dict) -> dict:
     """剔除标题里带数字的素材 —— 制造「素材确实没有可比数字」的场景。
 
@@ -190,7 +259,12 @@ def run_group(label: str, md: dict, articles: int) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--date", default="", help="抓取哪天的真实素材")
+    ap.add_argument("--date", default="", help="抓取哪天的真实素材（懂球帝优先）")
+    ap.add_argument("--zhibo8", default="",
+                    help="抓直播吧指定日期的新闻列表 + 正文（唯一能按日期取素材的源）")
+    ap.add_argument("--zhibo8-max", type=int, default=12, help="直播吧最多取几篇（含正文）")
+    ap.add_argument("--zhibo8-report", action="store_true",
+                    help="只取战报（URL 含 /match）：唯一带单场过程数据的素材")
     ap.add_argument("--file", default="", help="用落盘的素材 JSON 复跑（不再抓网）")
     ap.add_argument("--dump", default="", help="把抓到的素材存到该路径")
     ap.add_argument("--articles", type=int, default=2, help="模拟几篇批（默认 2=main+data）")
@@ -212,6 +286,15 @@ def main() -> int:
         if args.file:
             md = json.loads(Path(args.file).read_text(encoding="utf-8"))
             base_label = Path(args.file).stem
+        elif args.zhibo8:
+            md = load_zhibo8(args.zhibo8, max_articles=args.zhibo8_max,
+                             report_only=args.zhibo8_report)
+            base_label = f"zhibo8:{args.zhibo8}"
+            if args.dump:
+                Path(args.dump).parent.mkdir(parents=True, exist_ok=True)
+                Path(args.dump).write_text(
+                    json.dumps(md, ensure_ascii=False, indent=1), encoding="utf-8")
+                print(f"  素材已落盘: {args.dump}")
         elif args.date:
             md = load_real(args.date)
             base_label = f"real:{args.date}"

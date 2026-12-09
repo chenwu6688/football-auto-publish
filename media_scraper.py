@@ -636,11 +636,43 @@ class SportsScraper:
         """获取直播吧文章/战报正文内容。
 
         复用 scrape_match_report 的解析逻辑(.content 容器)。
+
+        **顺手剥掉开奖段**（2026-12-09）：直播吧战报正文尾部固定跟一段
+        「【开奖数据】胜平负：胜 奖金2.04 / 让球胜平负-1：平 …」。
+        它是博彩赔率，既不能当事实写进稿子，也不能进选题素材（涉赌红线上游）。
+        在这里剥而不是在下游过滤，是因为**下游有多个消费者**（选题 prompt、
+        正文生成、配图检索），漏一个就漏一条路；采集入口只有这一个。
         """
         report = self.scrape_match_report(url)
-        if report:
-            return report.get("article_text", "")
-        return None
+        if not report:
+            return None
+        return self.strip_betting_block(report.get("article_text", "") or "")
+
+    @staticmethod
+    def strip_betting_block(text: str) -> str:
+        """删掉正文里的开奖/赔率段（整段或整行）。
+
+        判据两条，都基于直播吧的固定排版：
+        ① 从「【开奖数据】/【开奖奖金】/【具体奖金数据】/【奖金数据】」起，
+           到下一个「【」（如【关键事件】）或文末为止；
+        ② 逐行删掉带赔率字段的行（胜平负 / 让球 / 奖金 / 投注…）。
+        宁可多删：这类内容留下的唯一后果是被误写进稿子。
+        """
+        import re as _re
+
+        if not text:
+            return text
+        # ① 整段
+        text = _re.sub(
+            r"【(?:开奖数据|开奖奖金|具体奖金数据|奖金数据|赔率数据)[^】]*】[\s\S]*?"
+            r"(?=【|$)", "", text)
+        # ② 逐行
+        keep = []
+        for line in text.splitlines():
+            if _re.search(r"胜平负|让球胜平负|奖金\s*[:：]|投注|赔率|盘口|总进球数\s*[:：]", line):
+                continue
+            keep.append(line)
+        return "\n".join(keep).strip()
 
     def scrape_zhibo8_schedule(self, date_str: str) -> list[dict]:
         """获取指定日期的赛程列表（未来未开始的比赛）。

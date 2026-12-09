@@ -195,3 +195,43 @@ class TestMaterialSufficiencyKeepsVerifiedDataTopic:
         """原有的非比赛豁免不能被这条改动挤掉。"""
         t = {"title": "某球员转会", "angle": "转会传闻", "content_type": "转会资讯"}
         assert O._check_topic_material_sufficiency([t], self.MATCH) == [t]
+
+
+class TestDigitSnippets:
+    """素材正文进 prompt 的取句规则（2026-12-09 真战报试跑定下来的）。
+
+    这一层决定「模型能不能看见过程数据」。第一版按「超长就跳过」处理，
+    结果战报里最值钱的那句「比赛第90+2分钟，0-1落后的町田…门将飞身踹射」
+    因为太长被丢，喂进去只剩「15:00」「0-0」，锚点于是永远 0。
+    """
+
+    def test_process_sentence_comes_first(self):
+        body = ("直播吧12月6日讯 今天15点进行，町田主场迎战冈山。"
+                "15:00，J联赛第18轮。"
+                "比赛第90+2分钟，0-1落后的町田获得角球，门将谷晃生飞身踹射破门。")
+        got = O._take_digit_snippets(body, budget={"chars": 1500, "articles": 0})
+        assert got, "正文里有过程句，不该返回空"
+        assert "90+2" in got[0], f"过程句必须排第一（模型注意力优先），实际：{got}"
+
+    def test_long_sentence_keeps_the_number_window(self):
+        body = "比赛第90+2分钟，0-1落后的町田泽维亚获得角球，门将谷晃生前插到禁区内一记飞身踹射破门"
+        got = O._take_digit_snippets(body, budget={"chars": 1500, "articles": 0})
+        assert got and "第90+2分钟" in got[0], f"长句不能整句丢，实际：{got}"
+
+    def test_dateline_is_stripped(self):
+        got = O._take_digit_snippets("直播吧12月6日讯 上海海港5-1击败云南玉昆",
+                                     budget={"chars": 1500, "articles": 0})
+        assert got and not got[0].startswith("直播吧"), f"电头没剥掉：{got}"
+
+    def test_pure_time_sentence_filtered(self):
+        """「北京时间12月6日13:00」这种只有时间的句子，摘出来只会污染 key_numbers。"""
+        got = O._take_digit_snippets("北京时间12月6日13:00", budget={"chars": 1500, "articles": 0})
+        assert got == []
+
+    def test_budget_stops_output(self):
+        budget = {"chars": 20, "articles": 0}
+        got = O._take_digit_snippets("第10分钟破门。第20分钟扳平。第30分钟反超。", budget=budget)
+        assert sum(len(x) for x in got) < 20 + 48, "预算封不住，prompt 会被撑爆"
+
+    def test_empty_text_returns_empty(self):
+        assert O._take_digit_snippets("", budget={"chars": 1500, "articles": 0}) == []

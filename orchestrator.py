@@ -579,7 +579,17 @@ def select_topics(match_data, topic_history=None, preferred_types=None, season_w
             lines.append(f"  {m['home_team']} {hg}-{ag if hg is not None else 'vs'} {m['away_team']} {cst_time}")
 
     # 新闻/转会/花边文章标题：始终展示，作为非比赛话题的选题素材
+    #
+    # 2026-12-09 补正文摘要：此前**只喂标题**，于是模型能摘的数字只剩标题里的
+    # 裁判统计（近20场4红102黄）——而「36战16球10助攻」「近10场4胜3平3负」
+    # 「场均9891人」这些真正能当过程锚点的数字全在正文里，模型根本看不见。
+    # 这就是数据对比稿「手里没数字、只能写静态量、锚点 0」的结构性原因：
+    # 不是它不会写，是喂料时把过程数据过滤掉了。
+    #
+    # 只摘**含数字的句子**（不是整段正文）：标题素材只需要数字上下文，
+    # 整段灌进去既涨 token 又给模型编造的余地。总字数硬上限 1500 字。
     news_lines = []
+    _snippet_budget = {"chars": 1500, "articles": 0}
     news_articles = match_data.get("news_articles", [])
     if news_articles:
         news_lines.append("\n## 📰 今日足球新闻（含转会/花边/战报，选材重要来源）")
@@ -587,6 +597,10 @@ def select_topics(match_data, topic_history=None, preferred_types=None, season_w
             title = art.get("title", "")
             if title:
                 news_lines.append(f"  - {title}")
+                _sn = _take_digit_snippets(art.get("article_text") or "",
+                                           budget=_snippet_budget)
+                if _sn:
+                    news_lines.append(f"      正文数据：{' / '.join(_sn)}")
     elif match_data.get("data_source") == "dongqiudi":
         # 懂球帝降级路径：文章在 all_fixtures 中
         news_lines.append("\n## 📰 今日懂球帝文章（选材来源）")
@@ -594,6 +608,13 @@ def select_topics(match_data, topic_history=None, preferred_types=None, season_w
             title = f.get("article_title", "")
             if title:
                 news_lines.append(f"  - {title}")
+                _sn = _take_digit_snippets(f.get("article_text") or "",
+                                           budget=_snippet_budget)
+                if _sn:
+                    news_lines.append(f"      正文数据：{' / '.join(_sn)}")
+    if _snippet_budget["articles"]:
+        print(f"   📊 素材正文进 prompt：{_snippet_budget['articles']} 篇带数字句子，"
+              f"共 {1500 - _snippet_budget['chars']} 字（上限 1500）")
 
     history_text = ""
     if topic_history and (topic_history.get("titles") or topic_history.get("teams") or topic_history.get("players")):
@@ -702,9 +723,10 @@ def select_topics(match_data, topic_history=None, preferred_types=None, season_w
 
 - 「数据对比」的判据：素材里有**可对比的数字**（两队积分/排名、两名球员同期数据、
   两个时期的战绩），能写出 A 与 B 的落差。
-- **优先选含过程统计的素材**：近 N 轮战绩、连丢/连进几球、积分分差、替补贡献——
-  这类才能写出读者还不知道的过程；纯静态对比（身价、年龄、历史总榜）也能写，
-  但标题只能走对照，不许硬塞「第几分钟」「连败几场」。
+- **优先选含过程统计的素材**：近 N 轮战绩、连丢/连进几球、积分分差、替补贡献、
+  补时绝杀、半场比分被改写、门将扑救次数——这类才能写出读者还不知道的过程；
+  纯静态对比（身价、年龄、历史总榜）也能写，但标题只能走对照，
+  不许硬塞「第几分钟」「连败几场」。
 - **槽位之间互相独立**：某一型素材不足时，只少给这一型，其他槽位照常给满。
   绝不允许因为一个槽位凑不齐就整批不给候选（12-09 实测：素材里抽掉带数字的标题后，
   模型直接返回 0 条，连带把能写的热点球评也一起放弃了）。
@@ -750,7 +772,7 @@ def select_topics(match_data, topic_history=None, preferred_types=None, season_w
 - ✅ 如果不确定该事件是否最新，写"此前有报道称"并用过去时表述。
 
 输出纯JSON数组：
-[{{"title": "标题(15-25字)", "angle": "切入角度+明确态度", "keywords": ["英文关键词"], "keywords_cn": ["中文关键词"], "content_type": "热点球评/数据对比/排行榜/转会资讯/八卦趣事/战术解析", "key_numbers": ["从上面素材里摘的、可直接写进标题的数字，如 近5轮1胜 / 579对96 / 第9位 / 7球；摘不到给空数组，绝不编"], "score": 90, "controversy_level": "high/medium/low", "target_emotion": "愤怒/骄傲/怀旧/震惊/感动/好奇", "resonance_angle": "国足情结/老球迷身份认同/世界杯经典时刻/名帅名宿沉浮/无", "series_id": "guozu-chronicle/wc-classics/old-fan-night/无", "why_pick": "为什么选这个角度(20字)"}}]
+[{{"title": "标题(15-25字)", "angle": "切入角度+明确态度", "keywords": ["英文关键词"], "keywords_cn": ["中文关键词"], "content_type": "热点球评/数据对比/排行榜/转会资讯/八卦趣事/战术解析", "key_numbers": ["从上面素材（**包括「正文数据」行**）里摘的、可直接写进标题的数字。**先摘过程型，再考虑静态量**：过程型 = 第N分钟 / 连丢或连进N球 / 近N轮N胜 / 补时绝杀 / 半场X-X后被改写 / N次扑救 / 染红罚下 / 点球大战比分；静态量 = 身价 / 年龄 / 历史总榜 / 总场次。只给素材里真有的，摘不到给空数组，绝不编"], "score": 90, "controversy_level": "high/medium/low", "target_emotion": "愤怒/骄傲/怀旧/震惊/感动/好奇", "resonance_angle": "国足情结/老球迷身份认同/世界杯经典时刻/名帅名宿沉浮/无", "series_id": "guozu-chronicle/wc-classics/old-fan-night/无", "why_pick": "为什么选这个角度(20字)"}}]
 只输出JSON。"""
 
     topic_selector_prompt = load_prompt_template("topic_selector.txt")
@@ -880,6 +902,70 @@ def select_topics(match_data, topic_history=None, preferred_types=None, season_w
 
 _RE_DIGITS = re.compile(r"\d+")
 
+#: 过程词：句子命中即视为「过程型」（会被优先放进 prompt 的「正文数据」行）。
+#: 与 `title_features.PROCESS_ANCHOR_PATTERNS` **不是同一张表**，也不试图一致：
+#: 这里只是给「喂料排序」用的粗筛（宁可多收），判定锚点仍只走 title_features。
+_PROC_HINT = re.compile(
+    r"分钟|补时|绝杀|绝平|扳平|反超|破门|染红|红牌|罚下|扑救|"
+    r"连(丢|进|失)\s?\d|轮(不胜|连败|不败|全胜)|半场|替补|伤退")
+
+
+def _take_digit_snippets(text: str, *, budget: dict, max_n: int = 3,
+                         max_chars: int = 48) -> list[str]:
+    """从素材正文里抽「含数字的句子」，供选题 prompt 里的「正文数据」行。
+
+    ## 为什么是句子而不是全文（2026-12-09）
+
+    真机试跑时数据对比稿的锚点恒为 0，查下来不是模型不会写，而是**喂料就缺**：
+    `select_topics` 只把 `article_title` 放进 prompt，正文里的
+    「36战16球10助攻」「近10场4胜3平3负」「场均9891人」一条都没进去。
+    模型手里只有标题上的裁判统计（近20场4红102黄），这类是静态区间量，
+    `title_features` 不认它是过程锚点 —— 于是永远是 0。
+
+    ## 为什么只取含数字的句子
+
+    标题素材需要的只是「数字 + 它修饰什么」这层上下文，整段正文灌进去会
+    ①涨 token（20 篇 × 上千字），②给模型编造的余地（正文里没数字的叙述
+    它最容易顺手补一个）。`budget` 是共享的剩余字数（dict，跨篇累计），
+    上限由调用方定，抽满即停 —— 宁可少喂，不许把 prompt 撑爆。
+    """
+    out: list[str] = []
+    proc_buf: list[str] = []      # 含过程词的句子：先进 prompt（模型注意力优先给它们）
+    static_buf: list[str] = []
+    for sent in re.split(r"[。！？；\n]", text or ""):
+        s = sent.strip()
+        # 剥掉新闻电头（「直播吧12月6日讯」）：这里的日期不是可写进标题的事实，
+        # 留着会让模型摘出「12月6日」这种既核对得过、又毫无信息量的数字。
+        s = re.sub(r"^直播吧\s*\d{1,2}月\d{1,2}日讯[，,]?\s*", "", s)
+        if not s or not re.search(r"\d", s):
+            continue
+        # 纯时间/轮次句（「15:00，J联赛第18轮」）信息量太低：模型会把它摘成
+        # key_numbers，写进标题就是「15:00」这种没人点开的数字。判据是
+        # 「去掉数字与标点后还剩几个字」，剩得少说明这句只是在报时间。
+        # （开奖/赔率那类内容在**采集侧**剥掉，见 `SportsScraper.strip_betting_block`；
+        #  本文件里不许出现那类词，提示词守卫零容忍 —— 见 verify_rule_coverage.H）
+        if len(re.sub(r"[\d\s:：，,。、年月日第轮场次分秒＋+/／·.\-–—()（）]", "", s)) < 6:
+            continue
+        # 长句不能整句丢（2026-12-09 第二次试跑抓到的）：战报里最值钱的过程句
+        # 「比赛第90+2分钟，0-1落后的町田泽维亚获得角球，门将谷晃生前插…」
+        # 恰恰都是长句，按「超长就跳过」处理只剩「15:00」「0-0」这种废话数字，
+        # 锚点永远是 0。改为**以第一个数字为中心截窗**：保留数字和它修饰的动作。
+        if len(s) > max_chars:
+            _m = re.search(r"\d", s)
+            _start = max(0, _m.start() - 12)
+            s = s[_start:_start + max_chars].strip()
+        (proc_buf if _PROC_HINT.search(s) else static_buf).append(s)
+
+    # 过程句先占位（上限内能放几句放几句），再回填静态句
+    for s in proc_buf + static_buf:
+        if len(out) >= max_n or len(s) > budget["chars"]:
+            break
+        out.append(s)
+        budget["chars"] -= len(s)
+    if out:
+        budget["articles"] += 1
+    return out
+
 
 def _verify_topic_numbers(topics, match_data) -> tuple[int, int]:
     """选题自报的 ``key_numbers`` 必须在素材里真实出现过，否则丢弃。
@@ -909,10 +995,15 @@ def _verify_topic_numbers(topics, match_data) -> tuple[int, int]:
         if isinstance(a, dict):
             chunks.append(str(a.get("title") or ""))
             chunks.append(str(a.get("summary") or "")[:200])
+            # 正文必须进核对语料（2026-12-09）：prompt 里已经喂了正文的
+            # 「正文数据」行，若这里还只核对标题，模型从正文摘出的数字会被
+            # 判成「素材里没出现过」全部丢弃 —— 改供给侧必须同步改核对侧。
+            chunks.append(str(a.get("article_text") or "")[:800])
     for f in (match_data.get("all_fixtures") or []):
         if isinstance(f, dict):
             chunks.append(f"{f.get('home_team', '')} {f.get('home_score', '')} "
                           f"{f.get('away_score', '')} {f.get('away_team', '')}")
+            chunks.append(str(f.get("article_text") or "")[:800])
             chunks.append(str(f.get("article_title") or ""))
     for _lg, _ms in (match_data.get("fixtures_by_league") or {}).items():
         for m in (_ms or []):

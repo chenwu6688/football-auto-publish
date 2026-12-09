@@ -32,6 +32,25 @@ class TestAnchor(unittest.TestCase):
         self.assertTrue(f.has_anchor)
         self.assertGreaterEqual(f.anchor_count, 2)
 
+    def test_stoppage_time_plus_notation(self):
+        """「第90+2分钟」是补时的标准写法，必须算锚点（2026-12-09 试跑抓到的漏认）。
+
+        真机跑出来的标题是「第90+2分钟门将绝平，没想到J联赛先上演神剧情」，
+        旧正则 `第\\s?\\d{1,3}\\s?分钟` 卡在 `+2` 上，把真过程句判成无锚点。
+        这不是新语义，是同一语义的第三种写法（同 11-03 补中文数字、11-11 补语序）。
+        """
+        for title in ("第90+2分钟门将绝平，没想到J联赛先上演神剧情",
+                      "第45+1分钟扳平，半场被改写",
+                      "90+3分钟绝杀，主队替补席全冲进场",
+                      "第 90 + 2 分钟破门"):
+            f = tf.extract(title)
+            self.assertIn("第N分钟", f.anchor_kinds, f"漏认：{title}")
+
+    def test_bare_stoppage_minute_without_plus_is_not_anchor(self):
+        """裸「90分钟」不因为是 90 就算补时 —— 必须带 `+N` 或「第」。"""
+        # 用例里不能带「退场」这类别的锚点词，否则测的就不是「90分钟」了
+        self.assertFalse(tf.extract("整整90分钟没有一次射正，对手门将闲得发慌").has_anchor)
+
     def test_rounds_without_win(self):
         f = tf.extract("主场0-3大败，利物浦彻底崩盘！近7轮输了6场，球迷第80分钟退场")
         self.assertIn("N轮不胜/连败", f.anchor_kinds)

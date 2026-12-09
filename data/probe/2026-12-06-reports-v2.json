@@ -1,0 +1,78 @@
+[
+ {
+  "group": "zhibo8:2026-12-06",
+  "articles": 2,
+  "required_types": [
+   [
+    "热点球评",
+    "紧急球评"
+   ],
+   [
+    "数据对比",
+    "排行榜"
+   ]
+  ],
+  "material_count": 0,
+  "topics_returned": 1,
+  "type_dist": {
+   "热点球评": 1
+  },
+  "data_candidates": 0,
+  "number_check": [
+   {
+    "title": "第88分钟破僵，门将补时飞踹救主，没想到町田泽维亚1-1收场",
+    "number": "补时阶段"
+   },
+   {
+    "title": "1-0到2-1，莫塔补时推射绝杀，没想到全北现代最后一脚才收工",
+    "number": "补时阶段"
+   },
+   {
+    "kept": 8,
+    "dropped": 2
+   }
+  ],
+  "assign_report": {
+   "slots": [
+    "main",
+    "data"
+   ],
+   "picked": [
+    {
+     "slot": "main",
+     "type": "热点球评",
+     "title": "第88分钟破僵，门将补时飞踹救主，没想到町田泽维亚1-1"
+    }
+   ],
+   "degraded": [
+    "data 槽无可用候选（不凑数，本批少写 1 篇）"
+   ],
+   "skipped": [],
+   "day_counts": {},
+   "selected": 1,
+   "requested": 2
+  },
+  "chosen": [
+   {
+    "title": "第88分钟破僵，门将补时飞踹救主，没想到町田泽维亚1-1收场",
+    "content_type": "热点球评",
+    "key_numbers": [
+     "第88分钟",
+     "1-1"
+    ],
+    "numbers": [
+     "第88分钟",
+     "1-1"
+    ],
+    "process": [
+     "第88分钟"
+    ],
+    "title_anchor_kinds": [
+     "补时/读秒",
+     "第N分钟"
+    ],
+    "title_has_anchor": true
+   }
+  ]
+ }
+]
