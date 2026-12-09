@@ -41,6 +41,7 @@ import title_positive
 import title_gate
 import title_elements
 import title_brief
+import metric_sheet  # 指标口径唯一来源（config/metric_sheet.yaml）：名称/成对性/口径声明
 import source_images
 import wiki_media as _wmedia  # 维基共享署名（CC BY 要求写进正文）
 import content_stats
@@ -733,7 +734,21 @@ def select_topics(match_data, topic_history=None, preferred_types=None, season_w
 - 素材里确实没有可对比数字时，**如实不选这一型**，宁可少一条候选，**不许编数字**。
 """
 
+    # 数字写法（2026-12-09，对标虎扑 [流言板] 的「指标+双值」写法）：
+    # 一直生效，不挂在 preferred_types 上 —— 这是**所有**类型的标题都适用的
+    # 写法要求，挂在槽位块里会让「没传 preferred_types 的调用」完全看不到。
+    number_rule_hint = """
+## 📐 数字写法（写标题和 key_numbers 时遵守）
+- **带参照系**：素材里同时给了联赛均值/排名/对手同项时，写成「本值（参照）」；
+  素材没给参照就**只写本值**，不许自己求平均、不许按印象估联赛水平。
+- **反差优先**：多个数字里优先选**和读者预期相反**的那个（少打一人却控球占优、
+  射门少一半却赢了），不要选最顺手的比分。
+- **不写无信息量的数字**：开球时间、轮次、日期单独出现时不要写进标题。
+"""
+
     prompt = f"""你是头条号足球博主"球评人老六"。以下是 {match_data['date']} 的选题素材。
+
+{metric_sheet.prompt_block()}
 
 ## 📰 今日懂球帝/直播吧文章（主要选题来源）
 ❗ 核心规则：必须从下方文章列表中选话题，不能从比赛比分中自创话题。{"".join(news_lines)}
@@ -749,6 +764,7 @@ def select_topics(match_data, topic_history=None, preferred_types=None, season_w
 {season_guidance}
 {type_balance_hint}
 {type_structure_hint}
+{number_rule_hint}
 
 📌 **内容多样性铁律（最重要规则）**：
 - {topic_count} 个话题必须是 {topic_count} 个不同的事件——不能都是同一场比赛或同一转会故事
@@ -772,7 +788,7 @@ def select_topics(match_data, topic_history=None, preferred_types=None, season_w
 - ✅ 如果不确定该事件是否最新，写"此前有报道称"并用过去时表述。
 
 输出纯JSON数组：
-[{{"title": "标题(15-25字)", "angle": "切入角度+明确态度", "keywords": ["英文关键词"], "keywords_cn": ["中文关键词"], "content_type": "热点球评/数据对比/排行榜/转会资讯/八卦趣事/战术解析", "key_numbers": ["从上面素材（**包括「正文数据」行**）里摘的、可直接写进标题的数字。**先摘过程型，再考虑静态量**：过程型 = 第N分钟 / 连丢或连进N球 / 近N轮N胜 / 补时绝杀 / 半场X-X后被改写 / N次扑救 / 染红罚下 / 点球大战比分；静态量 = 身价 / 年龄 / 历史总榜 / 总场次。只给素材里真有的，摘不到给空数组，绝不编"], "score": 90, "controversy_level": "high/medium/low", "target_emotion": "愤怒/骄傲/怀旧/震惊/感动/好奇", "resonance_angle": "国足情结/老球迷身份认同/世界杯经典时刻/名帅名宿沉浮/无", "series_id": "guozu-chronicle/wc-classics/old-fan-night/无", "why_pick": "为什么选这个角度(20字)"}}]
+[{{"title": "标题(15-25字)", "angle": "切入角度+明确态度", "keywords": ["英文关键词"], "keywords_cn": ["中文关键词"], "content_type": "热点球评/数据对比/排行榜/转会资讯/八卦趣事/战术解析", "key_numbers": ["从上面素材（**包括「正文数据」行**）里摘的、可直接写进标题的数字。**先摘过程型，再考虑静态量**：过程型 = 第N分钟 / 连丢或连进N球 / 近N轮N胜 / 补时绝杀 / 半场X-X后被改写 / N次扑救 / 染红罚下 / 点球大战比分；静态量 = 身价 / 年龄 / 历史总榜 / 总场次。只给素材里真有的，摘不到给空数组，绝不编"], "title_number": "从 key_numbers 里挑 **1 个反差最大的**（读者看到会觉得「居然是这样」的那个），原样复制不得改写；摘不到给空字符串", "score": 90, "controversy_level": "high/medium/low", "target_emotion": "愤怒/骄傲/怀旧/震惊/感动/好奇", "resonance_angle": "国足情结/老球迷身份认同/世界杯经典时刻/名帅名宿沉浮/无", "series_id": "guozu-chronicle/wc-classics/old-fan-night/无", "why_pick": "为什么选这个角度(20字)"}}]
 只输出JSON。"""
 
     topic_selector_prompt = load_prompt_template("topic_selector.txt")
@@ -902,6 +918,11 @@ def select_topics(match_data, topic_history=None, preferred_types=None, season_w
 
 _RE_DIGITS = re.compile(r"\d+")
 
+# 参照系标记（2026-12-09）：出现这些词的数字项，读者会当成「与某个基准的比较」，
+# 所以每个数字串都必须能在素材里找到。**这是核对清单，不是文案黑名单** ——
+# 用来判断「要不要逐串核」，不禁止模型写参照（对标懂球帝的写法正需要它）。
+_REF_MARKERS = ("平均", "场均", "联赛", "排第", "高于", "低于", "相比", "对比", "整体")
+
 #: 过程词：句子命中即视为「过程型」（会被优先放进 prompt 的「正文数据」行）。
 #: 与 `title_features.PROCESS_ANCHOR_PATTERNS` **不是同一张表**，也不试图一致：
 #: 这里只是给「喂料排序」用的粗筛（宁可多收），判定锚点仍只走 title_features。
@@ -1024,6 +1045,7 @@ def _verify_topic_numbers(topics, match_data) -> tuple[int, int]:
         if not isinstance(raw, list):
             raw = []
         good: list[str] = []
+        ref_dropped: list[str] = []
         for n in raw:
             # 脏输入先挡掉：LLM 偶尔把 dict/list/None 塞进来，非整数浮点
             # （3.5）也不是「可写进标题的数字」——比分/轮次/排名都是整数。
@@ -1045,12 +1067,28 @@ def _verify_topic_numbers(topics, match_data) -> tuple[int, int]:
                 continue
             longest = max(digs, key=len)
             hit = all(d in corpus for d in digs) if len(longest) == 1 else longest in corpus
+            # 带参照系的项要**逐串**核对（2026-12-09）。只核最长那串会漏掉参照：
+            # 「场均1.43张，中甲整体1.9张」只要 1.43 在素材里就放行，
+            # 那个 1.9 是模型按印象补的也照样过 —— 而恰恰是参照最容易编
+            # （读者没法验证「联赛平均多少」）。参照系是我们**新增**的要求，
+            # 新增要求就要新增核对，否则等于用新字段开了一条编造通道。
+            if hit and any(m in s for m in _REF_MARKERS) and not all(d in corpus for d in digs):
+                hit = False
+                ref_dropped.append(s)
             if hit:
                 good.append(s)
                 kept += 1
             else:
                 dropped += 1
         t["key_numbers"] = good
+        if ref_dropped:
+            t["_numbers_ref_dropped"] = ref_dropped
+        # 主数字走同一道核对：模型自报的 `title_number` 必须真在已核对清单里。
+        # 这一层清空，`title_brief.collect` 还会再拒一次（两道都在，任一道生效即可）。
+        _tn = str(t.get("title_number") or "").strip()
+        if _tn and not any(_tn == g or _tn in g or g in _tn for g in good):
+            t["_title_number_dropped"] = _tn
+            t["title_number"] = ""
         if not verified:
             t["_numbers_unverified"] = True
     return kept, dropped
@@ -2509,6 +2547,64 @@ def _try_sentence_repair(art, date_str, cmpl):
     return recheck
 
 
+def _append_scope_note(art: dict) -> bool:
+    """给「用了一堆数字」的稿子补一句数据口径声明。
+
+    ## 为什么要这句（2026-12-09，对标懂球帝技术统计页）
+
+    读者看到一串数字，第一个疑问永远是「这数据哪来的、可不可信」。头部做法是
+    每条数据稿固定带一句口径说明（懂球帝：「只陈述已经发生的比赛数据」）。
+
+    ## 只写能如实兑现的那半句
+
+    素材来自公开赛事报道与赛果统计，就写这个。**不写**「不构成投注建议」一类的
+    表述 —— 我们要回答的是「数据来源」，不是「这不是赌球」；后一种写法把
+    敏感语境主动引进来，平台侧风险大于收益。也不写「据某数据商」：我们没有
+    任何数据商的授权数据，写了就是虚假引用。
+
+    ## 位置与形式
+
+    - 写成**独立的句子**，不写成括号：`publisher.strip_ai_parentheticals`
+      会把「（数据来源…）」整段删掉，括号形式等于白写；
+    - 用配置里的唯一文本（`metric_sheet.scope_note`），不在这里另写一份 ——
+      两份文案迟早对不上。
+
+    ## 触发条件为什么收得紧
+
+    只有「数据对比」型、或选题带了已核对数字、或正文真的出现 ≥3 个标准指标
+    才加。这句话一旦篇篇都有就变成新的模板化收尾（11-01 已把「每篇结尾
+    一模一样」定过性）。配置缺失时**不加**，宁可不写也不瞎写来源。
+
+    Returns:
+        是否真的加上了（便于测试与留证，不参与发布判定）。
+    """
+    if not isinstance(art, dict):
+        return False
+    note = metric_sheet.scope_note()
+    if not note:
+        return False
+    content = art.get("content") or ""
+    if not content or note in content:
+        return False
+    ctype = str(art.get("content_type") or "")
+    has_numbers = bool(art.get("key_numbers") or [])
+    metric_hits = metric_sheet.match(content)
+    if not (ctype == "数据对比" or has_numbers or len(metric_hits) >= 3):
+        return False
+    # 若稿子已经带了 AI 标注块（生成通道先加的），声明插在它**前面**：
+    # 平台要求标注留在文末，声明挤到它后面等于把标注顶上去。
+    mark = "\n---\n> 🤖 **本文由 AI 生成**"
+    if mark in content:
+        head, tail = content.split(mark, 1)
+        # 多补一个换行：`---` 紧贴正文行会被 Markdown 解析成「把上一行变成标题」，
+        # 声明那句就变成了小标题 —— 排在它前面的正是这句声明。
+        art["content"] = head.rstrip() + "\n\n" + note + "\n" + mark + tail
+    else:
+        art["content"] = content.rstrip() + "\n\n" + note
+    art["_scope_note_added"] = note
+    return True
+
+
 def save_articles_local(date_str, articles, images_map, topics, match_data, extra=None,
                         pre_downloaded_images=None):
     """Save articles directly to filesystem (no Flask dependency).
@@ -2848,6 +2944,9 @@ def save_articles_local(date_str, articles, images_map, topics, match_data, extr
                     golden_block += f"> *{gd}*\n\n"
                 content += golden_block
             art["content"] = content
+
+        # 2.5 数据口径声明（2026-12-09，对标懂球帝技术统计页）
+        _append_scope_note(art)
 
         # 3. 互动钩子注入：把 LLM 自己写的 interaction_bait 落到文末
         bait = art.get("interaction_bait", "")

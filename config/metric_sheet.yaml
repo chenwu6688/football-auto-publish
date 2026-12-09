@@ -1,0 +1,106 @@
+# 单场/赛季指标口径表（唯一权威 · 2026-12-09 立）
+#
+# ## 为什么要有这份表
+#
+# 对标发现两件事：
+#   ① 虎扑 [流言板] 的赛后快讯是**固定指标清单**（控球率/xG/绝佳机会/射门/射正/
+#      角球/犯规/黄红牌…），所以每篇之间可比、可以机器生成、标题只取其中 2-3 项；
+#   ② 懂球帝技术统计页给每个绝对数字都配参照系（「场均1.43张，中甲整体1.9张，
+#      排第8」），孤立的数字不下结论。
+#
+# 我们此前的做法是「从正文里抽含数字的句子」，没有固定口径 —— 后果是：
+#   - 这一批写「射正」，下一批写「射门」，批次之间无法比较，
+#     也就无法回答「数据型稿是不是真的更有信息量」；
+#   - 同一指标在不同稿里叫不同名字（控球率/控球/球权），读者以为是两回事。
+#
+# ## 纪律
+#
+#   - **只增不删**：指标名一旦对外用过就不要改名，改名等于换口径；
+#   - `pair: true` 表示这个指标天然成对出现（主队 vs 客队），标题里写成「A对B」；
+#   - `anchor: false` 是**刻意的**：这些指标名本身**不构成标题锚点**。
+#     锚点口径唯一来源是 `title_features.PROCESS_ANCHOR_PATTERNS`（12-04 冻结基准），
+#     不许因为这里加了指标就顺手把尺子放松；
+#   - 素材里没有的指标**不许补**。本表只统一「叫什么」，不提供「数值是多少」。
+
+version: 1
+updated: "2026-12-09"
+
+# 口径声明（写进正文时只能用这一句，别处不再另写）
+# 为什么限定这一句：数据来源必须如实 —— 我们拿的是公开赛事报道与赛果统计，
+# 不是某个数据商的授权数据，写「据 Opta」就是虚假引用。
+scope_note: "本文数据取自公开赛事报道与赛果统计，仅描述已经结束的比赛。"
+
+metrics:
+  - key: possession
+    name: 控球率
+    aliases: [控球率, 控球, 球权]
+    unit: percent
+    pair: true
+  - key: shots
+    name: 射门
+    aliases: [射门数, 射门]
+    unit: count
+    pair: true
+  - key: shots_on_target
+    name: 射正
+    aliases: [射正数, 射正]
+    unit: count
+    pair: true
+  - key: big_chances
+    name: 绝佳机会
+    aliases: [绝佳机会, 必进球机会, 绝佳得分机会]
+    unit: count
+    pair: true
+  - key: xg
+    name: 预期进球
+    aliases: [预期进球, xG]
+    unit: decimal
+    pair: true
+  - key: corners
+    name: 角球
+    aliases: [角球数, 角球]
+    unit: count
+    pair: true
+  - key: fouls
+    name: 犯规
+    aliases: [犯规数, 犯规]
+    unit: count
+    pair: true
+  - key: yellow_cards
+    name: 黄牌
+    aliases: [黄牌数, 黄牌]
+    unit: count
+    pair: true
+  - key: red_cards
+    name: 红牌
+    aliases: [红牌数, 红牌]
+    unit: count
+    pair: true
+  - key: pass_accuracy
+    name: 传球成功率
+    aliases: [传球成功率, 传球成功]
+    unit: percent
+    pair: true
+  - key: duel_accuracy
+    name: 对抗成功率
+    aliases: [对抗成功率, 争顶成功率]
+    unit: percent
+    pair: true
+  - key: saves
+    name: 扑救
+    aliases: [扑救数, 扑救]
+    unit: count
+    pair: true
+  - key: offsides
+    name: 越位
+    aliases: [越位次数, 越位]
+    unit: count
+    pair: true
+
+# 明确**不**进标题的指标（有数也不写）
+# 理由：单看一场没有解释力，写出来读者也不知道算多算少；要写得先有联赛均值。
+quiet_metrics:
+  - 跑动距离
+  - 冲刺次数
+  - 触球次数
+  - 传球次数

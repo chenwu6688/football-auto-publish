@@ -79,6 +79,49 @@ def _clean(text: str, limit: int = 14) -> str:
     return t[:limit]
 
 
+# 静态量标记：这类数字写进标题基本不带信息增量（读者早就知道 C 罗几岁）。
+# 只用于**排序靠后**，不用于删除 —— 删了就没有备选，模型会被迫造数。
+_STATIC_MARKERS = ("身价", "年龄", "总场次", "历史", "万欧", "亿欧", "岁", "排名历史")
+
+
+def _rank_score(s: str) -> float:
+    """给一个可引用数字打「上标题的优先级」分（只用于排序，不判真假）。
+
+    ## 为什么需要（2026-12-09，对标虎扑 [流言板]）
+
+    虎扑的数据快讯标题恒为「指标 + 双值」三件套（`控球率35%-65%，射门15-8，红牌2-0`），
+    而且**只挑最不像结果的那几个**。我们此前按「构造顺序」排列数字：
+    比分 → 积分 → 排名 → 轮次 → 半场……于是标题永远从比分写起，
+    最反差的「红牌 2-0」「控球 35%」排在列表末尾，根本没被用上。
+
+    ## 打分只用可核验的结构信号
+
+    过程锚点(+100) > 双值且差距大(50 + 差距×3，封顶 30) > 单值(20) > 静态量(-25)。
+    **不判断语义上的「反直觉」**——那需要读懂比赛（「九人应战还控球 35%」），
+    本地规则做不到，交给模型输出的 `title_number`；这里只做兜底排序，
+    保证没有模型判断时也不会把静态量排在最前。
+    """
+    text = str(s or "")
+    score = 0.0
+    if _has_anchor(text):
+        score += 100
+    nums = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", text)]
+    if len(nums) >= 2:
+        score += 50
+        gap = abs(max(nums) - min(nums))
+        score += min(gap, 10) * 3          # 差距越大越靠前，封顶 30
+    elif len(nums) == 1:
+        score += 20
+    if any(w in text for w in _STATIC_MARKERS):
+        score -= 25
+    return score
+
+
+def rank_numbers(numbers: list[str]) -> list[str]:
+    """按「上标题优先级」稳定排序（同分保持原顺序，不引入随机性）。"""
+    return sorted(numbers, key=lambda x: -_rank_score(x))
+
+
 def collect(topic: dict, facts: dict | None = None) -> dict:
     """从选题与事实卡里收集「可引用数字 / 可检索专名 / 可写对照」。
 
@@ -189,8 +232,30 @@ def collect(topic: dict, facts: dict | None = None) -> dict:
     # 判定只走 `title_features.extract`（锚点口径唯一来源），不另写正则。
     process = [n for n in numbers if _has_anchor(n)]
 
-    return {"numbers": _dedup(numbers), "proper": _dedup(proper),
+    # 排序：主数字 > 反差大的 > 其余（2026-12-09，对标虎扑「指标+双值」写法）。
+    #
+    # `title_number` 由选题模型给出（它读得懂「九人应战还控球35%」这种反差，
+    # 本地规则读不懂）。但这里不盲信：**必须真在已核对的数字里**才采纳，
+    # 否则忽略 —— 让模型自报一个数字进标题，等于给它开一条编造通道。
+    numbers = _dedup(numbers)
+    title_number = str(facts.get("title_number") or "").strip()
+    hit = ""
+    if title_number:
+        hit = next((n for n in numbers if n == title_number), "")
+        if not hit:
+            hit = next((n for n in numbers if title_number in n or n in title_number), "")
+    if hit:
+        # 主数字钉死在第一位，其余仍按反差排序（别让后面的顺序回退成构造顺序）
+        numbers = [hit] + rank_numbers([n for n in numbers if n != hit])
+        title_number = hit
+    else:
+        # 没给主数字，或给了个不在核对结果里的（等于想编一个）→ 一律回到本地排序
+        title_number = ""
+        numbers = rank_numbers(numbers)
+
+    return {"numbers": numbers, "proper": _dedup(proper),
             "contrasts": _dedup(contrasts), "process": _dedup(process),
+            "title_number": title_number,
             "missing": missing}
 
 
@@ -206,7 +271,12 @@ def brief_text(topic: dict, facts: dict | None = None, *, limit: int = 6) -> str
     """渲染成 prompt 里的一段「标题素材」（没有就明说没有，绝不填 0）。"""
     c = collect(topic, facts)
     lines = ["## 标题素材（只能从这里挑，不得新编）"]
-    lines.append("- 可引用数字：" + ("、".join(c["numbers"][:limit]) or "（事实卡里没有可用数字，"
+    # 主数字单独点名：模型自己挑的那个（`title_number`）已经过了核对，
+    # 这里明确「就用它」—— 不点名的话，模型会回头挑最顺手的比分。
+    if c["title_number"]:
+        lines.append(f"- 主数字（**标题必须用它**）：{c['title_number']}")
+    lines.append("- 可引用数字（**已按反差从大到小排好，前面的优先**）："
+                 + ("、".join(c["numbers"][:limit]) or "（事实卡里没有可用数字，"
                                 "本条只能走「专名+对比」路径，禁止自己造数）"))
     # 单独一行「过程型数字」：这些能当锚点，模型才知道该优先用哪个。
     # 没有就明说「不要硬写」——空着不说，模型会以为漏给了、自己补一个「第几分钟」。
@@ -215,8 +285,13 @@ def brief_text(topic: dict, facts: dict | None = None, *, limit: int = 6) -> str
                     "（素材里没有过程统计，不要硬写第几分钟/连败几场，走专名+对照）"))
     lines.append("- 可检索专名：" + ("、".join(c["proper"][:limit]) or "（无）"))
     lines.append("- 可写对照：" + ("、".join(c["contrasts"][:limit]) or "（无明确对照，可用「A vs B」明示对比）"))
-    lines.append("- 组句顺序：**先选定 1 个数字 + 1 个专名（有对照就再加 1 个对照），"
-                 "再写成一句话**；不要先写句子再往里塞数字。")
+    # 参照系（2026-12-09）：对标懂球帝的写法 —— 「场均1.43张，中甲整体1.9张」
+    # 永远给相对位置。孤立的绝对数字读者无从判断大小，等于没给信息。
+    # 但参照只能**照抄素材**：本地算平均、按常识估联赛水平都是编造，宁可只写本值。
+    lines.append("- 参照系：素材里同时给了联赛均值/排名/对手同项时，写成「本值（参照）」；"
+                 "素材没给参照就只写本值，**不许自己求平均、不许按印象估**。")
+    lines.append("- 组句顺序：**先用主数字，再补 1 个专名（有对照就加 1 个对照），"
+                 "写成一句话**；不要先写句子再往里塞数字。")
     return "\n".join(lines)
 
 
@@ -300,6 +375,24 @@ def selftest() -> list[tuple[str, bool]]:
                                     .replace("9", "").replace("3", "")) for t in cands)))
     # 连队名都没有 → 拼不出候选，返回空（不硬造）
     cases.append(("无队名时不给兜底标题", candidates({}) == []))
+
+    # —— 反差优先排序（2026-12-09）——
+    # 同一组数字，构造顺序是「比分 → 积分 → 排名」，但排名差 6 位/积分差 7 分
+    # 比「2-1」更值得进标题。排序必须把双值差距大的抬到前面。
+    c4 = collect({**fx, "score": {"home": 2, "away": 1}})
+    cases.append(("双值差距大的排在比分前",
+                  c4["numbers"][0] != "北京国安2-1泰港" and c4["numbers"][0] in
+                  ("第9位对第3位", "北京国安12分", "泰港19分")))
+    cases.append(("静态量排最后", _rank_score("身价58万欧") < _rank_score("控球率35%对65%")))
+    cases.append(("过程锚点分数最高",
+                  _rank_score("第90+2分钟绝平") > _rank_score("近10场4胜3平3负")))
+
+    # —— 主数字（模型自报）——
+    c5 = collect({**fx, "title_number": "第9位对第3位"})
+    cases.append(("自报主数字进第一位", c5["numbers"][0] == "第9位对第3位"))
+    c6 = collect({**fx, "score": {"home": 2, "away": 1}, "title_number": "控球率11%对89%"})
+    cases.append(("自报的主数字不在核对结果里 → 丢弃而不是照用", c6["title_number"] == ""))
+    cases.append(("被丢弃的主数字不污染排序", c6["numbers"] == c4["numbers"]))
     return cases
 
 
