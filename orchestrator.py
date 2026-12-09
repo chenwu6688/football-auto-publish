@@ -686,6 +686,28 @@ def select_topics(match_data, topic_history=None, preferred_types=None, season_w
 休赛期：转会资讯+八卦趣事为主力，热点球评为辅；不要硬凑比赛稿。
 """
 
+    # 槽位驱动的候选结构要求（2026-12-09）。这是 preferred_types 第一次真正生效：
+    # 此前参数被接收、函数体一次没用过，等于 data 槽从来没被「点名要过候选」。
+    # 措辞刻意留了退路 —— 素材没有就少给，绝不允许为了填槽位编数字。
+    type_structure_hint = ""
+    if preferred_types:
+        _groups = [tuple(g) for g in preferred_types if g]
+        if _groups:
+            _rows = "\n".join(f"- 槽位{i}：{' / '.join(g)}"
+                              for i, g in enumerate(_groups, 1))
+            type_structure_hint = f"""
+## 📌 本批类型结构要求（槽位驱动 · 优先满足）
+本批的槽位需要覆盖下列类型，**每个槽位至少给 1 条对应类型的候选**：
+{_rows}
+
+- 「数据对比」的判据：素材里有**可对比的数字**（两队积分/排名、两名球员同期数据、
+  两个时期的战绩），能写出 A 与 B 的落差。
+- **优先选含过程统计的素材**：近 N 轮战绩、连丢/连进几球、积分分差、替补贡献——
+  这类才能写出读者还不知道的过程；纯静态对比（身价、年龄、历史总榜）也能写，
+  但标题只能走对照，不许硬塞「第几分钟」「连败几场」。
+- 素材里确实没有可对比数字时，**如实不选这一型**，宁可少一条候选，**不许编数字**。
+"""
+
     prompt = f"""你是头条号足球博主"球评人老六"。以下是 {match_data['date']} 的选题素材。
 
 ## 📰 今日懂球帝/直播吧文章（主要选题来源）
@@ -701,6 +723,7 @@ def select_topics(match_data, topic_history=None, preferred_types=None, season_w
 {weight_hint}
 {season_guidance}
 {type_balance_hint}
+{type_structure_hint}
 
 📌 **内容多样性铁律（最重要规则）**：
 - {topic_count} 个话题必须是 {topic_count} 个不同的事件——不能都是同一场比赛或同一转会故事
@@ -724,7 +747,7 @@ def select_topics(match_data, topic_history=None, preferred_types=None, season_w
 - ✅ 如果不确定该事件是否最新，写"此前有报道称"并用过去时表述。
 
 输出纯JSON数组：
-[{{"title": "标题(15-25字)", "angle": "切入角度+明确态度", "keywords": ["英文关键词"], "keywords_cn": ["中文关键词"], "content_type": "热点球评/转会资讯/排行榜/八卦趣事/战术解析", "score": 90, "controversy_level": "high/medium/low", "target_emotion": "愤怒/骄傲/怀旧/震惊/感动/好奇", "resonance_angle": "国足情结/老球迷身份认同/世界杯经典时刻/名帅名宿沉浮/无", "series_id": "guozu-chronicle/wc-classics/old-fan-night/无", "why_pick": "为什么选这个角度(20字)"}}]
+[{{"title": "标题(15-25字)", "angle": "切入角度+明确态度", "keywords": ["英文关键词"], "keywords_cn": ["中文关键词"], "content_type": "热点球评/数据对比/排行榜/转会资讯/八卦趣事/战术解析", "key_numbers": ["从上面素材里摘的、可直接写进标题的数字，如 近5轮1胜 / 579对96 / 第9位 / 7球；摘不到给空数组，绝不编"], "score": 90, "controversy_level": "high/medium/low", "target_emotion": "愤怒/骄傲/怀旧/震惊/感动/好奇", "resonance_angle": "国足情结/老球迷身份认同/世界杯经典时刻/名帅名宿沉浮/无", "series_id": "guozu-chronicle/wc-classics/old-fan-night/无", "why_pick": "为什么选这个角度(20字)"}}]
 只输出JSON。"""
 
     topic_selector_prompt = load_prompt_template("topic_selector.txt")
@@ -784,6 +807,20 @@ def select_topics(match_data, topic_history=None, preferred_types=None, season_w
     for i, t in enumerate(topics):
         print(f"   {i+1}. [{t.get('content_type', 'N/A')}] {t['title'][:50]}")
 
+    # 选题自报数字回素材核对（2026-12-09）：只有真出现过的数字才准进标题素材。
+    # 放在去重之后、素材充分性之前 —— 前一步会删题（不必为被删的题核数字），
+    # 后一步要按素材判够不够写（这时 key_numbers 已经干净）。
+    try:
+        _nk, _nd = _verify_topic_numbers(topics, match_data)
+        if _nk or _nd:
+            print(f"   🔢 选题数字核对：保留 {_nk} 个、丢弃 {_nd} 个"
+                  f"（未在素材中出现的一律不算）")
+    except Exception as e:
+        print(f"   ⚠️ 选题数字核对异常（清空数字，不影响选题）: {e}")
+        for _t in topics:
+            if isinstance(_t, dict):
+                _t["key_numbers"] = []
+
     # Check topic material sufficiency — reject topics that match_data can't support
     _n_mat = len(topics)
     topics = _check_topic_material_sufficiency(topics, match_data)
@@ -836,6 +873,93 @@ def select_topics(match_data, topic_history=None, preferred_types=None, season_w
     warn_series_continuity(topics)
 
     return topics
+
+
+_RE_DIGITS = re.compile(r"\d+")
+
+
+def _verify_topic_numbers(topics, match_data) -> tuple[int, int]:
+    """选题自报的 ``key_numbers`` 必须在素材里真实出现过，否则丢弃。
+
+    ## 为什么需要这道校验（2026-12-09）
+
+    数据对比类 12 篇标题锚点 0 命中，根因不是标题不会写，是**它手里没有数字**：
+    这类选题来自新闻而不是比赛，没有事实卡，`title_brief` 的 numbers 恒为空，
+    模型只能写「21年后再拿分」这种静态量。让 LLM 从素材里摘数字是唯一合法来源，
+    但它也会顺手从记忆里补一个 —— 「标题编造比正文编造更危险，因为不带上下文」。
+
+    所以摘完之后必须回到素材核对：数字串在素材文本里找不到，就当它没说过。
+
+    ## 判据
+
+    只看「数字串是否在素材里出现」，不做语义匹配（语义匹配会引入第二套口径）。
+    取该项里**最长的数字串**核对；整项都是单数字时要求每个都出现。
+    这是**必要条件而非充分条件** —— 它保证数字不是模型凭空想的，
+    至于这个数字用在该场比赛上对不对，由正文层的 fact_assert 兜。
+
+    Returns:
+        (保留条数, 丢弃条数)；素材读不到时全部丢弃并标 ``_numbers_unverified``
+        （未判定按「不可用」处理，绝不当作「都核对过了」）。
+    """
+    chunks: list[str] = []
+    for a in (match_data.get("news_articles") or []):
+        if isinstance(a, dict):
+            chunks.append(str(a.get("title") or ""))
+            chunks.append(str(a.get("summary") or "")[:200])
+    for f in (match_data.get("all_fixtures") or []):
+        if isinstance(f, dict):
+            chunks.append(f"{f.get('home_team', '')} {f.get('home_score', '')} "
+                          f"{f.get('away_score', '')} {f.get('away_team', '')}")
+            chunks.append(str(f.get("article_title") or ""))
+    for _lg, _ms in (match_data.get("fixtures_by_league") or {}).items():
+        for m in (_ms or []):
+            if isinstance(m, dict):
+                chunks.append(f"{m.get('home_team_zh') or m.get('home_team', '')} "
+                              f"{m.get('home_score', '')} {m.get('away_score', '')} "
+                              f"{m.get('away_team_zh') or m.get('away_team', '')}")
+    corpus = " ".join(chunks)
+    verified = bool(corpus.strip())
+
+    kept = dropped = 0
+    for t in topics or []:
+        if not isinstance(t, dict):
+            continue
+        raw = t.get("key_numbers")
+        if isinstance(raw, str):
+            raw = [raw]
+        if not isinstance(raw, list):
+            raw = []
+        good: list[str] = []
+        for n in raw:
+            # 脏输入先挡掉：LLM 偶尔把 dict/list/None 塞进来，非整数浮点
+            # （3.5）也不是「可写进标题的数字」——比分/轮次/排名都是整数。
+            if n is None or isinstance(n, (bool, dict, list, tuple)):
+                dropped += 1
+                continue
+            if isinstance(n, float) and not float(n).is_integer():
+                dropped += 1
+                continue
+            s = str(n).strip()
+            if not s:
+                continue
+            digs = _RE_DIGITS.findall(s)
+            if not digs:
+                dropped += 1                      # 一个数字都没有，不叫「可引用数字」
+                continue
+            if not verified:
+                dropped += 1
+                continue
+            longest = max(digs, key=len)
+            hit = all(d in corpus for d in digs) if len(longest) == 1 else longest in corpus
+            if hit:
+                good.append(s)
+                kept += 1
+            else:
+                dropped += 1
+        t["key_numbers"] = good
+        if not verified:
+            t["_numbers_unverified"] = True
+    return kept, dropped
 
 
 def _check_topic_material_sufficiency(topics, match_data):
@@ -6176,7 +6300,12 @@ def main():
         # Season weights only affect topic selection framing, not column identity
         column_names = [s["column_name"] for s in slots]
         print(f"足球自媒体内容自动化 - {date_str} (batch={batch_mode}, 栏目={', '.join(column_names)}, {batch_cfg['name']}·{batch_cfg['time']}, 单批上限={max_articles}篇 · {quota['detail']})\n")
-        target_types = None  # Column-driven, not type-driven
+        # 槽位驱动的类型需求（2026-12-09）：不再写 None。
+        # 原来这里是 `target_types = None  # Column-driven, not type-driven`，
+        # 而 select_topics 收下 preferred_types 后一次都没用过 —— 两侧都当它不存在，
+        # 于是 data 槽该要的数据型候选从来没人问 LLM 要（82 批里 53 批空）。
+        # 现在按本批槽位反推：main → 热点球评，data → 数据对比/排行榜。
+        target_types = batch_mix.required_types(article_count)
     else:
         # auto / 未配置批次：BATCH_CONFIG 里没有 "auto"，
         # 但下游「紧急球评」分支(batch_mode in ("auto","morning")) 会读 batch_cfg["name"]，
@@ -6185,7 +6314,7 @@ def main():
         max_articles = quota["max_articles"]
         batch_cfg = {"name": "自动", "time": "", "max_articles": max_articles}
         article_count = max_articles
-        target_types = None
+        target_types = batch_mix.required_types(article_count)
     start_time = time.time()
     # 选题漏斗台账（2026-11-04）：本批从这里开始记「候选在每一层还剩多少」。
     # 不是闸门，没有阈值、不阻断任何流程；它存在的唯一目的是让 S2（把四套配额

@@ -95,3 +95,57 @@ class TestRenderPathsSurvive:
 
     def test_candidates_with_fact_card(self):
         assert isinstance(tb.candidates(LLM_TOPIC, FACT_CARD), list)
+
+
+class TestProcessNumbers:
+    """过程型数字要单独成组（2026-12-09：数据对比 12 篇标题锚点 0 命中）。
+
+    病根不是标题不会写，而是模型看不出「近5轮1胜」与「50万欧」的差别 ——
+    前者是过程（能当锚点），后者只是静态量。旧版把两者混在「可引用数字」一行，
+    于是数据对比稿全走「专名+对照」，锚点覆盖率 0。
+
+    口径：判定只走 `title_features.extract`（锚点唯一来源），本模块不另写正则。
+    """
+
+    NEWS_TOPIC = {
+        "title": "亚足联3队外战丢15球，近5轮1胜",
+        "content_type": "数据对比",
+        "key_numbers": ["近5轮1胜", "连丢15球", "579对96", "50万欧", "第9位"],
+        "keywords_cn": ["亚足联", "外战"],
+    }
+
+    def test_process_keeps_only_anchor_kinds(self):
+        c = tb.collect(self.NEWS_TOPIC)
+        assert "近5轮1胜" in c["process"]
+        assert "连丢15球" in c["process"]
+
+    def test_static_numbers_stay_out_of_process(self):
+        c = tb.collect(self.NEWS_TOPIC)
+        for static in ("50万欧", "第9位", "579对96"):
+            assert static not in c["process"], f"{static} 不是过程，不该进锚点组"
+            assert static in c["numbers"], "仍要出现在可引用数字里（只是不当锚点）"
+
+    def test_brief_text_marks_process_group(self):
+        text = tb.brief_text(self.NEWS_TOPIC)
+        assert "过程型数字" in text
+        assert "近5轮1胜" in text.split("过程型数字")[1].split("\n")[0]
+
+    def test_no_process_says_do_not_invent(self):
+        """没有过程统计时必须明说「不要硬写」，空着不说模型会自己补一个第几分钟。"""
+        topic = {"title": "某球员转会", "content_type": "转会资讯",
+                 "key_numbers": ["5000万欧", "5年合同"]}
+        text = tb.brief_text(topic)
+        line = [l for l in text.splitlines() if "过程型数字" in l][0]
+        assert "不要硬写" in line
+
+    def test_key_numbers_reach_brief_even_without_fact_card(self):
+        """新闻类选题没有比赛事实卡，key_numbers 是它唯一的数字来源。"""
+        c = tb.collect({"title": "T", "content_type": "数据对比",
+                        "key_numbers": ["近5轮1胜"]})
+        assert "近5轮1胜" in c["numbers"]
+
+    def test_score_int_still_not_treated_as_numbers(self):
+        """回归：``score`` 是排序分时仍当缺失（不能因为新增 key_numbers 而松掉）。"""
+        c = tb.collect({"title": "T", "score": 90})
+        assert c["numbers"] == []
+        assert "数字" in c["missing"]

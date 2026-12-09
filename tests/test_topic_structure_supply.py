@@ -1,0 +1,144 @@
+"""槽位反推供给 + 选题数字核对（2026-12-09）。
+
+## 两处红灯的同一个病根
+
+`verify_batch_mix`（data 槽 53/82 批降级）与 `verify_title_anchor`（锚点 24.5%）
+看似两个指标，实测是同一件事：**数据对比型根本没有供给**。
+
+三层证据：
+1. 选题 prompt 的 `content_type` 枚举写的是「热点球评/转会资讯/排行榜/八卦趣事/战术解析」
+   —— **没有「数据对比」**，所以 data 槽永远只剩排行榜可选；
+2. `select_topics(preferred_types=...)` 收下参数后一次都没用过，调用点还写死 `None`
+   —— 两侧都当它不存在（同 `title_gate.check(cfg=)` 的老毛病：参数被接收就必须生效）；
+3. 数据对比来自新闻而非比赛，没有事实卡 → `title_brief.numbers` 恒空 →
+   标题只能写静态量 → 锚点 0 命中。
+
+## 本轮口径
+
+- 槽位需求由 `batch_mix.required_types` 单点派生，注入选题 prompt；
+- LLM 只能从素材里**摘**数字（`key_numbers`），摘完必须回素材核对，
+  找不到就当它没说过（**必要条件**，充分性由正文层 fact_assert 兜）；
+- 素材读不到时清空并标 `_numbers_unverified`（未判定 ≠ 通过）。
+"""
+
+import pytest
+
+import batch_mix
+import orchestrator as O
+import title_brief
+import title_gate
+
+
+class TestRequiredTypes:
+    """槽位需求必须与分配侧同源，不能两处各写一份类型表。"""
+
+    def test_two_articles_need_main_and_data(self):
+        groups = batch_mix.required_types(2)
+        assert len(groups) == 2
+        assert groups[0] == batch_mix.SLOT_TYPES["main"]
+        assert groups[1] == batch_mix.SLOT_TYPES["data"]
+
+    def test_data_slot_asks_for_数据对比(self):
+        """枚举里没有「数据对比」是 53/82 批降级的直接原因，这里锁死它必须被点名。"""
+        assert "数据对比" in batch_mix.required_types(2)[1]
+
+    def test_zero_articles_need_nothing(self):
+        assert batch_mix.required_types(0) == []
+
+    def test_groups_are_not_a_second_copy(self):
+        for n in (2, 3, 4):
+            for g in batch_mix.required_types(n):
+                assert g in batch_mix.SLOT_TYPES.values()
+
+
+class TestVerifyTopicNumbers:
+    """选题自报数字必须能在素材里找到，否则丢弃。"""
+
+    MATCH = {
+        "news_articles": [
+            {"title": "亚足联3队外战丢15球，近5轮1胜"},
+            {"title": "曼城579对96，裁决周日公布"},
+        ],
+        "all_fixtures": [],
+    }
+
+    def _one(self, numbers):
+        t = {"title": "T", "key_numbers": numbers}
+        O._verify_topic_numbers([t], self.MATCH)
+        return t["key_numbers"]
+
+    def test_keeps_numbers_that_appear_in_material(self):
+        kept = self._one(["近5轮1胜", "579对96"])
+        assert kept == ["近5轮1胜", "579对96"]
+
+    def test_drops_invented_number(self):
+        """没在素材里出现的数字一律不算 —— 这是标题编造的唯一入口。"""
+        assert self._one(["梅西8座金球"]) == []
+
+    def test_drops_item_without_any_digit(self):
+        assert self._one(["外战全败"]) == []
+
+    def test_string_form_accepted(self):
+        assert self._one("579对96") == ["579对96"]
+
+    def test_dirty_items_do_not_crash(self):
+        t = {"title": "T", "key_numbers": [None, "", 3.5, {"x": 1}, "近5轮1胜"]}
+        O._verify_topic_numbers([t], self.MATCH)
+        assert t["key_numbers"] == ["近5轮1胜"]
+
+    def test_missing_material_is_unverified_not_pass(self):
+        """素材读不到 → 清空并标记未判定，不能当作「都核对过了」。"""
+        t = {"title": "T", "key_numbers": ["近5轮1胜"]}
+        kept, dropped = O._verify_topic_numbers([t], {})
+        assert (kept, dropped) == (0, 1)
+        assert t["key_numbers"] == []
+        assert t.get("_numbers_unverified") is True
+
+    def test_non_dict_topic_skipped(self):
+        kept, dropped = O._verify_topic_numbers([None, "x", 3], self.MATCH)
+        assert (kept, dropped) == (0, 0)
+
+    def test_returns_counts(self):
+        assert O._verify_topic_numbers(
+            [{"key_numbers": ["近5轮1胜", "梅西8座金球"]}], self.MATCH) == (1, 1)
+
+
+class TestSupplyChainEndToEnd:
+    """A（槽位需求）与 B（过程型数字）必须能真的接上。
+
+    只测各自函数还不够：数据对比稿的锚点能不能出来，取决于
+    「选题给数字 → 核对 → brief 分组 → has_anchor → 允许重拟」这条链没断。
+    """
+
+    def test_verified_numbers_make_brief_anchored(self):
+        t = {"title": "亚足联3队外战丢15球", "content_type": "数据对比",
+             "key_numbers": ["近5轮1胜", "连丢15球", "50万欧"]}
+        O._verify_topic_numbers([t], TestVerifyTopicNumbers.MATCH)
+        assert t["key_numbers"], "素材里明明有，不该被清空"
+        brief = title_brief.brief_text(t)
+        assert title_gate.has_anchor(brief), "过程型数字进了 brief，锚点门就该打开"
+
+    def test_static_only_topic_stays_unanchored(self):
+        """只有静态数字时不制造锚点，repick_for_anchor 会如实跳过（不许编）。"""
+        t = {"title": "某球员转会", "content_type": "转会资讯",
+             "key_numbers": ["5000万欧", "5年合同"]}
+        O._verify_topic_numbers([t], {"news_articles": [{"title": "某球员签下5年合同"}]})
+        brief = title_brief.brief_text(t)
+        assert not title_gate.has_anchor(brief)
+        assert not O._anchor_material(t)
+
+
+class TestPromptEnumeration:
+    """content_type 枚举必须含「数据对比」，否则 data 槽无候选。"""
+
+    def test_selector_prompt_lists_数据对比(self):
+        import inspect
+        src = inspect.getsource(O.select_topics)
+        assert "数据对比" in src
+
+    def test_preferred_types_is_actually_used(self):
+        """参数被接收就必须生效：函数体里要出现它的名字（不能只躺在签名里）。"""
+        import inspect
+        src = inspect.getsource(O.select_topics)
+        body = src.split(")", 1)[1]
+        assert "preferred_types" in body, "preferred_types 只声明未使用（11-09 同类事故）"

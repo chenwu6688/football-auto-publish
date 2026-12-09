@@ -86,6 +86,22 @@ def plan_slots(count: int) -> tuple[str, ...]:
     return tuple(out)
 
 
+def required_types(count: int) -> list[tuple[str, ...]]:
+    """本批各槽位可接受的类型组，供**选题侧反推候选结构**。
+
+    2026-12-09 实测：82 批里 53 批 ``data`` 槽降级，根因不在分配逻辑，而在供给——
+    ``select_topics`` 的 prompt 里 ``content_type`` 枚举写的是
+    「热点球评/转会资讯/排行榜/八卦趣事/战术解析」，**压根没有「数据对比」这一项**，
+    而且 ``preferred_types`` 参数被接收后一次都没用过（同 `title_gate.check(cfg=)` 的老毛病）。
+
+    这个函数只回答「本批需要哪几型」，不判断有没有：
+    选题侧据此要求「每个槽位至少 1 条候选」，素材确实没有时**如实少给**，不许编。
+
+    返回按槽位顺序的类型组，例：2 篇 → ``[("热点球评","紧急球评"), ("数据对比","排行榜")]``
+    """
+    return [SLOT_TYPES[s] for s in plan_slots(count)]
+
+
 def assign(topics, count: int, *, day_counts: dict | None = None) -> tuple[list[dict], dict]:
     """按结构重排选题，返回 (选中的 topics, 报告)。
 
@@ -211,6 +227,15 @@ def selftest() -> list[tuple[str, bool]]:
     # 3 篇 = main + data + main
     cases.append(("3 篇槽位 main/data/main", plan_slots(3) == ("main", "data", "main")))
     cases.append(("空候选不抛", assign([], 2)[0] == []))
+
+    # ---- 槽位反推类型需求（2026-12-09：data 槽 53/82 批降级）----
+    rt2 = required_types(2)
+    cases.append(("2 篇反推 2 组类型", len(rt2) == 2))
+    cases.append(("第 2 组必须是数据型", rt2[1] == SLOT_TYPES["data"]))
+    cases.append(("反推的类型组与 SLOT_TYPES 同源（不另写一份）",
+                  all(g in SLOT_TYPES.values() for g in rt2)))
+    cases.append(("数据对比在反推需求里", "数据对比" in rt2[1]))
+    cases.append(("0 篇反推为空", required_types(0) == []))
 
     # ---- 槽位内按目标缺口选型（2026-11-04 修「规则与阈值相斥」）----
     # 两种数据型都充足时，一天 3 个 data 槽不能全给数据对比（否则排行榜目标不可达）

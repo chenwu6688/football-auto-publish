@@ -33,6 +33,7 @@ import argparse
 import re
 
 import title_elements
+import title_features
 
 # 兜底标题模板：只用 {home}/{away}/{cmp}/{hn}/{an} 这类已核实的字段
 _TEMPLATES = (
@@ -95,6 +96,18 @@ def collect(topic: dict, facts: dict | None = None) -> dict:
 
     numbers: list[str] = []
     contrasts: list[str] = []
+
+    # 选题自报、并经素材核对过的数字（2026-12-09）。新闻类选题（数据对比/转会）
+    # 没有比赛事实卡，这是它们唯一的合法数字来源 —— 校验在
+    # `orchestrator._verify_topic_numbers`（数字必须真在素材文本里出现），
+    # 到这里不再二次判断，只负责搬运。
+    _kn = facts.get("key_numbers")
+    if isinstance(_kn, str):
+        _kn = [_kn]
+    for _n in (_kn or []):
+        _s = str(_n or "").strip()
+        if _s:
+            numbers.append(_s)
 
     # 比分（战报/结果稿）
     sc = _as_dict(facts.get("score"))
@@ -170,8 +183,23 @@ def collect(topic: dict, facts: dict | None = None) -> dict:
                 out.append(x)
         return out
 
+    # 过程型数字（2026-12-09）：同一批数字里，「近5轮1胜」「连丢3球」「领先8分」
+    # 这类是**过程**，能当锚点；「50万欧」「58场」「第9位对第3位」只是静态量。
+    # 旧版把两者混在一行，模型看不出差别，数据对比稿于是 12 篇 0 锚点。
+    # 判定只走 `title_features.extract`（锚点口径唯一来源），不另写正则。
+    process = [n for n in numbers if _has_anchor(n)]
+
     return {"numbers": _dedup(numbers), "proper": _dedup(proper),
-            "contrasts": _dedup(contrasts), "missing": missing}
+            "contrasts": _dedup(contrasts), "process": _dedup(process),
+            "missing": missing}
+
+
+def _has_anchor(text: str) -> bool:
+    """这段文本本身是否含过程锚点。异常按「无」处理（不因探测失败改变口径）。"""
+    try:
+        return bool(title_features.extract(str(text or "")).has_anchor)
+    except Exception:
+        return False
 
 
 def brief_text(topic: dict, facts: dict | None = None, *, limit: int = 6) -> str:
@@ -180,6 +208,11 @@ def brief_text(topic: dict, facts: dict | None = None, *, limit: int = 6) -> str
     lines = ["## 标题素材（只能从这里挑，不得新编）"]
     lines.append("- 可引用数字：" + ("、".join(c["numbers"][:limit]) or "（事实卡里没有可用数字，"
                                 "本条只能走「专名+对比」路径，禁止自己造数）"))
+    # 单独一行「过程型数字」：这些能当锚点，模型才知道该优先用哪个。
+    # 没有就明说「不要硬写」——空着不说，模型会以为漏给了、自己补一个「第几分钟」。
+    lines.append("- 过程型数字（**优先用这组当锚点**）："
+                 + ("、".join(c["process"][:limit]) or
+                    "（素材里没有过程统计，不要硬写第几分钟/连败几场，走专名+对照）"))
     lines.append("- 可检索专名：" + ("、".join(c["proper"][:limit]) or "（无）"))
     lines.append("- 可写对照：" + ("、".join(c["contrasts"][:limit]) or "（无明确对照，可用「A vs B」明示对比）"))
     lines.append("- 组句顺序：**先选定 1 个数字 + 1 个专名（有对照就再加 1 个对照），"
