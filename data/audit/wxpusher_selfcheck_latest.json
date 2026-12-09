@@ -1,15 +1,15 @@
 {
-  "checked_at_bj": "2026-12-09 10:48:24",
-  "epoch": 1796784504,
+  "checked_at_bj": "2026-12-09 11:09:55",
+  "epoch": 1796785795,
   "token_configured": true,
   "uid_configured": true,
   "token_masked": "AT_*** (len=35)",
-  "uid_masked": "UID*** (len=32)",
+  "uid_masked": "AT_*** (len=35)",
   "api_url": "https://wxpusher.zjiecode.com/api/send/message",
   "http_status": 200,
-  "code": 1001,
-  "msg": "appToken不正确",
-  "result": "credential_invalid",
-  "detail": "appToken 不正确，请到 WxPusher 后台核对/重建应用（重试无效）",
+  "code": 1000,
+  "msg": "处理成功",
+  "result": "accepted",
+  "detail": "已受理（code=1000，送达仍需手机确认）",
   "attempts": 1
 }
