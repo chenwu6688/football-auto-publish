@@ -761,6 +761,14 @@ jobs:
           python3 scripts/mark_batch_completed.py --date "$TODAY" --batch "$BATCH" \
             || echo "::warning::标记批次完成失败（稿子已发布，仅状态回写未成功，下次运行会补齐）"
 
+          # 成稿侧字段必须在 metadata 合并之后再算（2026-12-09）。
+          # 台账的 counts.drafts 是 publish 那一刻取的瞬时值，而 merge_metadata 在
+          # 这一步之后才把各批 articles 合并进当天 metadata —— 于是 drafts 永远停在
+          # 最后一批（12-03 记 1 篇、实际 5 篇），lost_upstream 变负，
+          # 验收 I2「成稿 ≥ 台账记录」连续判红。records 不动，只重算派生量。
+          python3 scripts/reconcile_ledger_drafts.py --date "$TODAY" \
+            || echo "::warning::台账成稿侧重算失败（成稿数会停在最后一批瞬时值，验收 I2 会误报）"
+
           git add -f "output/${TODAY}/metadata.json" || true
           # 发布结果台账（2026-11-01）：成稿数 ≠ 发布数，不落库就永远是黑箱。
           # 10 月成稿 242 / 实际发布 93，这个 62% 的漏斗一个月都没人发现。

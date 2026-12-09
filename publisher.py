@@ -1458,6 +1458,66 @@ def write_publish_ledger(date_str: str, records: list[dict], *, batch_filter: st
     return p
 
 
+def reconcile_day_drafts(date_str: str) -> dict:
+    """metadata 跨批合并之后，重算日级台账的**成稿侧**字段。
+
+    2026-12-09 事故：成稿侧快照（``counts.drafts``）是在 publish 那一刻取的，
+    而 metadata 的跨批合并发生在之后的「回写」步骤（batch.yml 的
+    ``merge_metadata.py``）。于是日级台账里的 drafts 永远停在**最后一批的瞬时值**：
+    12-03 记 1 篇、实际 5 篇，12-04 记 2 篇、实际 6 篇……
+    ``lost_upstream = drafts - total`` 因此变成 -4 这种荒谬负数，
+    验收 I2「成稿 ≥ 台账记录」连续 5 天判红。
+
+    修法不是放宽判据，而是在 metadata 合并完成后按同一天口径重算：
+    ``records`` 一条不动（那是发布事实），只重算 drafts / dropped_compliance /
+    lost_upstream / identity 这几个**派生量**。
+
+    **不能在这里调 ``_merge_day``**：日级台账的 records 已带 batch 标签，再并一次
+    会按 ``batch_filter`` 这个聚合串重新打标，去重键对不上 → 记录翻倍
+    （12-09 实测 4 条变 8 条）。派生量单独重算才是幂等的。
+
+    Returns:
+        dict：``{"ok": bool, "changed": bool, "drafts_before": int|None,
+               "drafts_after": int|None, ...}``；台账不存在时 ``ok=False`` 并带 reason。
+    """
+    p = AUDIT_DIR / f"publish_ledger_{date_str}.json"
+    if not p.exists():
+        return {"ok": False, "reason": f"无日级台账（{p.name}）"}
+    try:
+        current = json.loads(p.read_text(encoding="utf-8"))
+    except Exception as e:
+        return {"ok": False, "reason": f"台账解析失败: {e.__class__.__name__}: {e}"}
+
+    records = current.get("records") or []
+    counts = dict(current.get("counts") or {})
+    before = counts.get("drafts")
+    snap = ledger_funnel.draft_snapshot(date_str, OUTPUT_BASE)
+    counts["drafts"] = snap.get("drafts")
+    counts["dropped_compliance"] = snap.get("dropped_compliance")
+    counts["published_with_title_gate_issue"] = snap.get("title_gate_blocked_published")
+    ident = ledger_funnel.identity(counts, len(records), snap.get("drafts"))
+    counts["lost_upstream"] = ident["lost_upstream"]
+    after = counts["drafts"]
+
+    if before == after and (current.get("counts") or {}).get("lost_upstream") == counts["lost_upstream"]:
+        return {"ok": True, "changed": False, "drafts_before": before, "drafts_after": after}
+
+    current["counts"] = counts
+    current["identity"] = dict(ident, scope="day_cumulative",
+                               available=bool(snap.get("available")),
+                               reason=snap.get("reason") or "")
+    # 留痕：谁、什么时候把这个派生量改过，以及改前是多少。
+    # 台账是证据，派生字段被重算必须写清楚，不能悄悄覆盖。
+    current["drafts_reconciled_at"] = time.strftime("%Y-%m-%d %H:%M:%S")
+    current["drafts_before_reconcile"] = before
+    current["note"] = (current.get("note") or "") + (
+        " 成稿侧字段于 drafts_reconciled_at 按合并后的当天 metadata 重算"
+        "（此前停在最后一批的瞬时值，会让 lost_upstream 变负）。")
+    p.write_text(json.dumps(current, ensure_ascii=False, indent=2), encoding="utf-8")
+    return {"ok": True, "changed": True, "drafts_before": before, "drafts_after": after,
+            "total": counts.get("total"), "lost_upstream": counts["lost_upstream"]}
+
+
 def publish_all(date_str, draft_mode=False, headless=False, batch_filter=None):
     """Main publish flow.
 

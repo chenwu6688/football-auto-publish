@@ -166,5 +166,120 @@ class TestPublishLedger(unittest.TestCase):
         self.assertEqual(d["counts"]["total"], 0)
 
 
+
+class TestReconcileDayDrafts(unittest.TestCase):
+    """成稿侧字段必须在 metadata 跨批合并之后重算（2026-12-09）。
+
+    事故：publish 时刻取的 drafts 是最后一批的瞬时值（12-03 记 1 篇、实际 5 篇），
+    lost_upstream 变成 -4，验收 I2「成稿 ≥ 台账记录」连续 5 天误红。
+    """
+
+    DATE = "2026-12-03"
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self._orig_audit = publisher.AUDIT_DIR
+        self._orig_out = publisher.OUTPUT_BASE
+        publisher.AUDIT_DIR = self.tmp / "audit"
+        publisher.OUTPUT_BASE = self.tmp / "output"
+        publisher.AUDIT_DIR.mkdir(parents=True, exist_ok=True)
+        self.ledger = publisher.AUDIT_DIR / f"publish_ledger_{self.DATE}.json"
+
+    def tearDown(self):
+        publisher.AUDIT_DIR = self._orig_audit
+        publisher.OUTPUT_BASE = self._orig_out
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def _write_ledger(self, drafts=1, n_records=5):
+        self.ledger.write_text(json.dumps({
+            "version": 2, "date": self.DATE,
+            "generated_at": "2026-12-03 18:04:50",
+            "batch_filter": "evening+morning+noon",
+            "counts": {"total": n_records, "published": n_records, "failed": 0,
+                       "skipped_prediction": 0, "skipped_already_published": 0,
+                       "published_without_id": 0, "published_without_cover": 0,
+                       "drafts": drafts, "dropped_compliance": 1,
+                       "lost_upstream": (drafts - n_records) if drafts is not None else None,
+                       "published_with_title_gate_issue": 0},
+            "records": [{"status": "published", "title": f"稿{i}", "batch": "noon"}
+                        for i in range(n_records)],
+            "note": "成稿数 ≠ 发布数。",
+        }, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    def _write_meta(self, n_articles=5):
+        d = publisher.OUTPUT_BASE / self.DATE
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "metadata.json").write_text(json.dumps({
+            "articles": [{"title": f"稿{i}"} for i in range(n_articles)],
+            "compliance_dropped": [],
+        }, ensure_ascii=False), encoding="utf-8")
+
+    def test_recomputes_drafts_after_metadata_merge(self):
+        self._write_ledger(drafts=1)
+        self._write_meta(5)
+        rep = publisher.reconcile_day_drafts(self.DATE)
+        self.assertTrue(rep["ok"])
+        self.assertTrue(rep["changed"])
+        self.assertEqual(rep["drafts_before"], 1)
+        self.assertEqual(rep["drafts_after"], 5)
+        d = json.loads(self.ledger.read_text(encoding="utf-8"))
+        self.assertEqual(d["counts"]["drafts"], 5)
+        self.assertEqual(d["counts"]["lost_upstream"], 0)
+        self.assertEqual(len(d["records"]), 5, "records 是发布事实，一条都不许动")
+
+    def test_records_untouched_and_titles_preserved(self):
+        self._write_ledger(drafts=1, n_records=3)
+        before = [r["title"] for r in json.loads(self.ledger.read_text(encoding="utf-8"))["records"]]
+        self._write_meta(3)
+        publisher.reconcile_day_drafts(self.DATE)
+        after = [r["title"] for r in json.loads(self.ledger.read_text(encoding="utf-8"))["records"]]
+        self.assertEqual(before, after)
+
+    def test_does_not_duplicate_records(self):
+        """回归：日级 records 已带 batch 标签，重算若走 _merge_day 会把记录翻倍。
+
+        12-09 实测：直接重跑 _merge_day 让 4 条变 8 条（去重键按聚合串重新打标）。
+        重算只能动派生量，records 与 total 必须原样。
+        """
+        self._write_ledger(drafts=1, n_records=5)
+        self._write_meta(5)
+        publisher.reconcile_day_drafts(self.DATE)
+        d = json.loads(self.ledger.read_text(encoding="utf-8"))
+        self.assertEqual(len(d["records"]), 5, "记录数必须不变")
+        self.assertEqual(d["counts"]["total"], 5, "total 必须等于记录数（恒等式）")
+
+    def test_leaves_audit_trail(self):
+        """派生字段被重算必须留痕：改前值、时间、原因都要能查。"""
+        self._write_ledger(drafts=1)
+        self._write_meta(5)
+        publisher.reconcile_day_drafts(self.DATE)
+        d = json.loads(self.ledger.read_text(encoding="utf-8"))
+        self.assertEqual(d["drafts_before_reconcile"], 1)
+        self.assertTrue(d.get("drafts_reconciled_at"))
+        self.assertIn("重算", d.get("note") or "")
+
+    def test_idempotent_second_call_is_noop(self):
+        self._write_ledger(drafts=1)
+        self._write_meta(5)
+        publisher.reconcile_day_drafts(self.DATE)
+        rep2 = publisher.reconcile_day_drafts(self.DATE)
+        self.assertTrue(rep2["ok"])
+        self.assertFalse(rep2["changed"], "重算两次结果必须一致，不能反复改写")
+
+    def test_missing_ledger_is_not_a_silent_pass(self):
+        self._write_meta(5)
+        rep = publisher.reconcile_day_drafts(self.DATE)
+        self.assertFalse(rep["ok"])
+        self.assertIn("无日级台账", rep.get("reason", ""))
+
+    def test_missing_metadata_keeps_drafts_unknown_not_zero(self):
+        """metadata 读不到时 drafts 必须是 None（未判定），不能写成 0 冒充「没成稿」。"""
+        self._write_ledger(drafts=None, n_records=5)
+        rep = publisher.reconcile_day_drafts(self.DATE)
+        d = json.loads(self.ledger.read_text(encoding="utf-8"))
+        self.assertIsNone(d["counts"]["drafts"])
+        self.assertIsNone(rep.get("drafts_after"))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
