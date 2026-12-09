@@ -1,0 +1,139 @@
+[
+ {
+  "group": "2026-12-09",
+  "articles": 2,
+  "required_types": [
+   [
+    "热点球评",
+    "紧急球评"
+   ],
+   [
+    "数据对比",
+    "排行榜"
+   ]
+  ],
+  "material_count": 15,
+  "topics_returned": 2,
+  "type_dist": {
+   "热点球评": 1,
+   "数据对比": 1
+  },
+  "data_candidates": 1,
+  "number_check": [
+   {
+    "kept": 3,
+    "dropped": 0
+   }
+  ],
+  "assign_report": {
+   "slots": [
+    "main",
+    "data"
+   ],
+   "picked": [
+    {
+     "slot": "main",
+     "type": "热点球评",
+     "title": "20场4红102黄，梅莱尔执法PSV对马竞"
+    },
+    {
+     "slot": "data",
+     "type": "数据对比",
+     "title": "4红对5红，奥利弗和梅莱尔谁更狠"
+    }
+   ],
+   "degraded": [],
+   "skipped": [],
+   "day_counts": {},
+   "selected": 2,
+   "requested": 2
+  },
+  "chosen": [
+   {
+    "title": "20场4红102黄，梅莱尔执法PSV对马竞",
+    "content_type": "热点球评",
+    "key_numbers": [
+     "20场4红102黄4点"
+    ],
+    "numbers": [
+     "20场4红102黄4点"
+    ],
+    "process": [],
+    "title_anchor_kinds": [],
+    "title_has_anchor": false
+   },
+   {
+    "title": "4红对5红，奥利弗和梅莱尔谁更狠",
+    "content_type": "数据对比",
+    "key_numbers": [
+     "近20场5红64黄4点",
+     "近20场4红102黄4点"
+    ],
+    "numbers": [
+     "近20场5红64黄4点",
+     "近20场4红102黄4点"
+    ],
+    "process": [],
+    "title_anchor_kinds": [],
+    "title_has_anchor": false
+   }
+  ]
+ },
+ {
+  "group": "2026-12-09 (无数字素材)",
+  "articles": 2,
+  "required_types": [
+   [
+    "热点球评",
+    "紧急球评"
+   ],
+   [
+    "数据对比",
+    "排行榜"
+   ]
+  ],
+  "material_count": 11,
+  "topics_returned": 1,
+  "type_dist": {
+   "热点球评": 1
+  },
+  "data_candidates": 0,
+  "number_check": [
+   {
+    "kept": 0,
+    "dropped": 0
+   }
+  ],
+  "assign_report": {
+   "slots": [
+    "main",
+    "data"
+   ],
+   "picked": [
+    {
+     "slot": "main",
+     "type": "热点球评",
+     "title": "没想到范博梅尔复出后更强，马竞这回真得盯紧他"
+    }
+   ],
+   "degraded": [
+    "data 槽无可用候选（不凑数，本批少写 1 篇）"
+   ],
+   "skipped": [],
+   "day_counts": {},
+   "selected": 1,
+   "requested": 2
+  },
+  "chosen": [
+   {
+    "title": "没想到范博梅尔复出后更强，马竞这回真得盯紧他",
+    "content_type": "热点球评",
+    "key_numbers": [],
+    "numbers": [],
+    "process": [],
+    "title_anchor_kinds": [],
+    "title_has_anchor": false
+   }
+  ]
+ }
+]

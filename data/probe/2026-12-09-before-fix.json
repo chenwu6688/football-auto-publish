@@ -1,0 +1,117 @@
+[
+ {
+  "group": "real:2026-12-09",
+  "articles": 2,
+  "required_types": [
+   [
+    "热点球评",
+    "紧急球评"
+   ],
+   [
+    "数据对比",
+    "排行榜"
+   ]
+  ],
+  "material_count": 15,
+  "topics_returned": 2,
+  "type_dist": {
+   "热点球评": 2
+  },
+  "data_candidates": 0,
+  "number_check": [
+   {
+    "kept": 2,
+    "dropped": 0
+   }
+  ],
+  "assign_report": {
+   "slots": [
+    "main",
+    "data"
+   ],
+   "picked": [
+    {
+     "slot": "main",
+     "type": "热点球评",
+     "title": "没想到奥利弗20场4点，国米多特这关不好过"
+    },
+    {
+     "slot": "data",
+     "type": "热点球评",
+     "title": "没想到范博梅尔伤愈更强，马竞这次真得盯紧他"
+    }
+   ],
+   "degraded": [
+    "data 槽用次优类型补位"
+   ],
+   "skipped": [],
+   "day_counts": {},
+   "selected": 2,
+   "requested": 2
+  },
+  "chosen": [
+   {
+    "title": "没想到奥利弗20场4点，国米多特这关不好过",
+    "content_type": "热点球评",
+    "key_numbers": [
+     "近20场5红64黄4点"
+    ],
+    "numbers": [
+     "近20场5红64黄4点"
+    ],
+    "process": [],
+    "title_anchor_kinds": [],
+    "title_has_anchor": false
+   },
+   {
+    "title": "没想到范博梅尔伤愈更强，马竞这次真得盯紧他",
+    "content_type": "热点球评",
+    "key_numbers": [],
+    "numbers": [],
+    "process": [],
+    "title_anchor_kinds": [],
+    "title_has_anchor": false
+   }
+  ]
+ },
+ {
+  "group": "real:2026-12-09 (无数字素材)",
+  "articles": 2,
+  "required_types": [
+   [
+    "热点球评",
+    "紧急球评"
+   ],
+   [
+    "数据对比",
+    "排行榜"
+   ]
+  ],
+  "material_count": 11,
+  "topics_returned": 0,
+  "type_dist": {},
+  "data_candidates": 0,
+  "number_check": [
+   {
+    "kept": 0,
+    "dropped": 0
+   }
+  ],
+  "assign_report": {
+   "slots": [
+    "main",
+    "data"
+   ],
+   "picked": [],
+   "degraded": [
+    "main 槽无可用候选（不凑数，本批少写 1 篇）",
+    "data 槽无可用候选（不凑数，本批少写 1 篇）"
+   ],
+   "skipped": [],
+   "day_counts": {},
+   "selected": 0,
+   "requested": 2
+  },
+  "chosen": []
+ }
+]

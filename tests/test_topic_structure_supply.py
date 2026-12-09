@@ -142,3 +142,56 @@ class TestPromptEnumeration:
         src = inspect.getsource(O.select_topics)
         body = src.split(")", 1)[1]
         assert "preferred_types" in body, "preferred_types 只声明未使用（11-09 同类事故）"
+
+
+class TestMaterialSufficiencyKeepsVerifiedDataTopic:
+    """素材充分性层不许把「已被核对过数字的赛前数据对比」当素材不足丢掉。
+
+    2026-12-09 真机试跑抓出来的误杀：新闻源给出唯一一条数据对比候选
+    「没想到梅莱尔20场4红，马竞客战PSV要过心理关」，
+    在 `_check_topic_material_sufficiency` 被丢弃，理由是
+    「正文要素要比赛细节，素材中无对应的已结束比赛数据」。
+
+    为什么这是误杀：判据里 `match_detail_kw` 含「红牌/黄牌/点球」，这三个词在
+    **裁判数据**（近20场4红102黄4点）里天天出现，与「要进球者名单/控球率」
+    不是一回事；而 `has_finished_team` 只认已完赛球队——**赛前**数据对比天然不满足。
+    于是 data 槽永远拿不到候选，选题侧改了也白改。
+    """
+
+    MATCH = {
+        "news_articles": [
+            {"title": "PSV埃因霍温vs马德里竞技裁判哈利勒-梅莱尔数据：近20场4红102黄4点"},
+        ],
+        "all_fixtures": [],      # 赛前：今天没有已完赛比赛
+        "fixtures_by_league": {},
+    }
+
+    def _topic(self, numbers, **kw):
+        t = {"title": "没想到梅莱尔20场4红，马竞客战PSV要过心理关",
+             "angle": "裁判出牌率高，红牌风险",
+             "content_type": "数据对比",
+             "key_numbers": numbers}
+        t.update(kw)
+        return t
+
+    def test_verified_numbers_survive(self):
+        t = self._topic(["近20场4红102黄4点"])
+        O._verify_topic_numbers([t], self.MATCH)
+        assert t["key_numbers"], "数字在素材里出现过，不该被清"
+        out = O._check_topic_material_sufficiency([t], self.MATCH)
+        assert out == [t], "已核对数字的赛前数据对比被误判为素材不足"
+
+    def test_without_numbers_still_dropped(self):
+        """不放松：没有可核对数字、又要比赛细节的稿，照旧丢。"""
+        t = self._topic([])
+        assert O._check_topic_material_sufficiency([t], self.MATCH) == []
+
+    def test_unverified_material_does_not_exempt(self):
+        """素材读不到（_numbers_unverified）不算证据 —— 未判定 ≠ 通过。"""
+        t = self._topic(["近20场4红102黄4点"], _numbers_unverified=True)
+        assert O._check_topic_material_sufficiency([t], self.MATCH) == []
+
+    def test_transfer_topic_still_passes_without_numbers(self):
+        """原有的非比赛豁免不能被这条改动挤掉。"""
+        t = {"title": "某球员转会", "angle": "转会传闻", "content_type": "转会资讯"}
+        assert O._check_topic_material_sufficiency([t], self.MATCH) == [t]

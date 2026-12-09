@@ -1,0 +1,86 @@
+[
+ {
+  "group": "real:2026-12-08",
+  "articles": 2,
+  "required_types": [
+   [
+    "热点球评",
+    "紧急球评"
+   ],
+   [
+    "数据对比",
+    "排行榜"
+   ]
+  ],
+  "material_count": 15,
+  "topics_returned": 3,
+  "type_dist": {
+   "八卦趣事": 1,
+   "热点球评": 1,
+   "数据对比": 1
+  },
+  "data_candidates": 1,
+  "number_check": [
+   {
+    "kept": 2,
+    "dropped": 0
+   }
+  ],
+  "assign_report": {
+   "slots": [
+    "main",
+    "data"
+   ],
+   "picked": [
+    {
+     "slot": "main",
+     "type": "热点球评",
+     "title": "没想到奥利弗又执法国米，20场5红64黄4点"
+    },
+    {
+     "slot": "data",
+     "type": "数据对比",
+     "title": "梅莱尔近20场4红102黄，马竞这关不好过"
+    }
+   ],
+   "degraded": [],
+   "skipped": [
+    {
+     "type": "八卦趣事",
+     "title": "没想到佩莱格里尼放下建筑公司，去贝蒂斯当主帅"
+    }
+   ],
+   "day_counts": {},
+   "selected": 2,
+   "requested": 2
+  },
+  "chosen": [
+   {
+    "title": "没想到奥利弗又执法国米，20场5红64黄4点",
+    "content_type": "热点球评",
+    "key_numbers": [
+     "近20场5红64黄4点"
+    ],
+    "numbers": [
+     "近20场5红64黄4点"
+    ],
+    "process": [],
+    "title_anchor_kinds": [],
+    "title_has_anchor": false
+   },
+   {
+    "title": "梅莱尔近20场4红102黄，马竞这关不好过",
+    "content_type": "数据对比",
+    "key_numbers": [
+     "近20场4红102黄4点"
+    ],
+    "numbers": [
+     "近20场4红102黄4点"
+    ],
+    "process": [],
+    "title_anchor_kinds": [],
+    "title_has_anchor": false
+   }
+  ]
+ }
+]

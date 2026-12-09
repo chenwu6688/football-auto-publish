@@ -705,6 +705,9 @@ def select_topics(match_data, topic_history=None, preferred_types=None, season_w
 - **优先选含过程统计的素材**：近 N 轮战绩、连丢/连进几球、积分分差、替补贡献——
   这类才能写出读者还不知道的过程；纯静态对比（身价、年龄、历史总榜）也能写，
   但标题只能走对照，不许硬塞「第几分钟」「连败几场」。
+- **槽位之间互相独立**：某一型素材不足时，只少给这一型，其他槽位照常给满。
+  绝不允许因为一个槽位凑不齐就整批不给候选（12-09 实测：素材里抽掉带数字的标题后，
+  模型直接返回 0 条，连带把能写的热点球评也一起放弃了）。
 - 素材里确实没有可对比数字时，**如实不选这一型**，宁可少一条候选，**不许编数字**。
 """
 
@@ -1032,7 +1035,25 @@ def _check_topic_material_sufficiency(topics, match_data):
         needs_match_facts = any(kw in text for kw in match_detail_kw)
         ct = t.get("content_type", "")
 
-        if has_finished_team:
+        # 已核对数字的选题 = 素材充足（2026-12-09 真机试跑抓出来的一处误杀）。
+        #
+        # 真实素材（12-09 新闻源）跑出来的唯一一条数据对比候选
+        # 「没想到梅莱尔20场4红，马竞客战PSV要过心理关」就是死在这一层的，理由是
+        # 「正文要素要比赛细节，素材中无对应的已结束比赛数据」——它命中的是
+        # match_detail_kw 里的「红牌/黄牌/点球」，可这三个词在**裁判数据**
+        # （近20场4红102黄4点）里天天出现，与「要进球者名单/控球率」根本不是一回事；
+        # 而 has_finished_team 只认已完赛球队，**赛前数据对比天然永远不满足**。
+        # 结果：「数据对比」刚在选题阶段被点名要出来，转头就在这一层被砍，
+        # data 槽照样降级 —— 供给改了，闸门没改，等于没改。
+        #
+        # 判据补一条前置豁免：key_numbers 非空即放行。这不是放宽，而是换更硬的证据：
+        # 这些数字刚被 `_verify_topic_numbers` 逐串核对过「真在素材文本里出现过」，
+        # 比「文本里提到了某支已完赛球队」更能证明素材撑得住这篇稿；
+        # 正文层的 fact_assert 仍然兜底。素材读不到时 key_numbers 已被清空
+        # （_numbers_unverified 只留标记），自然不豁免 —— 未判定不许当通过。
+        _verified_numbers = bool(t.get("key_numbers")) and not t.get("_numbers_unverified")
+
+        if has_finished_team or _verified_numbers:
             filtered.append(t)
         elif needs_match_facts and ct not in non_match_types:
             dropped.append(t)

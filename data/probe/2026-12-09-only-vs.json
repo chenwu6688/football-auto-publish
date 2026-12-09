@@ -1,0 +1,196 @@
+[
+ {
+  "group": "2026-12-09",
+  "articles": 2,
+  "required_types": [
+   [
+    "热点球评",
+    "紧急球评"
+   ],
+   [
+    "数据对比",
+    "排行榜"
+   ]
+  ],
+  "material_count": 15,
+  "topics_returned": 5,
+  "type_dist": {
+   "八卦趣事": 2,
+   "转会资讯": 1,
+   "热点球评": 1,
+   "数据对比": 1
+  },
+  "data_candidates": 1,
+  "number_check": [
+   {
+    "kept": 6,
+    "dropped": 0
+   }
+  ],
+  "assign_report": {
+   "slots": [
+    "main",
+    "data"
+   ],
+   "picked": [
+    {
+     "slot": "main",
+     "type": "热点球评",
+     "title": "没想到奥利弗20场4红，国米遇硬哨"
+    },
+    {
+     "slot": "data",
+     "type": "数据对比",
+     "title": "梅莱尔20场102黄，马竞这关不好过"
+    }
+   ],
+   "degraded": [],
+   "skipped": [
+    {
+     "type": "八卦趣事",
+     "title": "没想到佩莱格里尼放下建筑公司去执教"
+    },
+    {
+     "type": "转会资讯",
+     "title": "没想到戴维森要回武汉三镇，中超人情味还在"
+    },
+    {
+     "type": "八卦趣事",
+     "title": "奥维耶多该看泥地照？这话真扎心"
+    }
+   ],
+   "day_counts": {},
+   "selected": 2,
+   "requested": 2
+  },
+  "chosen": [
+   {
+    "title": "没想到奥利弗20场4红，国米遇硬哨",
+    "content_type": "热点球评",
+    "key_numbers": [
+     "近20场4红",
+     "64黄",
+     "4点"
+    ],
+    "numbers": [
+     "近20场4红",
+     "64黄",
+     "4点"
+    ],
+    "process": [],
+    "title_anchor_kinds": [],
+    "title_has_anchor": false
+   },
+   {
+    "title": "梅莱尔20场102黄，马竞这关不好过",
+    "content_type": "数据对比",
+    "key_numbers": [
+     "近20场4红",
+     "102黄",
+     "4点"
+    ],
+    "numbers": [
+     "近20场4红",
+     "102黄",
+     "4点"
+    ],
+    "process": [],
+    "title_anchor_kinds": [],
+    "title_has_anchor": false
+   }
+  ]
+ },
+ {
+  "group": "2026-12-09 (只留含vs)",
+  "articles": 2,
+  "required_types": [
+   [
+    "热点球评",
+    "紧急球评"
+   ],
+   [
+    "数据对比",
+    "排行榜"
+   ]
+  ],
+  "material_count": 4,
+  "topics_returned": 3,
+  "type_dist": {
+   "热点球评": 1,
+   "数据对比": 2
+  },
+  "data_candidates": 2,
+  "number_check": [
+   {
+    "title": "5红64黄对4红102黄，奥利弗竟比梅莱尔克制",
+    "number": "38张"
+   },
+   {
+    "title": "5红76黄6点！原来勒泰西耶比奥利弗更能吹",
+    "number": "12张"
+   },
+   {
+    "kept": 6,
+    "dropped": 2
+   }
+  ],
+  "assign_report": {
+   "slots": [
+    "main",
+    "data"
+   ],
+   "picked": [
+    {
+     "slot": "main",
+     "type": "热点球评",
+     "title": "4红102黄！没想到马竞这场先被裁判抢戏"
+    },
+    {
+     "slot": "data",
+     "type": "数据对比",
+     "title": "5红64黄对4红102黄，奥利弗竟比梅莱尔克制"
+    }
+   ],
+   "degraded": [],
+   "skipped": [
+    {
+     "type": "数据对比",
+     "title": "5红76黄6点！原来勒泰西耶比奥利弗更能吹"
+    }
+   ],
+   "day_counts": {},
+   "selected": 2,
+   "requested": 2
+  },
+  "chosen": [
+   {
+    "title": "4红102黄！没想到马竞这场先被裁判抢戏",
+    "content_type": "热点球评",
+    "key_numbers": [
+     "近20场4红102黄4点"
+    ],
+    "numbers": [
+     "近20场4红102黄4点"
+    ],
+    "process": [],
+    "title_anchor_kinds": [],
+    "title_has_anchor": false
+   },
+   {
+    "title": "5红64黄对4红102黄，奥利弗竟比梅莱尔克制",
+    "content_type": "数据对比",
+    "key_numbers": [
+     "近20场5红64黄4点",
+     "近20场4红102黄4点"
+    ],
+    "numbers": [
+     "近20场5红64黄4点",
+     "近20场4红102黄4点"
+    ],
+    "process": [],
+    "title_anchor_kinds": [],
+    "title_has_anchor": false
+   }
+  ]
+ }
+]

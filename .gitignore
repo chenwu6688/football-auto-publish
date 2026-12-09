@@ -42,3 +42,6 @@ data/redfox_cache.json
 # 覆盖率数据库（本地跑 coverage 产生，二进制，不入库）
 .coverage
 .coverage.*
+
+# 选题探针抓下来的素材快照（每天变、且是抓取缓存；结论留在 *-result.json）
+data/probe/*-material.json

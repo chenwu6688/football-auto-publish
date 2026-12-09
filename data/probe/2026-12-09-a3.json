@@ -1,0 +1,104 @@
+[
+ {
+  "group": "2026-12-09",
+  "articles": 3,
+  "required_types": [
+   [
+    "热点球评",
+    "紧急球评"
+   ],
+   [
+    "数据对比",
+    "排行榜"
+   ],
+   [
+    "热点球评",
+    "紧急球评"
+   ]
+  ],
+  "material_count": 15,
+  "topics_returned": 3,
+  "type_dist": {
+   "热点球评": 1,
+   "数据对比": 1,
+   "八卦趣事": 1
+  },
+  "data_candidates": 1,
+  "number_check": [
+   {
+    "kept": 3,
+    "dropped": 0
+   }
+  ],
+  "assign_report": {
+   "slots": [
+    "main",
+    "data",
+    "main"
+   ],
+   "picked": [
+    {
+     "slot": "main",
+     "type": "热点球评",
+     "title": "没想到奥利弗20场4红64黄，国米这场真不好踢"
+    },
+    {
+     "slot": "data",
+     "type": "数据对比",
+     "title": "4红对5红！梅莱尔与勒泰西耶谁更能改变比赛"
+    },
+    {
+     "slot": "extra",
+     "type": "八卦趣事",
+     "title": "佩莱格里尼放下建筑公司，原来名帅也曾改行谋生"
+    }
+   ],
+   "degraded": [
+    "main 槽无可用候选（不凑数，本批少写 1 篇）"
+   ],
+   "skipped": [],
+   "day_counts": {},
+   "selected": 3,
+   "requested": 3
+  },
+  "chosen": [
+   {
+    "title": "没想到奥利弗20场4红64黄，国米这场真不好踢",
+    "content_type": "热点球评",
+    "key_numbers": [
+     "20场4红64黄4点"
+    ],
+    "numbers": [
+     "20场4红64黄4点"
+    ],
+    "process": [],
+    "title_anchor_kinds": [],
+    "title_has_anchor": false
+   },
+   {
+    "title": "4红对5红！梅莱尔与勒泰西耶谁更能改变比赛",
+    "content_type": "数据对比",
+    "key_numbers": [
+     "近20场4红102黄4点",
+     "近20场5红76黄6点"
+    ],
+    "numbers": [
+     "近20场4红102黄4点",
+     "近20场5红76黄6点"
+    ],
+    "process": [],
+    "title_anchor_kinds": [],
+    "title_has_anchor": false
+   },
+   {
+    "title": "佩莱格里尼放下建筑公司，原来名帅也曾改行谋生",
+    "content_type": "八卦趣事",
+    "key_numbers": [],
+    "numbers": [],
+    "process": [],
+    "title_anchor_kinds": [],
+    "title_has_anchor": false
+   }
+  ]
+ }
+]
