@@ -1,0 +1,14 @@
+{
+  "checked_at_bj": "2026-12-09 10:04:45",
+  "epoch": 1796781885,
+  "token_configured": true,
+  "uid_configured": true,
+  "token_masked": "AT_*** (len=35)",
+  "uid_masked": "UID*** (len=32)",
+  "api_url": "https://wxpusher.zjiecode.com/api/send/message",
+  "http_status": 200,
+  "code": 1001,
+  "msg": "appToken不正确",
+  "success_field": false,
+  "result": "rejected"
+}
