@@ -17,8 +17,10 @@ from constants import (PROJECT_ROOT, OUTPUT_DIR,
                        HY3_API_KEY, HY3_BASE_URL,
                        # HY3_MODEL_FLASH/PRO 已于 2026-11-03 移除：hy3 后台「已停止」，
                        # 且这两个常量本就没有调用点（生成全走 LLM_JSON_CANDIDATES）。
-                       DASHSCOPE_KEY, UNSPLASH_KEY, FOOTBALL_DATA_KEY,
-                       DASHSCOPE_URL, FOOTBALL_DATA_BASE,
+                       # DASHSCOPE_KEY/URL 已于 2026-12-09 删除：qwen-plus 兜底移除后
+                       # 已无调用点，留着就是「有 key 无人用」的休眠口子。
+                       UNSPLASH_KEY, FOOTBALL_DATA_KEY,
+                       FOOTBALL_DATA_BASE,
                        WXPUSHER_APPTOKEN, WXPUSHER_UID,
                        WIKI_PLAYERS, WIKI_TEAMS, FOOTYRENDERS_PLAYERS,
                        BATCH_CONFIG, LLM_JSON_CANDIDATES)

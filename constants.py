@@ -43,8 +43,10 @@ HY3_BASE_URL = "https://tokenhub.tencentmaas.com/v1/chat/completions"
 HY3_MODEL_FLASH = os.environ.get("HY3_MODEL_FLASH", "hy3")   # 已停止，勿用
 HY3_MODEL_PRO = os.environ.get("HY3_MODEL_PRO", "hy3")       # 已停止，勿用
 
-# DASHSCOPE（通义千问）作为 hy3 配额耗尽时的兜底，同样需要跳过占位符
-DASHSCOPE_KEY = _resolve_api_key("", "DASHSCOPE_API_KEY")
+# DASHSCOPE（通义千问）已于 2026-12-09 彻底移除：qwen-plus 兜底在 12-04 从候选列表删除后，
+# 这里的 KEY/URL 已无任何调用点（orchestrator 只剩 import，已一并清理）。
+# **不要把 qwen-plus 加回候选**：它从未出现在 TokenHub 后台截图里，没有免费额度依据，
+# 一旦被调用就是纯按量计费（12-04 扣费事故的同类口子）。
 UNSPLASH_KEY = os.environ.get("UNSPLASH_ACCESS_KEY", "")
 # 图库备选源（2026-11-04 实测：api.pixabay.com / api.pexels.com 从本机与 CI 均可达，
 # 而 unsplash 应用还在「In review」、维基与 Openverse 直接超时）。
@@ -56,7 +58,6 @@ PIXABAY_KEY = os.environ.get("PIXABAY_KEY", "")
 PEXELS_KEY = os.environ.get("PEXELS_KEY", "")
 FOOTBALL_DATA_KEY = os.environ.get("FOOTBALL_DATA_KEY", "")
 
-DASHSCOPE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions"
 FOOTBALL_DATA_BASE = "https://api.football-data.org/v4"
 
 # --- API-Football（RapidAPI）：计划 13.2 补齐亚冠/欧联/欧协联/中超 ---
@@ -146,7 +147,9 @@ HY3_ROTATION_MODELS = [m.strip() for m in _HY3_ROTATION_MODELS if m.strip()]
 # JSON 调用候选：按上面质量/费用顺序，顺序尝试、额度低于 5% 自动切下一个。
 # 2026-12-04 **删除 DASHSCOPE/qwen-plus 兜底**：它是唯一一个「有 key 就进候选、
 # 但从未出现在 TokenHub 后台免费体验截图里」的模型 —— 无额度依据、按量计费直接扣钱。
-# CI 里 DASHSCOPE_API_KEY 由 secrets 注入，这个口子过去一直开着。
+# 2026-12-09 补刀：batch.yml 里 4 处 DASHSCOPE_API_KEY 注入与 DASHSCOPE_KEY/URL 常量
+# 一并删除 —— 删了兜底却继续注入 key，等于留一条「有 key 无人用」的休眠口子，
+# 下次谁再补个 fallback 就直接复用这条路径。
 # 现在候选只来自后台对账过的 HY3_ROTATION_MODELS；运行期 utils._has_quota_evidence
 # 是第二道锁（即使有人用 env 覆盖轮换列表塞进陌生模型，也会因缺少后台证据被拒调）。
 LLM_JSON_CANDIDATES = [

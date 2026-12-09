@@ -379,7 +379,6 @@ jobs:
         if: steps.params.outputs.skip != 'true'
         env:
           HY3_API_KEY: ${{ secrets.HY3_API_KEY }}
-          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
         run: |
           # 供给不足时由蓄水池补位；此处按水位线备货（只补缺口，控制 token 成本）
           python scripts/refill_reservoir.py --target 8 --max-gen 3 \
@@ -389,7 +388,6 @@ jobs:
         if: steps.params.outputs.skip != 'true'
         env:
           HY3_API_KEY: ${{ secrets.HY3_API_KEY }}
-          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
         run: |
           # 节点事件（转会窗截止日/赛季节点/开赛倒计时）提前 7 天量产入库；只补窗口内缺口
           python scripts/pregen_deterministic.py --days 7 --max-gen 2 \
@@ -424,7 +422,6 @@ jobs:
         if: steps.params.outputs.skip != 'true'
         env:
           HY3_API_KEY: ${{ secrets.HY3_API_KEY }}
-          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
           FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
           TOUTIAO_AUTH_FILE: /tmp/auth/toutiao_auth.json
@@ -648,7 +645,6 @@ jobs:
         if: steps.params.outputs.skip != 'true' && steps.compliance_recheck.outputs.suspended != 'true'
         env:
           HY3_API_KEY: ${{ secrets.HY3_API_KEY }}
-          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
           FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
           TOUTIAO_AUTH_FILE: /tmp/auth/toutiao_auth.json
