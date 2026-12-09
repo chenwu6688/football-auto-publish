@@ -110,8 +110,9 @@ jobs:
           WXPUSHER_APPTOKEN: ${{ secrets.WXPUSHER_APPTOKEN }}
           WXPUSHER_UID: ${{ secrets.WXPUSHER_UID }}
         run: |
-          python -c "
-          import requests
-          requests.post('https://wxpusher.zjiecode.com/api/send/message',
-            json={'appToken':'$WXPUSHER_APPTOKEN','content':'⚠️ 月度复盘运行失败（统计/看板/推送之一）\n本月无看板与建议产出，请手动跑：python3 scripts/monthly_review.py\n查看: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}','contentType':1,'uids':['$WXPUSHER_UID']})
-          "
+          # 统一走 send_wxpusher.py：内联 python -c 只发不判 code，
+          # 凭据失效时失败通知自己会静默消失（12-09 事故同型）。
+          python3 scripts/send_wxpusher.py "$WXPUSHER_APPTOKEN" "$WXPUSHER_UID" \
+            "月度复盘运行失败" \
+            "$(printf '⚠️ 月度复盘运行失败（统计/看板/推送之一）\n本月无看板与建议产出，请手动跑：python3 scripts/monthly_review.py\n查看: https://github.com/%s/actions/runs/%s' \
+              "${{ github.repository }}" "${{ github.run_id }}")"

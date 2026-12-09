@@ -82,5 +82,48 @@ class TestRankAudit(unittest.TestCase):
         self.assertEqual(drift["时效性"], -0.5)
 
 
+
+class TestRankAuditPush(unittest.TestCase):
+    """抽查提醒的推送结论必须真实：旧版无条件印「已推送」，code=1001 也算成功。"""
+
+    class _Resp:
+        def __init__(self, status, body):
+            self.status_code = status
+            self._body = body
+
+        def json(self):
+            return self._body
+
+    def setUp(self):
+        import os
+        self.os = os
+        self.mod = _load()
+        import wxpusher_notify
+        self.wn = wxpusher_notify
+
+    def test_missing_credentials_returns_false(self):
+        env = {k: v for k, v in self.os.environ.items() if not k.startswith("WXPUSHER")}
+        with unittest.mock.patch.dict(self.os.environ, env, clear=True):
+            self.assertFalse(self.mod._push("标题", "正文"))
+
+    def test_business_rejection_returns_false(self):
+        """HTTP 200 + code=1001（appToken 不正确）必须判失败，不能印「已推送」。"""
+        env = {"WXPUSHER_APPTOKEN": "AT_" + "a" * 32,
+               "WXPUSHER_UID": "UID_" + "b" * 28}
+        with unittest.mock.patch.dict(self.os.environ, env, clear=False), \
+                unittest.mock.patch.object(self.wn.requests, "post",
+                                           return_value=self._Resp(200, {"code": 1001})):
+            self.assertFalse(self.mod._push("标题", "正文"))
+
+    def test_accepted_returns_true(self):
+        env = {"WXPUSHER_APPTOKEN": "AT_" + "a" * 32,
+               "WXPUSHER_UID": "UID_" + "b" * 28}
+        with unittest.mock.patch.dict(self.os.environ, env, clear=False), \
+                unittest.mock.patch.object(
+                    self.wn.requests, "post",
+                    return_value=self._Resp(200, {"code": 1000, "data": [1]})):
+            self.assertTrue(self.mod._push("标题", "正文"))
+
+
 if __name__ == "__main__":
     unittest.main()

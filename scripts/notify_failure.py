@@ -23,8 +23,6 @@ import write_failure_reason as wfr  # noqa: E402
 
 import wxpusher_notify  # noqa: E402  （统一推送口径：受理校验/分类/重试/留证）
 
-WXPUSHER_API = "https://wxpusher.zjiecode.com/api/send/message"
-
 
 def build_content(batch: str, day: str, reason: str, repo: str, run_id: str) -> str:
     """告警正文：批次 / 日期 / 原因 / 链接，原因永不为空。"""

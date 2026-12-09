@@ -21,6 +21,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from media_scraper import SportsScraper
 from bs4 import BeautifulSoup
 import requests
+import wxpusher_notify  # 受理校验 + 失败分类 + 留证，单一口径
 
 
 def check_zhibo8(scraper, do_save_html=False, save_dir=None):
@@ -304,14 +305,12 @@ def main():
                 if src["errors"]:
                     details.append(f"{src_name}: {'; '.join(src['errors'][:3])}")
             body = f"{report['timestamp']}\n" + "\n".join(details)
-            # send wxpusher with raw request (same pattern as scripts/send_wxpusher.py)
-            import requests as req
-            req.post("https://wxpusher.zjiecode.com/api/send/message",
-                     json={"appToken": WXPUSHER_APPTOKEN,
-                           "content": f"{level}\n\n{body[:500]}",
-                           "contentType": 1,
-                           "uids": [WXPUSHER_UID]},
-                     timeout=10)
+            # 统一走 wxpusher_notify：旧版 requests.post 只发不判 code，
+            # code=1001「appToken不正确」会被当成告警已发出（静默失联）。
+            res = wxpusher_notify.send(WXPUSHER_APPTOKEN, WXPUSHER_UID, level, body[:500])
+            if not res["ok"]:
+                print(f"  ⚠️ WxPusher 告警未受理: {res['kind']} "
+                      f"{(res.get('detail_hint') or '')}")
         except Exception as e:
             print(f"  ⚠️ WxPusher 通知失败: {e}")
 

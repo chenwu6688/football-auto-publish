@@ -35,6 +35,7 @@ from constants import (  # noqa: E402
     WXPUSHER_APPTOKEN,
     WXPUSHER_UID,
 )
+import wxpusher_notify  # noqa: E402  （受理判定单一口径）
 
 
 def _load_usage():
@@ -163,36 +164,16 @@ def send(title, content):
     if not WXPUSHER_APPTOKEN or not WXPUSHER_UID:
         print("⚠️ 未配置 WXPUSHER_APPTOKEN / WXPUSHER_UID，跳过推送")
         return False
-    try:
-        import requests
-        resp = requests.post(
-            "https://wxpusher.zjiecode.com/api/send/message",
-            json={"appToken": WXPUSHER_APPTOKEN,
-                  "content": f"{title}\n\n{content}",
-                  "contentType": 1,
-                  "uids": [WXPUSHER_UID]},
-            timeout=10,
-        )
-        # WxPusher 返回 {"code":1000,"msg":"处理成功","data":[messageIds]}
-        # code=1000 才是真正受理成功（HTTP 200 不代表业务成功）。
-        try:
-            body = resp.json()
-        except Exception:
-            body = {}
-        code = body.get("code")
-        msg = body.get("msg", "")
-        ids = body.get("data") or []
-        ok = resp.status_code == 200 and code == 1000
-        if ok:
-            print(f"✅ 校准提醒已推送: HTTP {resp.status_code}, code={code}, "
-                  f"msg={msg}, messageIds={ids}")
-        else:
-            print(f"❌ 校准提醒推送未成功: HTTP {resp.status_code}, code={code}, "
-                  f"msg={msg}, body={str(body)[:300]}")
-        return ok
-    except Exception as e:
-        print(f"⚠️ WxPusher 推送失败: {e}")
-        return False
+    # 受理判定（code==1000）/前缀体检/重试/留证统一在 wxpusher_notify。
+    res = wxpusher_notify.send(WXPUSHER_APPTOKEN, WXPUSHER_UID, title, content)
+    if res["ok"]:
+        print(f"✅ 校准提醒已推送: HTTP {res.get('http_status')}, code={res.get('code')}, "
+              f"msg={res.get('msg')}, 收件人 {res.get('receipts')} 条")
+    else:
+        print(f"❌ 校准提醒推送未成功: {res['kind']} "
+              f"HTTP {res.get('http_status')}, code={res.get('code')}, "
+              f"msg={res.get('msg')} {res.get('detail_hint') or ''}")
+    return bool(res["ok"])
 
 
 def main():

@@ -32,6 +32,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
 import ranker  # noqa: E402
+import wxpusher_notify  # noqa: E402  （受理校验单一口径）
 
 OUTPUT_DIR = Path(os.environ.get("OUTPUT_DIR", PROJECT_ROOT / "output"))
 CACHE_PATH = PROJECT_ROOT / "data" / "ranker_cache.json"
@@ -232,20 +233,19 @@ def persist(worksheet: str, records, means, drift, cov_ok, missing, source, days
     return ws_path, CALIB_PATH
 
 
-def _push(title: str, content: str) -> None:
+def _push(title: str, content: str) -> bool:
+    """推送摘要。返回是否受理——旧版只印「已推送」，code=1001 也可能是假的。"""
     token = os.environ.get("WXPUSHER_APPTOKEN", "").strip()
     uid = os.environ.get("WXPUSHER_UID", "").strip()
     if not (token and uid):
         print("⚠️ 未配置 WXPUSHER_APPTOKEN / WXPUSHER_UID，跳过推送")
-        return
-    try:
-        import requests
-        requests.post("https://wxpusher.zjiecode.com/api/send/message",
-                      json={"appToken": token, "content": f"{title}\n\n{content}",
-                            "contentType": 1, "uids": [uid]}, timeout=10)
+        return False
+    res = wxpusher_notify.send(token, uid, title, content)
+    if res["ok"]:
         print("📣 抽查提醒已推送")
-    except Exception as e:
-        print(f"⚠️ 推送失败: {type(e).__name__}")
+    else:
+        print(f"⚠️ 抽查提醒未受理: {res['kind']} {(res.get('detail_hint') or '')}")
+    return bool(res["ok"])
 
 
 def main() -> int:

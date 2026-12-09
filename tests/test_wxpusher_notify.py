@@ -293,5 +293,76 @@ class TestVerifyNoSideEffect(unittest.TestCase):
         s.assert_called_once()
 
 
+
+class TestSingleEndpoint(unittest.TestCase):
+    """端点与受理判定只许一处定义。
+
+    2026-12-09 复盘：5 个脚本各自内联 requests.post，只发不判 code，
+    code=1001「appToken不正确」被当成「已发送」，推送失联两周无人发现。
+    现在除 wxpusher_notify 外，任何文件不得持有端点，也不得在 workflow 里内联调用。
+    """
+
+    ALLOW = {"wxpusher_notify.py"}
+
+    def _self_path(self):
+        """本文件自己写着端点字符串（喂给守卫的反例），必须排除，否则自指假红。"""
+        return Path(__file__).resolve()
+
+    def _py_files(self):
+        out = []
+        for p in ROOT.rglob("*.py"):
+            parts = set(p.parts)
+            if parts & {".git", "__pycache__", "output", "node_modules"}:
+                continue
+            out.append(p)
+        return out
+
+    def test_no_hardcoded_endpoint_outside_module(self):
+        offenders = [str(p.relative_to(ROOT)) for p in self._py_files()
+                     if p.name not in self.ALLOW
+                     and p.resolve() != self._self_path()
+                     and "wxpusher.zjiecode.com" in p.read_text(encoding="utf-8",
+                                                                errors="ignore")]
+        self.assertEqual(offenders, [],
+                         "这些文件自建 WxPusher 调用，绕过了受理校验/重试/留证")
+
+    def test_workflows_never_inline_the_endpoint(self):
+        """workflow 内联 requests.post 同样只发不判 code，必须走 send_wxpusher.py。"""
+        offenders = [str(p.relative_to(ROOT))
+                     for p in (ROOT / ".github").rglob("*.yml")
+                     if "wxpusher.zjiecode.com" in p.read_text(encoding="utf-8",
+                                                                errors="ignore")]
+        self.assertEqual(offenders, [], "workflow 应调用 scripts/send_wxpusher.py")
+
+    def _calls_shared_module(self, tree, func_node):
+        import ast
+        for node in ast.walk(func_node):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+                v = node.func.value
+                if isinstance(v, ast.Name) and v.id == "wxpusher_notify":
+                    return True
+        return False
+
+    def test_alert_helpers_delegate_to_shared_module(self):
+        """四条告警路径必须落在统一模块上，不能各自 requests.post。"""
+        import ast
+        cases = [
+            ("scripts/weekly_rank_audit.py", "_push"),
+            ("scripts/check_calibration_push.py", "send_alert"),
+            ("scripts/remind_llm_calibration.py", "send"),
+        ]
+        for rel, fname in cases:
+            src = (ROOT / rel).read_text(encoding="utf-8")
+            tree = ast.parse(src)
+            fn = next((n for n in ast.walk(tree)
+                       if isinstance(n, ast.FunctionDef) and n.name == fname), None)
+            self.assertIsNotNone(fn, f"{rel} 缺 {fname}")
+            self.assertTrue(self._calls_shared_module(tree, fn),
+                            f"{rel}:{fname} 未走 wxpusher_notify")
+        # health_check_scraper 的告警在 main() 内联，按模块级校验
+        hc = (ROOT / "scripts/health_check_scraper.py").read_text(encoding="utf-8")
+        self.assertIn("wxpusher_notify.send", hc, "health_check_scraper 告警未走统一模块")
+
+
 if __name__ == "__main__":
     unittest.main()

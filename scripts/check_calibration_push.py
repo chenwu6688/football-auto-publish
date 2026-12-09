@@ -36,6 +36,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+import wxpusher_notify  # noqa: E402  （受理判定单一口径）
+
 CST = timezone(timedelta(hours=8))
 DEFAULT_WORKFLOW = "calibration-reminder.yml"
 API = "https://api.github.com"
@@ -99,31 +101,15 @@ def send_alert(repo: str, workflow: str, target_date) -> bool:
         f"请手动补跑一次，核对 TokenHub 后台与本地 data/llm_usage.json：\n{link}\n\n"
         f"（本地账本最近一次校准见 data/llm_usage.json 的 _calibration_note）"
     )
-    try:
-        import requests
-
-        resp = requests.post(
-            "https://wxpusher.zjiecode.com/api/send/message",
-            json={
-                "appToken": apptoken,
-                "content": content,
-                "contentType": 1,
-                "uids": [uid],
-            },
-            timeout=10,
-        )
-        body = {}
-        try:
-            body = resp.json()
-        except Exception:
-            pass
-        ok = resp.status_code == 200 and body.get("code") == 1000
-        print(("✅ 值守告警已推送" if ok else f"❌ 值守告警推送失败: "
-               f"HTTP {resp.status_code} {str(body)[:200]}"))
-        return ok
-    except Exception as e:
-        print(f"❌ 值守告警推送异常: {type(e).__name__} {str(e)[:200]}")
-        return False
+    # 受理判定/重试/留证统一在 wxpusher_notify，这里只保留「告警是否送达」的布尔结论。
+    res = wxpusher_notify.send(apptoken, uid, "值守告警：周一校准推送未触发", content)
+    if res["ok"]:
+        print("✅ 值守告警已推送")
+    else:
+        print(f"❌ 值守告警推送失败: {res['kind']} "
+              f"(HTTP {res.get('http_status')} code={res.get('code')} "
+              f"msg={res.get('msg')})")
+    return bool(res["ok"])
 
 
 def main(argv=None) -> int:

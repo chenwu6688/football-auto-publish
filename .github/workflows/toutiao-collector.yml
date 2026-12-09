@@ -158,13 +158,7 @@ jobs:
           fi
           MSG=$(printf '⚠️ 头条导出自动回收运行失败\n原因: %s\n今天请手动导出投递 data/inbox/ 兜底\n查看: https://github.com/%s/actions/runs/%s' \
             "$REASON" "${{ github.repository }}" "${{ github.run_id }}")
-          MSG="$MSG" python3 - <<'PY'
-          import os, requests
-          requests.post(
-              "https://wxpusher.zjiecode.com/api/send/message",
-              json={"appToken": os.environ["WXPUSHER_APPTOKEN"],
-                    "content": os.environ["MSG"],
-                    "contentType": 1,
-                    "uids": [os.environ["WXPUSHER_UID"]]},
-              timeout=20)
-          PY
+          # 统一走 send_wxpusher.py：内联 requests.post 只发不判 code，
+          # code=1001 也算「发出去了」，失败通知本身会静默消失。
+          python3 scripts/send_wxpusher.py "$WXPUSHER_APPTOKEN" "$WXPUSHER_UID" \
+            "头条导出自动回收失败" "$MSG"

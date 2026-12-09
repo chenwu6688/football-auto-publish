@@ -37,8 +37,10 @@ def _runs(*created_ats, status="completed", conclusion="success"):
 def github_env(monkeypatch):
     monkeypatch.setenv("GITHUB_REPOSITORY", "chenwu6688/football-auto-publish")
     monkeypatch.setenv("GITHUB_TOKEN", "fake-token")
-    monkeypatch.setenv("WXPUSHER_APPTOKEN", "fake-app")
-    monkeypatch.setenv("WXPUSHER_UID", "fake-uid")
+    # 假凭据也要带真实前缀：统一推送模块会做 AT_/UID_ 前缀体检，
+    # 用裸字符串会在发请求前就被判 uid_invalid，测不到告警路径。
+    monkeypatch.setenv("WXPUSHER_APPTOKEN", "AT_fake-app")
+    monkeypatch.setenv("WXPUSHER_UID", "UID_fake-uid")
 
 
 def test_non_monday_skips_without_api_call(monkeypatch):
