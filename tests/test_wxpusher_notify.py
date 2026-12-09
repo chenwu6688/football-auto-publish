@@ -326,6 +326,22 @@ class TestSingleEndpoint(unittest.TestCase):
         self.assertEqual(offenders, [],
                          "这些文件自建 WxPusher 调用，绕过了受理校验/重试/留证")
 
+    def test_selfcheck_watch_paths_point_at_real_files(self):
+        """自检的 push 触发路径必须真实存在。
+
+        2026-12-09 实锤：paths 写的是 `scripts/wxpusher_notify.py`，模块却在仓库根目录
+        ——改推送实现不会触发自检，最该验的改动反而漏掉。幽灵路径比没写更坏，
+        因为它看上去「已经配了」。
+        """
+        import re
+        wf = ROOT / ".github" / "workflows" / "wxpusher-selfcheck.yml"
+        text = wf.read_text(encoding="utf-8")
+        block = text.split("paths:", 1)[1].split("workflow_dispatch:", 1)[0]
+        paths = re.findall(r"-\s*'([^']+)'", block)
+        self.assertIn("wxpusher_notify.py", paths, "推送模块改动必须触发自检")
+        missing = [p for p in paths if not (ROOT / p).exists()]
+        self.assertEqual(missing, [], f"paths 指向不存在的文件（永不触发）：{missing}")
+
     def test_workflows_never_inline_the_endpoint(self):
         """workflow 内联 requests.post 同样只发不判 code，必须走 send_wxpusher.py。"""
         offenders = [str(p.relative_to(ROOT))

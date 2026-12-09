@@ -13,7 +13,9 @@ on:
   push:
     paths:
       - 'scripts/wxpusher_selfcheck.py'
-      - 'scripts/wxpusher_notify.py'
+      # 2026-12-09：这里原本写的是 scripts/wxpusher_notify.py，而模块在仓库根目录，
+      # 等于「改推送实现不触发自检」——最该验的改动反而漏了。路径必须与真实位置一致。
+      - 'wxpusher_notify.py'
       - 'publisher.py'
       - 'orchestrator.py'
       - '.github/workflows/wxpusher-selfcheck.yml'
