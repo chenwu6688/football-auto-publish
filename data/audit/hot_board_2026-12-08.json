@@ -1,8 +1,8 @@
 {
   "version": 1,
   "date": "2026-12-08",
-  "generated_at": "2026-12-08 08:02:56",
-  "board_total": 130,
+  "generated_at": "2026-12-08 18:06:36",
+  "board_total": 131,
   "diag": {
     "providers": {
       "baidu": {
@@ -10,28 +10,28 @@
         "count": 50,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.23
+        "elapsed_s": 1.78
       },
       "weibo": {
         "status": "ok",
-        "count": 50,
+        "count": 51,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 0.86
+        "elapsed_s": 1.19
       },
       "dongqiudi": {
-        "status": "empty",
-        "count": 0,
+        "status": "ok",
+        "count": 30,
         "kind": "media",
         "tier": "P0",
-        "elapsed_s": 0.45
+        "elapsed_s": 1.57
       },
       "tieba": {
         "status": "ok",
         "count": 30,
         "kind": "ugc",
         "tier": "P0",
-        "elapsed_s": 1.36
+        "elapsed_s": 1.67
       },
       "sina_sports": {
         "status": "disabled",
@@ -66,13 +66,13 @@
     },
     "errors": [],
     "stale_dropped": 0,
-    "unknown_time": 0
+    "unknown_time": 8
   },
   "football_hits": [
     {
       "word": "京介疑似被猎鹰下放替补席",
-      "rank": 2,
-      "heat": 2553450,
+      "rank": 13,
+      "heat": 624762,
       "source": "tieba",
       "kind": "ugc",
       "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28373395&amp;topic_name=%E4%BA%AC%E4%BB%8B%E7%96%91%E4%BC%BC%E8%A2%AB%E7%8C%8E%E9%B9%B0%E4%B8%8B%E6%94%BE%E6%9B%BF%E8%A1%A5%E5%B8%AD",
@@ -81,25 +81,38 @@
     },
     {
       "word": "国乒混团世界杯4连冠",
-      "rank": 8,
-      "heat": 774640,
+      "rank": 17,
+      "heat": 292978,
       "source": "tieba",
       "kind": "ugc",
       "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28373362&amp;topic_name=%E5%9B%BD%E4%B9%92%E6%B7%B7%E5%9B%A2%E4%B8%96%E7%95%8C%E6%9D%AF4%E8%BF%9E%E5%86%A0",
       "published_at": "",
       "entities": []
-    },
-    {
-      "word": "u17世界杯",
-      "rank": 37,
-      "heat": 105558,
-      "source": "weibo",
-      "kind": "board",
-      "url": "",
-      "published_at": "",
-      "entities": []
     }
   ],
-  "candidates": [],
+  "candidates": [
+    {
+      "word": "德媒：门兴运动科学家穆赫辛将加盟利兹联英超德甲",
+      "rank": 3,
+      "heat": 0,
+      "source": "dongqiudi",
+      "entities": [
+        "利兹联",
+        "门兴"
+      ],
+      "support": [
+        {
+          "title": "德媒：门兴运动科学家穆赫辛将加盟利兹联英超德甲",
+          "url": "https://www.dongqiudi.com/articles/6741171.html",
+          "source": "dongqiudi"
+        }
+      ],
+      "event_key": "利兹联|门兴#transfer",
+      "providers": [
+        "dongqiudi"
+      ],
+      "channel": "media"
+    }
+  ],
   "note": "热搜词只作选题线索；候选必须带支撑报道才会被产出。football_hits 是榜单的足球切片，用于事后核对「今天到底热了什么」。"
 }
