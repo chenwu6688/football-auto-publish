@@ -364,5 +364,124 @@ class TestSingleEndpoint(unittest.TestCase):
         self.assertIn("wxpusher_notify.send", hc, "health_check_scraper 告警未走统一模块")
 
 
+
+class TestPayloadShape(unittest.TestCase):
+    """通知长什么样也是行为的一部分（2026-12-09 截图复现标题重复两遍）。"""
+
+    def setUp(self):
+        import tempfile
+        self.td = tempfile.TemporaryDirectory()
+        self.ev = Path(self.td.name) / "ev.json"
+        self.token = "AT_" + "a" * 32
+        self.uid = "UID_" + "b" * 28
+
+    def tearDown(self):
+        self.td.cleanup()
+
+    def _capture(self, resp_body=None):
+        sent = {}
+
+        def fake_post(url, json=None, **kw):
+            sent.update(json or {})
+            return FakeResp(200, resp_body or {"code": 1000, "data": [1]})
+
+        return sent, mock.patch.object(wn.requests, "post", fake_post)
+
+    def test_title_not_repeated_when_body_already_starts_with_it(self):
+        sent, patcher = self._capture()
+        with patcher:
+            wn.send(self.token, self.uid, "足球自媒体 · 推送通道自检",
+                    "足球自媒体 · 推送通道自检\n时间: 11:24", verbose=False,
+                    evidence_path=self.ev)
+        self.assertEqual(sent["content"].count("足球自媒体 · 推送通道自检"), 1,
+                         "正文已经以标题开头，不得再前置一次")
+
+    def test_title_prepended_once_when_body_lacks_it(self):
+        sent, patcher = self._capture()
+        with patcher:
+            wn.send(self.token, self.uid, "足球自媒体 ✅", "12-09 发布完成\n6 篇",
+                    verbose=False, evidence_path=self.ev)
+        self.assertTrue(sent["content"].startswith("足球自媒体 ✅\n\n"),
+                        "正文没有标题时仍要补上，否则通知列表只剩正文首行")
+        self.assertIn("12-09 发布完成", sent["content"])
+
+    def test_summary_is_title_not_body_head(self):
+        """不传 summary 时服务端截 content 开头 → 列表里标题又出现一遍。"""
+        sent, patcher = self._capture()
+        with patcher:
+            wn.send(self.token, self.uid, "足球自媒体 · 推送通道自检", "正文",
+                    verbose=False, evidence_path=self.ev)
+        self.assertEqual(sent["summary"], "足球自媒体 · 推送通道自检")
+        self.assertLessEqual(len(sent["summary"]), wn.SUMMARY_LIMIT)
+
+    def test_summary_truncated_to_server_limit(self):
+        long_title = "标" * 200
+        sent, patcher = self._capture()
+        with patcher:
+            wn.send(self.token, self.uid, long_title, "正文", verbose=False,
+                    evidence_path=self.ev)
+        self.assertEqual(len(sent["summary"]), wn.SUMMARY_LIMIT)
+
+
+class TestContentLimits(unittest.TestCase):
+    """服务端 content 硬限制：>40000 字符或 >65535 字节返回 code=1001 且不建任务。"""
+
+    def setUp(self):
+        import tempfile
+        self.td = tempfile.TemporaryDirectory()
+        self.ev = Path(self.td.name) / "ev.json"
+        self.token = "AT_" + "a" * 32
+        self.uid = "UID_" + "b" * 28
+
+    def tearDown(self):
+        self.td.cleanup()
+
+    def test_fit_content_keeps_short_body_untouched(self):
+        body, truncated = wn.fit_content("短正文")
+        self.assertEqual(body, "短正文")
+        self.assertFalse(truncated)
+
+    def test_fit_content_truncates_long_body_and_marks_it(self):
+        body, truncated = wn.fit_content("字" * 50000)
+        self.assertTrue(truncated)
+        self.assertEqual(len(body[: wn.MAX_CONTENT_CHARS]), min(len(body), wn.MAX_CONTENT_CHARS))
+        self.assertLessEqual(len(body.encode("utf-8")), wn.MAX_CONTENT_BYTES)
+        self.assertTrue(body.endswith(wn.TRUNCATE_NOTE))
+
+    def test_oversized_push_still_sent_and_recorded_as_truncated(self):
+        sent = {}
+
+        def fake_post(url, json=None, **kw):
+            sent.update(json or {})
+            return FakeResp(200, {"code": 1000, "data": [1]})
+
+        with mock.patch.object(wn.requests, "post", fake_post):
+            r = wn.send(self.token, self.uid, "长文告警", "字" * 50000,
+                        verbose=False, evidence_path=self.ev)
+        self.assertTrue(r["ok"], "截断后仍应发出去，不能因为太长就整条丢掉")
+        self.assertTrue(r["truncated"])
+        self.assertLessEqual(len(sent["content"].encode("utf-8")), wn.MAX_CONTENT_BYTES)
+        ev = json.loads(self.ev.read_text(encoding="utf-8"))
+        self.assertTrue(ev["truncated"], "截断必须留证，否则没人知道内容不完整")
+
+    def test_code_1001_with_length_msg_is_not_blamed_on_token(self):
+        """1001 有两种含义：内容超限 vs appToken 不正确。归因错了会让人白改 Secret。"""
+        with mock.patch.object(wn.requests, "post",
+                               return_value=FakeResp(200, {"code": 1001,
+                                                           "msg": "content长度超出限制"})):
+            r = wn.send(self.token, self.uid, "标题", "正文", verbose=False,
+                        evidence_path=self.ev)
+        self.assertEqual(r["kind"], "content_too_long")
+        self.assertNotIn("appToken", wn.KIND_DETAIL[r["kind"]])
+
+    def test_code_1001_without_length_hint_still_means_bad_token(self):
+        with mock.patch.object(wn.requests, "post",
+                               return_value=FakeResp(200, {"code": 1001,
+                                                           "msg": "appToken不正确"})):
+            r = wn.send(self.token, self.uid, "标题", "正文", verbose=False,
+                        evidence_path=self.ev)
+        self.assertEqual(r["kind"], "credential_invalid")
+
+
 if __name__ == "__main__":
     unittest.main()
