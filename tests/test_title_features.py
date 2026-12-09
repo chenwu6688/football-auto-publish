@@ -135,6 +135,68 @@ class TestAnchorVocabularyWidened20261103(unittest.TestCase):
         self.assertTrue(tf.extract("凌晨抵达训练基地，他连夜看完了对手三场录像").has_anchor)
 
 
+class TestMetricPairAnchor(unittest.TestCase):
+    """「指标+双值」锚点（2026-12-09 新增，走冻结基准流程）。
+
+    形态参照虎扑 `[流言板]` 赛后快讯：`全场数据：控球率35%-65%，射门15-8，红牌2-0`。
+    它陈述的是**比赛怎么进行的**（读者赛前不知道、也不能从比分推出来），
+    与「半场比分后」同类，不是赛果播报。
+
+    边界全部钉在「值在指标名之后、且要求 A 对 B」：单值陈述（`15次射正`）、
+    值在名前（`25次丢球权`）、只有比分（`6-1大胜`）都不算 ——
+    放宽到这些，等于把「有数字就算锚点」的老毛病放回来。
+    """
+
+    def test_possession_pair(self):
+        f = tf.extract("控球率35%-65%，射门15-8，热刺靠什么赢下伦敦德比")
+        self.assertTrue(f.has_anchor)
+        self.assertIn("指标+双值", f.anchor_kinds)
+
+    def test_pair_with_adverb_between(self):
+        """真实标题写「控球率只有35%对65%」—— 副词夹在中间仍是同一形态。"""
+        f = tf.extract("控球率只有35%对65%，热刺靠什么赢下伦敦德比")
+        self.assertIn("指标+双值", f.anchor_kinds)
+
+    def test_percent_and_decimal(self):
+        self.assertIn("指标+双值",
+                      tf.extract("预期进球1.8对2.4，利物浦这场输得不冤").anchor_kinds)
+
+    def test_offsides_with_vs(self):
+        """SofaScore 式的冷指标对照（越位 90 vs 30）—— 中文写法也要认。"""
+        self.assertIn("指标+双值",
+                      tf.extract("对手已被吹越位90次 vs 30次，这条线到底怎么摆的").anchor_kinds)
+
+    def test_single_value_not_anchor(self):
+        """只有一个数值、没有 A 对 B —— 读者拿不到差，不算。"""
+        self.assertFalse(tf.extract("全场犯规12次，9次在本方半场").has_anchor)
+
+    def test_value_before_metric_not_anchor(self):
+        """`25次丢球权` 是值在名前，不是「指标+双值」。"""
+        self.assertFalse(tf.extract("亚马尔25次丢球权，连场被锁死").has_anchor)
+
+    def test_score_only_not_anchor(self):
+        """只有比分没有指标名 —— 那是赛果播报（title_antipattern 规则一）。"""
+        self.assertFalse(tf.extract("德国杯：拜仁6-1大胜马格德堡，多点开花挺进1/8决赛").has_anchor)
+
+    def test_two_single_values_not_anchor(self):
+        self.assertFalse(tf.extract("角球7个，射门15次，两队各打了半场好球").has_anchor)
+
+    def test_metric_tokens_match_metric_sheet(self):
+        """指标名只许有一处定义：锚点内联词表必须与 config/metric_sheet.yaml 完全相同。
+
+        内联是刻意的（尺子要可冻结，不能现读配置），代价是可能分叉 ——
+        这条断言就是分叉探测器：配置里改了名而没同步这里，测试直接红。
+        """
+        import metric_sheet
+
+        alias = set()
+        for m in metric_sheet.metrics():
+            alias.add(m["name"])
+            alias.update(str(a) for a in (m.get("aliases") or []) if a)
+        self.assertEqual(set(tf._METRIC_TOKENS), alias,
+                         "锚点词表与指标表不一致：只改一处会让同一指标两种写法")
+
+
 class TestBucket(unittest.TestCase):
     """档位划分必须与 2026-11-01 报告里的表一一对应。"""
 

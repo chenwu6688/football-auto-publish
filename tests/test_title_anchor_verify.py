@@ -137,3 +137,68 @@ class TestVerdict(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+class TestRulerFrozen(unittest.TestCase):
+    """尺子基准冻结（2026-12-09 纳入「指标+双值」时立）。
+
+    要钉住的缺陷不是「代码里有没有这条检查」，而是**基准能不能挡住悄悄放宽**：
+    锚点覆盖率是达标型指标，词表每加一类都会让它更容易达标；
+    若不冻结，「补规则」和「标题变好了」在报告上一模一样。
+    """
+
+    def setUp(self):
+        self.va = _load_verifier()
+
+    def test_repo_corpus_matches_frozen_values(self):
+        """仓库里的冻结语料必须与冻结值一致（不一致说明有人改了词表没走流程）。"""
+        r = self.va.check_ruler_frozen()
+        self.assertIs(r["ok"], True, r.get("detail"))
+
+    def test_anchor_count_tamper_is_detected(self):
+        """命中篇数被改动却没重新冻结 → 必须判失败，且指明是「尺子漂移」。"""
+        self.va.FROZEN_HEAD_ANCHORS = self.va.FROZEN_HEAD_ANCHORS + 1
+        r = self.va.check_ruler_frozen()
+        self.assertIs(r["ok"], False)
+        self.assertTrue(any("尺子漂移" in d for d in r["detail"]), r["detail"])
+
+    def test_kind_count_tamper_is_detected(self):
+        kinds = dict(self.va.FROZEN_HEAD_ANCHOR_KINDS)
+        kinds["第N分钟"] = 99
+        self.va.FROZEN_HEAD_ANCHOR_KINDS = kinds
+        r = self.va.check_ruler_frozen()
+        self.assertIs(r["ok"], False)
+        self.assertTrue(any("分类计数" in d for d in r["detail"]), r["detail"])
+
+    def test_negative_fingerprint_tamper_is_detected(self):
+        """「指标+双值」在冻结语料上应是 0 命中；把这个数改成别的必须被抓出来。"""
+        self.va.FROZEN_METRIC_PAIR_HITS = 3
+        r = self.va.check_ruler_frozen()
+        self.assertIs(r["ok"], False)
+        self.assertTrue(any("指标+双值" in d for d in r["detail"]), r["detail"])
+
+    def test_missing_corpus_is_pending_not_pass(self):
+        """语料不在 → 未判定（ok=None），不许当成通过。"""
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            self.va.FROZEN_CORPUS_DIR = Path(d)
+            r = self.va.check_ruler_frozen()
+        self.assertIsNone(r["ok"])
+
+    def test_target_derived_from_head_best(self):
+        """目标值必须由头部基准派生，不是写死的常数。
+
+        同一条规则能复现 11-01 的 40%（ceil(35.7/5)×5），
+        所以今天的 45% 不是「随手抬了 5 个点」。
+        """
+        import math
+        want = math.ceil(self.va.FROZEN_HEAD_BEST["coverage"] / 5) * 5
+        self.assertEqual(self.va.TARGET_ANCHOR_COVERAGE, float(want))
+        self.assertEqual(self.va.TARGET_ANCHOR_COVERAGE, 45.0)
+        self.assertEqual(math.ceil(35.7 / 5) * 5, 40)   # 历史值能被同一规则复现
+
+    def test_metric_sheet_consistency_advisory(self):
+        """指标表与锚点词表一致（告警项）：不一致时 ok=False 但不阻断发布。"""
+        r = self.va.check_metric_sync()
+        self.assertIs(r["ok"], True, r.get("detail"))
+        self.assertTrue(r.get("advisory"))

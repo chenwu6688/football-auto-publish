@@ -17,9 +17,10 @@
 #
 #   - **只增不删**：指标名一旦对外用过就不要改名，改名等于换口径；
 #   - `pair: true` 表示这个指标天然成对出现（主队 vs 客队），标题里写成「A对B」；
-#   - `anchor: false` 是**刻意的**：这些指标名本身**不构成标题锚点**。
-#     锚点口径唯一来源是 `title_features.PROCESS_ANCHOR_PATTERNS`（12-04 冻结基准），
-#     不许因为这里加了指标就顺手把尺子放松；
+#   - 指标名**本身**不构成标题锚点；「指标 + A 对 B」（`控球率35%-65%`）构成，
+#     但从 2026-12-09 起判定在 `title_features.PROCESS_ANCHOR_PATTERNS`（词表内联、
+#     基准冻结在 `verify_title_anchor`）。**不许在这里加指标就当尺子放宽了** ——
+#     纳入锚点要另走校准流程（见 docs/audit/2026-12-09-锚点口径纳入指标双值.md）；
 #   - 素材里没有的指标**不许补**。本表只统一「叫什么」，不提供「数值是多少」。
 
 version: 1
@@ -44,6 +45,11 @@ metrics:
   - key: shots_on_target
     name: 射正
     aliases: [射正数, 射正]
+    unit: count
+    pair: true
+  - key: shots_off
+    name: 射偏
+    aliases: [射偏数, 射偏]
     unit: count
     pair: true
   - key: big_chances

@@ -13,9 +13,15 @@
 
   A. 词表与自检（硬项）—— 锚点词表非空、title_features/title_gate 自检全过、
      配置声明的类别与代码里的类别**一一对应**（防两处口径漂移）
+  A2. 尺子基准冻结（硬项，2026-12-09 立）—— 冻结语料（头部 181 条）的指纹/命中篇数/
+     分类计数必须与冻结值一致；一致时目标值由头部最优账号派生。**词表每加一类都会让
+     覆盖率更易达标**，不冻结基准就等于「补规则顺便降标准」，而报告里看不出区别。
+  A3. 指标表与锚点口径一致（**告警**）—— 「指标+双值」用的指标名内联在
+     title_features（尺子要可冻结），可能与 config/metric_sheet.yaml 分叉，只提示不阻断
   B. 事实层能提供锚点（硬项）—— 锚点不能靠模型编。事实卡必须能给出「第几分钟」，
      否则生成侧只能写空泛标题。用合成战报 topic 跑纯函数验证，不需要网络
-  C. 锚点覆盖率（硬项，**三态**）—— 生效日后近 7 天成稿锚点覆盖率 ≥40%。
+  C. 锚点覆盖率（硬项，**三态**）—— 生效日后近 7 天成稿锚点覆盖率 ≥ 派生目标
+     （当前 45% = ceil(头部最优 42.9% ÷ 5) × 5，同一条规则复现过 11-01 的 40%）。
      样本 <5 篇 → `ok=None`「未判定」，**既不算通过也不算失败**（改造首日没样本，判＝假警）；
      5~9 篇 → 照判但标「样本偏薄」，结论只用于看趋势；
      生效日累计 ≥30 篇且从未达标 → 直接 FAIL（堵「永远样本不足」的自我豁免）。
@@ -33,7 +39,10 @@
 """
 
 import argparse
+import hashlib
 import json
+import math
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -47,6 +56,7 @@ import title_gate  # noqa: E402
 AUDIT_DIR = PROJECT_ROOT / "data" / "audit"
 OUTPUT_DIR = PROJECT_ROOT / "output"
 ORCHESTRATOR = PROJECT_ROOT / "orchestrator.py"
+FROZEN_CORPUS_DIR = AUDIT_DIR / "benchmark_raw"
 CST = timezone(timedelta(hours=8))
 
 # 改造生效日：从这一天起生成的成稿才按新口径验收（此前的稿是旧公式产物）。
@@ -66,9 +76,46 @@ TITLE_SINCE = "2026-11-02"
 # 同一生效日写两处必然只改一处 —— 这条纪律 10-24 已经用一次熔断换过。
 QUESTION_CAP_SINCE = title_gate.EXPORT_GATE_SINCE
 
-# 目标锚点覆盖率。对标对象是英超那些事（35.7%），取 40% 略高——因为它的样本只有 14 条，
-# 且我方起点是 2.6%，需要一个有压力的目标而不是「差不多就行」。
-TARGET_ANCHOR_COVERAGE = 40.0
+# ---------------------------------------------------------------- 尺子基准冻结
+# 锚点是**尺子**：每往词表里加一类，覆盖率这个数字都会变得更容易达标。
+# 若基准不冻结，「补规则」就等于「降标准」，而日报上两者长得一模一样。
+#
+# 2026-12-09 纳入「指标+双值」时，第一次把基准冻成**可复算的指纹**：
+#   · 语料：`data/audit/benchmark_raw/*.txt`（三账号 181 条图文，unit=阅读）；
+#   · 指纹：标题排序后 sha1 —— 语料换了必须先重新冻结，不能拿旧数字硬比；
+#   · 计数：命中篇数 + 分类计数 —— 词表一改这里就对不上，判定转红。
+# 来源与前后对照：docs/audit/2026-12-09-锚点口径纳入指标双值.md
+FROZEN_AT = "2026-12-09"
+FROZEN_HEAD_N = 181
+FROZEN_HEAD_SHA1 = "461da6e101b4d3d4d692fb2648d2c8c3e287189a"
+FROZEN_HEAD_ANCHORS = 28            # 28/181 = 15.5%
+FROZEN_HEAD_ANCHOR_KINDS = {
+    "N分钟N球": 1, "N轮不胜/连败": 3, "伤退/赛季报销": 3, "积分/分差": 5,
+    "第N分钟": 3, "红牌/罚下": 6, "补时/读秒": 3, "让球逆转": 1,
+    "连丢/连进N球": 1, "追平/逆转": 6, "退场/离场": 4, "门将扑救": 1,
+}
+# 头部最优账号（对标对象，中位阅读 5,526，锚点覆盖全账号最高）
+HEAD_BEST_ACCOUNT = "英超那些事"
+FROZEN_HEAD_BEST = {"n": 14, "anchors": 6, "coverage": 42.9}
+
+# 「指标+双值」单条规则在冻结语料上的命中数 = 0。
+#
+# 为什么单独冻这一个数字：它被并进 `anchor_kinds` 后，「整体 28 篇」这个总数**看不出**
+# 它是否被悄悄放宽（放宽到能认单值陈述时，总数会涨，但如果同时删了别的词就会互相抵消）。
+# 冻结语料里有 5 条标题含指标名（`25次丢球权` / `15次射正` / `10次扑救`…），
+# 全部是**值在名前或单值陈述**，所以「命中 0」是个有料的负数，不是空集碰巧。
+FROZEN_METRIC_PAIR_HITS = 0
+FROZEN_METRIC_WORD_TITLES = 5      # 参照值：语料里含指标名的条数（只展示，不断言）
+
+# 目标锚点覆盖率 = 头部最优账号覆盖率**向上取最近 5 的倍数**。
+#
+# 这条派生规则能复现历史值，所以不是拍脑袋：11-01 测得英超那些事 35.7%，
+# ceil(35.7/5)×5 = 40 —— 当时的 40% 正是这么来的；今天同一把尺子下它升到 42.9%
+# （11-03/11-11/12-09 三次补词表各多认了一篇），同一规则自然给出 45。
+#
+# **不许改成「我方当前通过率 + N」**：我方是被改造对象，通过率随供给侧注入上涨，
+# 拿它当基准会把改造成功反过来判成「尺子做紧」（11-23 起真红过一次）。
+TARGET_ANCHOR_COVERAGE = float(math.ceil(FROZEN_HEAD_BEST["coverage"] / 5) * 5)
 # 疑问收尾限额（计划 P0-1 第 3 条原文：任意 14 天内 ≤2 篇）
 MAX_QUESTION_PER_WINDOW = 2
 # 样本下限：少于这个数就**不下结论**（不是「判通过」——见 check_anchor_coverage 的三态）
@@ -148,6 +195,163 @@ def check_wordlist() -> dict:
         detail.append("✅ 负向验证：清空词表 → 锚点判定失败（说明判定真的在读词表）")
 
     return {"item": "锚点词表与自检", "ok": ok, "detail": detail}
+
+
+def _head_corpus() -> tuple[list[str], dict[str, list[str]]]:
+    """读冻结语料（头部三账号图文标题，unit=阅读）。抽不到就返回空，不编。
+
+    `benchmark_peers` 在 scripts/ 下：命令行跑时 sys.path[0] 就是它，
+    但被 importlib 加载（测试）时不是 —— 所以这里显式补一下，
+    否则「读不到语料」会被误当成「语料为空」，判定一路 pending。
+    """
+    sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
+    import benchmark_peers as bp
+
+    per: dict[str, list[str]] = {}
+    for f in sorted(FROZEN_CORPUS_DIR.glob("*.txt")):
+        try:
+            rows = bp.parse_home_text(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        per[f.stem] = [str(r.get("title") or "") for r in rows
+                       if r.get("unit") == "阅读" and (r.get("title") or "").strip()]
+    titles = [t for ts in per.values() for t in ts]
+    return titles, per
+
+
+def check_ruler_frozen() -> dict:
+    """A2. 尺子基准冻结（硬项）—— 同语料、同计数；变了就必须重新校准。
+
+    为什么必须硬：锚点覆盖率是「≥目标值」的达标型指标，词表每加一类都会让这个数字
+    变容易。「加一条规则 + 什么都不说」在报告里看起来和「标题真的变好了」完全一样。
+    所以把**语料指纹 + 命中篇数 + 分类计数**一起冻住：
+      · 语料换了（篇数/sha1 变）→ 先重新冻结，不许拿旧数字硬比；
+      · 命中数变了（同一份语料）→ 尺子动了，必须走「重新校准 + 更新冻结值 + 记录来源」。
+    这条检查的失败**不代表改坏了**，只代表「还没走流程」。
+    """
+    try:
+        titles, per = _head_corpus()
+    except Exception as e:                                   # pragma: no cover
+        return {"item": "尺子基准冻结", "ok": None, "pending": True,
+                "detail": [f"⏸ 读不到冻结语料（{e}）—— 未判定（非通过）"]}
+    if not titles:
+        return {"item": "尺子基准冻结", "ok": None, "pending": True,
+                "detail": [f"⏸ 冻结语料为空（{FROZEN_CORPUS_DIR}）—— 未判定（非通过）"]}
+
+    sha = hashlib.sha1("\n".join(sorted(titles)).encode("utf-8")).hexdigest()
+    cov = title_gate.coverage(titles)
+    anchors = cov["anchors"] or 0
+    detail, ok = [], True
+
+    if len(titles) != FROZEN_HEAD_N or sha != FROZEN_HEAD_SHA1:
+        ok = False
+        detail.append(f"❌ 冻结语料变了：{len(titles)} 篇 / sha1 {sha[:12]}…，"
+                      f"冻结值 {FROZEN_HEAD_N} 篇 / {FROZEN_HEAD_SHA1[:12]}… —— "
+                      f"语料更新后必须重新冻结，否则「尺子有没有变」无从判断")
+    else:
+        detail.append(f"✅ 语料指纹一致（{FROZEN_HEAD_N} 篇 / sha1 {sha[:12]}…，"
+                      f"冻结于 {FROZEN_AT}）")
+
+    if anchors != FROZEN_HEAD_ANCHORS:
+        ok = False
+        detail.append(f"❌ 尺子漂移：同一份语料命中 {anchors} 篇（{cov['anchor_coverage']}%），"
+                      f"冻结值 {FROZEN_HEAD_ANCHORS} 篇 —— 词表改动必须走"
+                      f"「重新校准 → 更新 FROZEN_HEAD_* → docs/audit 记录来源」")
+    else:
+        detail.append(f"✅ 命中篇数与冻结值一致（{anchors}/{len(titles)} = "
+                      f"{cov['anchor_coverage']}%）")
+
+    got = dict(cov["anchor_kinds"] or {})
+    added = sorted(set(got) - set(FROZEN_HEAD_ANCHOR_KINDS))
+    removed = sorted(set(FROZEN_HEAD_ANCHOR_KINDS) - set(got))
+    changed = sorted(k for k in set(got) & set(FROZEN_HEAD_ANCHOR_KINDS)
+                     if got[k] != FROZEN_HEAD_ANCHOR_KINDS[k])
+    if added or removed or changed:
+        ok = False
+        bits = []
+        if added:
+            bits.append("新增命中 " + "、".join(f"{k}×{got[k]}" for k in added))
+        if removed:
+            bits.append("不再命中 " + "、".join(removed))
+        if changed:
+            bits.append("计数变化 " + "、".join(
+                f"{k} {FROZEN_HEAD_ANCHOR_KINDS[k]}→{got[k]}" for k in changed))
+        detail.append("❌ 分类计数与冻结值不一致：" + "；".join(bits))
+    else:
+        detail.append(f"✅ 分类计数一致（{len(FROZEN_HEAD_ANCHOR_KINDS)} 类）")
+
+    # 单条规则的负向指纹：「指标+双值」不许在冻结语料上认单值陈述
+    _pat = dict(title_features.PROCESS_ANCHOR_PATTERNS).get("指标+双值")
+    _tok = re.compile("|".join(title_features._METRIC_TOKENS))
+    word_titles = sum(1 for t in titles if _tok.search(t))
+    pair_hits = sum(1 for t in titles if _pat and re.search(_pat, t))
+    if pair_hits != FROZEN_METRIC_PAIR_HITS:
+        ok = False
+        detail.append(f"❌「指标+双值」在冻结语料上命中 {pair_hits} 篇（冻结值 "
+                      f"{FROZEN_METRIC_PAIR_HITS}）：语料里含指标名的 {word_titles} 篇全是"
+                      f"「值在名前/单值」，被认出来说明规则放宽到不要求 A 对 B 了")
+    else:
+        detail.append(f"✅「指标+双值」负向指纹一致：语料含指标名 {word_titles} 篇"
+                      f"（参照值 {FROZEN_METRIC_WORD_TITLES}），命中 "
+                      f"{pair_hits} 篇（冻结值 {FROZEN_METRIC_PAIR_HITS}）")
+
+    best = per.get(HEAD_BEST_ACCOUNT) or []
+    if best:
+        bc = title_gate.coverage(best)
+        cur = bc["anchor_coverage"]
+        if (bc["n"], bc["anchors"]) != (FROZEN_HEAD_BEST["n"], FROZEN_HEAD_BEST["anchors"]):
+            ok = False
+            detail.append(f"❌ 头部最优账号（{HEAD_BEST_ACCOUNT}）覆盖变了："
+                          f"{bc['anchors']}/{bc['n']} = {cur}%，冻结值 "
+                          f"{FROZEN_HEAD_BEST['anchors']}/{FROZEN_HEAD_BEST['n']} = "
+                          f"{FROZEN_HEAD_BEST['coverage']}% —— 目标值由它派生，必须同步重算")
+        else:
+            detail.append(f"✅ 头部最优账号 {HEAD_BEST_ACCOUNT}：{bc['anchors']}/{bc['n']} = "
+                          f"{cur}%（冻结值 {FROZEN_HEAD_BEST['coverage']}%）")
+    else:
+        detail.append(f"⚠️ 冻结语料里没有 {HEAD_BEST_ACCOUNT}，目标值无法复核（不算通过）")
+
+    detail.append(f"目标值 {TARGET_ANCHOR_COVERAGE:.0f}% = ceil(头部最优 "
+                  f"{FROZEN_HEAD_BEST['coverage']}% ÷ 5) × 5"
+                  f"（同一规则复现 11-01 的 40% = ceil(35.7÷5)×5）")
+    return {"item": "尺子基准冻结", "ok": ok, "detail": detail,
+            "value": anchors, "frozen": FROZEN_HEAD_ANCHORS,
+            "target": TARGET_ANCHOR_COVERAGE}
+
+
+def check_metric_sync() -> dict:
+    """A3. 指标表与锚点口径一致（**告警**，不阻断）。
+
+    「指标+双值」这条锚点用的指标名内联在 `title_features._METRIC_TOKENS`（尺子必须
+    可冻结，不能现读配置）。代价是可能和 `config/metric_sheet.yaml` 悄悄分叉：
+    配置里新加一个成对指标，锚点却认不出来 —— 那是能力没接上，不是尺子变松。
+    所以做成告警级双向核对：漏了会提示，但不拦发布。
+    """
+    try:
+        import metric_sheet
+    except Exception as e:                                   # pragma: no cover
+        return {"item": "指标表与锚点口径一致（告警）", "ok": None, "advisory": True,
+                "detail": [f"⏸ 读不到 metric_sheet（{e}）—— 未判定"]}
+    ms = metric_sheet.metrics()
+    if not ms:
+        return {"item": "指标表与锚点口径一致（告警）", "ok": None, "advisory": True,
+                "detail": ["⏸ 指标表为空 —— 未判定"]}
+    alias = set()
+    for m in ms:
+        alias.add(str(m["name"]))
+        alias.update(str(a) for a in (m.get("aliases") or []) if a)
+    tokens = set(title_features._METRIC_TOKENS)
+    pair_names = [str(m["name"]) for m in ms if m.get("pair")]
+    missing = [n for n in pair_names if n not in tokens]
+    extra = sorted(tokens - alias)
+    detail = [f"指标表 {len(ms)} 项，其中成对 {len(pair_names)} 项；锚点词表 {len(tokens)} 个写法"]
+    detail.append(("✅ 成对指标全部能被锚点识别" if not missing else
+                   f"⚠️ 成对指标未纳入锚点口径：{'、'.join(missing)}"
+                   f"（要纳入就走校准流程；不想纳入就把它标成 pair: false）"))
+    if extra:
+        detail.append(f"⚠️ 锚点里有指标表未定义的写法（可能已改名）：{'、'.join(extra)}")
+    return {"item": "指标表与锚点口径一致（告警）", "ok": not missing and not extra,
+            "advisory": True, "detail": detail}
 
 
 def check_fact_layer() -> dict:
@@ -259,7 +463,8 @@ def check_anchor_coverage(days: int) -> dict:
 
     pct = cov["anchor_coverage"]
     detail = [f"样本 {cov['n']} 篇，锚点覆盖 {cov['anchors']}/{cov['n']} = {pct}%"
-              f"（目标 ≥{TARGET_ANCHOR_COVERAGE:.0f}%，对标英超那些事 35.7%）"]
+              f"（目标 ≥{TARGET_ANCHOR_COVERAGE:.0f}%，由头部最优账号 "
+              f"{HEAD_BEST_ACCOUNT} {FROZEN_HEAD_BEST['coverage']}% 派生）"]
     if cov["anchor_kinds"]:
         top = sorted(cov["anchor_kinds"].items(), key=lambda kv: -kv[1])
         detail.append("命中类别：" + "、".join(f"{k}×{v}" for k, v in top))
@@ -504,7 +709,8 @@ def check_anchor_trend(days: int = 7) -> dict:
 
 
 def verify(days: int = 7) -> dict:
-    checks = [check_wordlist(), check_fact_layer(), check_anchor_coverage(days),
+    checks = [check_wordlist(), check_ruler_frozen(), check_metric_sync(),
+              check_fact_layer(), check_anchor_coverage(days),
               check_question_quota(), check_wired(), check_anchor_trend(min(days, 7))]
     # 三态：ok is False → 失败；ok is None → 未判定（非通过）；ok is True → 通过。
     # 旧实现用 advisory 把「未判定」整个排除，结果样本不足被当成通过——

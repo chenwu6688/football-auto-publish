@@ -12,9 +12,11 @@
 
 - **不提供数值**：本模块只统一「这个指标叫什么、算不算成对」，
   数值一律来自素材。拿不到就是拿不到，这里不补默认值。
-- **不参与锚点判定**：`anchor` 恒为 False，锚点口径唯一来源是
-  `title_features.PROCESS_ANCHOR_PATTERNS`（12-04 冻结基准）。
-  本模块新增指标**不得**被用来放松标题锚点尺子。
+- **不参与锚点判定**：锚点口径唯一来源是 `title_features.PROCESS_ANCHOR_PATTERNS`。
+  本模块只统一「这个指标叫什么」。2026-12-09 起「指标 + A 对 B」算过程锚点
+  （`控球率35%-65%`），但**判定在 title_features**（词表内联、基准冻结）；
+  在这里加一个指标**不得**被视为放松尺子，两边一致性由
+  `verify_title_anchor` 的 A3 项（告警）与单测双向核对。
 
 命令行：
     python3 metric_sheet.py --selftest
