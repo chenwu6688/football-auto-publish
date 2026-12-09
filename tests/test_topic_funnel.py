@@ -86,6 +86,18 @@ class TestRecord(_TempLedger):
         rec = self.record(stages=[("llm", 5), ("dedup", 3, {"跨天": 2})])
         self.assertEqual(rec["stages"]["dedup"]["detail"], {"跨天": 2})
 
+    def test_nested_detail_kept_as_is(self):
+        """嵌套 detail（如 category 层的「类型分布」）必须原样落盘。
+
+        2026-12-09 加这条是因为 data 槽降级只能看到结果、看不到候选类型构成，
+        补了「类型分布」「数据型候选」两个键；它们要是被字符串化，埋点等于白加。
+        """
+        dist = {"热点球评": 3, "数据对比": 0}
+        rec = self.record(stages=[("category", 3, {"类型分布": dist, "数据型候选": 0})])
+        d = rec["stages"]["category"]["detail"]
+        self.assertEqual(d["类型分布"], dist)
+        self.assertEqual(d["数据型候选"], 0)
+
     def test_status_recorded(self):
         tf.begin(TODAY)
         tf.stage("llm", 1)

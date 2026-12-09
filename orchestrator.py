@@ -813,8 +813,19 @@ def select_topics(match_data, topic_history=None, preferred_types=None, season_w
     # R11 结论落地：有效选题（转会官宣/冲突舆情/中国足球）优先，战报比分减产
     topics, _cat_dropped = topic_category.prioritize(topics)
     # 漏斗第 4 层：类别层过滤（禁发类型 + topic_category 的战报比分软上限）
+    #
+    # 2026-12-09：加「类型分布」与「数据型候选」。此前这一层只记剩余条数，
+    # 于是「data 槽降级」只能看到结果（本批少写 1 篇），看不到原因——
+    # 53/82 批降级的排查被迫靠重跑复现。候选池里到底有没有数据型，
+    # 必须在**过滤之后**留一个数，否则「没供给」和「被规则砍了」分不清。
+    _type_dist: dict[str, int] = {}
+    for _t in topics:
+        _k = content_mix.type_of(_t, default="未分类")
+        _type_dist[_k] = _type_dist.get(_k, 0) + 1
     _funnel("category", len(topics), 禁发=len(_banned),
-            战报比分软上限=len(_cat_dropped or []))
+            战报比分软上限=len(_cat_dropped or []),
+            类型分布=_type_dist,
+            数据型候选=_type_dist.get("数据对比", 0) + _type_dist.get("排行榜", 0))
 
     # ── P1-4 / P1-6 / 维度4 / 维度2: 非阻断监控（标题钩子 / 类型平衡 / 共鸣角度 / 系列连载）──
     warn_title_hook_distribution(topics)
