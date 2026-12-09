@@ -21,6 +21,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import write_failure_reason as wfr  # noqa: E402
 
+import wxpusher_notify  # noqa: E402  （统一推送口径：受理校验/分类/重试/留证）
+
 WXPUSHER_API = "https://wxpusher.zjiecode.com/api/send/message"
 
 
@@ -41,13 +43,11 @@ def main() -> int:
     if not token or not uid:
         print("未配置 WXPUSHER_APPTOKEN / WXPUSHER_UID，跳过推送：\n" + content)
         return 0
-    try:
-        import requests
-        r = requests.post(WXPUSHER_API, json={"appToken": token, "content": content,
-                                             "contentType": 1, "uids": [uid]}, timeout=20)
-        print(f"告警已发送: HTTP {r.status_code} {r.text[:120]}")
-    except Exception as e:  # 告警失败不得再抛，避免掩盖原始失败
-        print(f"告警发送失败: {e}\n{content}")
+    # 2026-12-09：统一走 wxpusher_notify。旧版只 print HTTP 200，
+    # code=1001「appToken不正确」被误报成「告警已发送」。失败仍不阻断。
+    result = wxpusher_notify.send(token, uid, "足球自媒体 ⚠️ 批次失败告警", content)
+    print(f"告警推送结果: {result['kind']} "
+          f"(HTTP {result.get('http_status')} code={result.get('code')})")
     return 0
 
 

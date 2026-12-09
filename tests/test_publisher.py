@@ -10,6 +10,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 
+def _isolate_wxpusher_evidence(monkeypatch):
+    """推送落证必须隔离到 tempfile，绝不污染 data/audit（台账隔离纪律）。"""
+    import wxpusher_notify as wn
+    monkeypatch.setattr(wn, "EVIDENCE_PATH", Path(tempfile.mkdtemp()) / "evidence.json")
+
+
 def test_strip_ai_parentheticals():
     """Should remove only AI-cliche parenthetical patterns, not generic content."""
     from publisher import strip_ai_parentheticals
@@ -152,8 +158,9 @@ def test_publisher_importable():
     print("  PASS test_publisher_importable")
 
 
-def test_send_wxpusher_noop():
+def test_send_wxpusher_noop(monkeypatch):
     """send_wxpusher should not crash when no credentials configured."""
+    _isolate_wxpusher_evidence(monkeypatch)
     from publisher import send_wxpusher
     # Should not raise when WXPUSHER_APPTOKEN is empty
     send_wxpusher("test title", "test content")
@@ -187,25 +194,36 @@ def test_send_wxpusher_records_api_result(monkeypatch, capsys):
         def json(self):
             return {"code": 1000, "msg": "处理成功"}
 
-    monkeypatch.setattr(pub.requests, "post", lambda *a, **k: Resp())
-    pub.send_wxpusher("t", "c")
-    assert "推送已受理" in capsys.readouterr().out
+    # 2026-12-09 起统一走 wxpusher_notify：文案由 KIND_DETAIL 单点定义，
+    # 这里断言 kind 而非旧版硬编码文案；行为等价且更严（多了分类和留证）。
+    import tempfile
+    import wxpusher_notify as wn
+    monkeypatch.setattr(wn, "EVIDENCE_PATH",
+                        Path(tempfile.mkdtemp()) / "evidence.json")
+
+    monkeypatch.setattr(wn.requests, "post", lambda *a, **k: Resp())
+    r = pub.send_wxpusher("t", "c")
+    assert r["kind"] == "accepted"
+    assert "accepted" in capsys.readouterr().out
 
     class BadResp(Resp):
         def json(self):
             return {"code": 1003, "msg": "token 无效"}
 
-    monkeypatch.setattr(pub.requests, "post", lambda *a, **k: BadResp())
-    pub.send_wxpusher("t", "c")
+    monkeypatch.setattr(wn.requests, "post", lambda *a, **k: BadResp())
+    r = pub.send_wxpusher("t", "c")
     out = capsys.readouterr().out
-    assert "推送未受理" in out and "1003" in out, f"API 拒收必须留下 code：{out}"
+    assert r["kind"] == "uid_invalid" and "uid_invalid" in out, \
+        f"API 拒收必须分类并留 code：{out}"
 
     def boom(*a, **k):
         raise RuntimeError("network down")
 
-    monkeypatch.setattr(pub.requests, "post", boom)
-    pub.send_wxpusher("t", "c")  # 不得抛异常
-    assert "推送异常" in capsys.readouterr().out
+    monkeypatch.setattr(wn.requests, "post", boom)
+    monkeypatch.setattr(wn.time, "sleep", lambda s: None)
+    r = pub.send_wxpusher("t", "c")  # 不得抛异常
+    assert r["kind"] == "network_error"
+    assert "network_error" in capsys.readouterr().out
 
 
 def test_publisher_no_dead_code_in_else():
@@ -248,7 +266,8 @@ if __name__ == "__main__":
         ("extract_images: finds image paths", test_extract_images),
         ("extract_images: empty for no images", test_extract_images_none),
         ("import: all key functions importable", test_publisher_importable),
-        ("send_wxpusher: no-op without credentials", test_send_wxpusher_noop),
+        # send_wxpusher_noop / records_api_result 需要 pytest 的 monkeypatch
+        # 隔离推送台账，只由 pytest 收录；自定义 runner 不直接调用。
         ("publish step injects WxPusher secrets", test_publish_step_injects_wxpusher_secrets),
         ("#6 bugfix: no dead code in login else-branch", test_publisher_no_dead_code_in_else),
     ]

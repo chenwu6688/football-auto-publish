@@ -26,6 +26,7 @@ from utils import (retry, call_llm, safe_json_loads, load_prompt_template,
                    call_llm_json, QuotaExhaustedError)
 from logger import log
 import degrade
+import wxpusher_notify
 import supply_mix
 import batch_mix
 import content_mix  # 内容类型归一（唯一口径）：判定「这一型是否已经写过」必须走它
@@ -320,33 +321,13 @@ def _apply_performance_boost(weights):
 
 
 def send_wxpusher(title, content):
-    """生成结果通知。与 publisher.py 同口径：缺凭据或未受理必须留证，异常不阻断。
+    """生成结果通知。统一走 wxpusher_notify，与 publisher.py 完全同口径。
 
-    2026-12-08：原来无凭据直接 return、成功也不看 code，导致「收不到推送」
-    在 Actions 日志里查不到任何证据。只认 WxPusher 的 code==1000 为已受理。
+    2026-12-09：自检落盘证据 code=1001「appToken不正确」证明推送一直被拒收，
+    旧实现只判 HTTP 200 把凭证失效藏成「成功」。统一模块负责 code 校验、
+    失败分类（凭证不重试/网络退避重试）与送达留证；失败不改主任务退出码。
     """
-    if not WXPUSHER_APPTOKEN or not WXPUSHER_UID:
-        print("  ⚠️ WxPusher 未配置（WXPUSHER_APPTOKEN / WXPUSHER_UID 缺失），跳过推送")
-        return
-    try:
-        r = requests.post(
-            "https://wxpusher.zjiecode.com/api/send/message",
-            json={"appToken": WXPUSHER_APPTOKEN, "content": f"{title}\n\n{content}",
-                  "contentType": 1, "uids": [WXPUSHER_UID]},
-            timeout=10,
-        )
-        try:
-            body = r.json()
-        except Exception:
-            body = {}
-        code = body.get("code")
-        if r.status_code == 200 and code == 1000:
-            print(f"  ✅ WxPusher 推送已受理：{title}")
-        else:
-            print(f"  ⚠️ WxPusher 推送未受理：HTTP {r.status_code} code={code} "
-                  f"msg={body.get('msg')}（不影响生成结果）")
-    except Exception as e:
-        print(f"  ⚠️ WxPusher 推送异常：{e}（不影响生成结果）")
+    return wxpusher_notify.send(WXPUSHER_APPTOKEN, WXPUSHER_UID, title, content)
 
 
 def _resolve_batch_quota(batch_mode, date_str):

@@ -23,11 +23,12 @@ import time
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
-import requests
-
 ROOT = Path(__file__).resolve().parent.parent
 AUDIT = ROOT / "data" / "audit" / "wxpusher_selfcheck_latest.json"
-API = "https://wxpusher.zjiecode.com/api/send/message"
+sys.path.insert(0, str(ROOT))
+import wxpusher_notify  # noqa: E402  （受理判定单一口径）
+
+API = wxpusher_notify.API
 
 
 def now_bj() -> str:
@@ -36,10 +37,8 @@ def now_bj() -> str:
 
 
 def mask(value: str) -> str:
-    """只留前 3 位和长度，绝不泄露明文。"""
-    if not value:
-        return ""
-    return f"{value[:3]}*** (len={len(value)})"
+    """只留前 3 位和长度，绝不泄露明文（单一口径在 wxpusher_notify）。"""
+    return wxpusher_notify.mask(value)
 
 
 def build_evidence(token: str, uid: str) -> dict:
@@ -55,29 +54,24 @@ def build_evidence(token: str, uid: str) -> dict:
 
 
 def probe(token: str, uid: str, evidence: dict) -> dict:
-    """发一条自检消息，把 HTTP 状态 + 业务 code/msg 写进证据。"""
+    """发一条自检消息，把 HTTP 状态 + 业务 code/msg 写进证据。
+
+    受理判定与重试策略单一定义在 wxpusher_notify，这里只做证据格式转换。
+    """
     content = (f"足球自媒体 · 推送通道自检\n"
                f"时间: {evidence['checked_at_bj']} (北京时间)\n"
                f"收到这条说明凭据有效、消息已受理。"
                f"若手机仍无通知，问题在微信侧关注状态或通知权限。")
-    try:
-        r = requests.post(API, json={"appToken": token, "content": content,
-                                     "contentType": 1, "uids": [uid]}, timeout=15)
-        try:
-            body = r.json()
-        except Exception:
-            body = {}
-        evidence.update({
-            "http_status": r.status_code,
-            "code": body.get("code"),
-            "msg": body.get("msg"),
-            "success_field": body.get("success"),
-            # code==1000 只代表受理，不代表送达；送达必须看手机。
-            "result": "accepted" if r.status_code == 200 and body.get("code") == 1000
-                      else "rejected",
-        })
-    except Exception as e:
-        evidence.update({"result": "network_error", "error": str(e)[:300]})
+    result = wxpusher_notify.send(token, uid, "足球自媒体 · 推送通道自检", content,
+                                  verbose=False)
+    evidence.update({
+        "http_status": result.get("http_status"),
+        "code": result.get("code"),
+        "msg": result.get("msg"),
+        "result": result["kind"],   # accepted / credential_invalid / ...
+        "detail": wxpusher_notify.KIND_DETAIL.get(result["kind"], ""),
+        "attempts": result.get("attempts"),
+    })
     return evidence
 
 

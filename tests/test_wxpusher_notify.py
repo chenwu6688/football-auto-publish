@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""WxPusher 统一推送模块测试。
+
+场景覆盖：正常推送 / 异常重试 / 重复推送 / 边界（缺凭据、拒收、凭证失效不重试、
+落盘脱敏、推送失败不影响调用方）。全部 mock，不发真消息。
+"""
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+import wxpusher_notify as wn  # noqa: E402
+
+
+class FakeResp:
+    def __init__(self, status: int, body: dict):
+        self.status_code = status
+        self._body = body
+
+    def json(self):
+        return self._body
+
+
+class TestClassify(unittest.TestCase):
+    def test_accepted_only_on_http200_code1000(self):
+        self.assertEqual(wn.classify(200, 1000), "accepted")
+        self.assertEqual(wn.classify(200, 1001), "credential_invalid")
+        self.assertEqual(wn.classify(200, 1002), "uid_invalid")
+        self.assertEqual(wn.classify(200, 1003), "uid_invalid")
+        self.assertEqual(wn.classify(200, 9999), "rejected")
+        self.assertEqual(wn.classify(500, 1000), "network_error")
+        self.assertEqual(wn.classify(429, None), "rejected")
+        self.assertEqual(wn.classify(None, None, "timeout"), "network_error")
+
+    def test_negative_selftest_classifier_is_not_tautology(self):
+        """负向：抹掉 code 判定后必须转红，证明分类真的在看响应。"""
+        self.assertNotEqual(wn.classify(200, 1001), wn.classify(200, 1000))
+        self.assertNotEqual(wn.classify(500, 1000), wn.classify(200, 1000))
+
+
+class TestSend(unittest.TestCase):
+    def setUp(self):
+        self._tmpdir = tempfile.TemporaryDirectory()
+        self.tmp = Path(self._tmpdir.name) / "wxpusher_evidence.json"
+        self.patched = mock.patch.object(wn, "EVIDENCE_PATH", self.tmp)
+        self.patched.start()
+        self.evidence = lambda: json.loads(self.tmp.read_text(encoding="utf-8"))
+
+    def tearDown(self):
+        self.patched.stop()
+        self._tmpdir.cleanup()
+
+    # ---------- 正常推送 ----------
+    def test_normal_push_accepted_and_recorded(self):
+        with mock.patch.object(wn.requests, "post",
+                               return_value=FakeResp(200, {"code": 1000, "msg": "处理成功"})) as p:
+            r = wn.send("AT_token", "UID_1", "标题", "正文", verbose=False)
+        self.assertTrue(r["ok"])
+        self.assertEqual(r["kind"], "accepted")
+        self.assertEqual(r["attempts"], 1)
+        p.assert_called_once()
+        ev = self.evidence()
+        self.assertTrue(ev["ok"])
+        self.assertEqual(ev["kind"], "accepted")
+
+    def test_evidence_masks_credentials(self):
+        with mock.patch.object(wn.requests, "post",
+                               return_value=FakeResp(200, {"code": 1000})):
+            wn.send("AT_supersecrettoken", "UID_abcdef", "标题", "正文", verbose=False)
+        ev = self.evidence()
+        self.assertNotIn("supersecrettoken", json.dumps(ev))
+        self.assertNotIn("abcdef", json.dumps(ev))
+        self.assertTrue(ev["token_masked"].startswith("AT_***"))
+
+    # ---------- 异常重试 ----------
+    def test_network_error_retries_then_succeeds(self):
+        calls = []
+
+        def flaky(*a, **k):
+            calls.append(1)
+            if len(calls) == 1:
+                raise OSError("connection reset")
+            return FakeResp(200, {"code": 1000})
+
+        with mock.patch.object(wn.requests, "post", side_effect=flaky), \
+             mock.patch.object(wn.time, "sleep") as sleep:
+            r = wn.send("AT_t", "UID_1", "标题", "正文", verbose=False)
+        self.assertTrue(r["ok"])
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(r["attempts"], 2)
+        sleep.assert_called_once_with(1)
+
+    def test_network_error_exhausts_retries(self):
+        with mock.patch.object(wn.requests, "post", side_effect=OSError("down")), \
+             mock.patch.object(wn.time, "sleep") as sleep:
+            r = wn.send("AT_t", "UID_1", "标题", "正文", retries=2, verbose=False)
+        self.assertFalse(r["ok"])
+        self.assertEqual(r["kind"], "network_error")
+        self.assertEqual(r["attempts"], 3)
+        self.assertEqual(sleep.call_count, 2)
+
+    def test_server_5xx_is_retryable(self):
+        with mock.patch.object(wn.requests, "post",
+                               return_value=FakeResp(503, {"code": 1000})), \
+             mock.patch.object(wn.time, "sleep"):
+            r = wn.send("AT_t", "UID_1", "标题", "正文", retries=1, verbose=False)
+        self.assertEqual(r["kind"], "network_error")
+        self.assertEqual(r["attempts"], 2)
+
+    # ---------- 凭证失效不重试 ----------
+    def test_bad_token_does_not_retry(self):
+        """code=1001 重试一百次也没用——这正是两周静默拒收的根因。"""
+        with mock.patch.object(wn.requests, "post",
+                               return_value=FakeResp(200, {"code": 1001,
+                                                           "msg": "appToken不正确"})) as p:
+            r = wn.send("AT_bad", "UID_1", "标题", "正文", retries=3, verbose=False)
+        self.assertFalse(r["ok"])
+        self.assertEqual(r["kind"], "credential_invalid")
+        self.assertEqual(r["attempts"], 1)
+        p.assert_called_once()
+        self.assertIn("appToken", self.evidence()["detail"])
+
+    def test_bad_uid_does_not_retry(self):
+        with mock.patch.object(wn.requests, "post",
+                               return_value=FakeResp(200, {"code": 1002})) as p:
+            r = wn.send("AT_t", "UID_bad", "标题", "正文", retries=3, verbose=False)
+        self.assertEqual(r["kind"], "uid_invalid")
+        p.assert_called_once()
+
+    # ---------- 重复推送 ----------
+    def test_duplicate_skipped_in_same_process(self):
+        seen = set()
+        with mock.patch.object(wn.requests, "post",
+                               return_value=FakeResp(200, {"code": 1000})) as p:
+            r1 = wn.send("AT_t", "UID_1", "同一条", "正文", seen=seen, verbose=False)
+            r2 = wn.send("AT_t", "UID_1", "同一条", "正文", seen=seen, verbose=False)
+        self.assertEqual(r1["kind"], "accepted")
+        self.assertEqual(r2["kind"], "duplicate_skipped")
+        p.assert_called_once()  # 真只发了一次
+
+    def test_duplicate_not_skipped_when_first_rejected(self):
+        """第一次被拒收就不该记入 seen，否则真消息被吞。"""
+        seen = set()
+        with mock.patch.object(wn.requests, "post",
+                               side_effect=[FakeResp(200, {"code": 1001}),
+                                            FakeResp(200, {"code": 1000})]) as p:
+            wn.send("AT_t", "UID_1", "同一条", "正文", seen=seen, verbose=False)
+            r2 = wn.send("AT_t", "UID_1", "同一条", "正文", seen=seen, verbose=False)
+        self.assertEqual(r2["kind"], "accepted")
+        self.assertEqual(p.call_count, 2)
+
+    # ---------- 边界场景 ----------
+    def test_missing_credentials_no_network_call(self):
+        with mock.patch.object(wn.requests, "post") as p:
+            r = wn.send("", "", "标题", "正文", verbose=False)
+        self.assertEqual(r["kind"], "missing_credentials")
+        self.assertFalse(r["ok"])
+        p.assert_not_called()
+        self.assertEqual(self.evidence()["kind"], "missing_credentials")
+
+    def test_send_never_raises_on_record_failure(self):
+        """落盘炸了不能掩盖推送结果，也不能抛给主任务。"""
+        with mock.patch.object(wn.requests, "post",
+                               return_value=FakeResp(200, {"code": 1000})), \
+             mock.patch.object(Path, "write_text", side_effect=OSError("disk full")):
+            r = wn.send("AT_t", "UID_1", "标题", "正文", verbose=False)
+        self.assertTrue(r["ok"])
+
+    def test_malformed_json_is_rejected_not_crash(self):
+        resp = FakeResp(200, {})
+        resp.json = mock.Mock(side_effect=ValueError("not json"))
+        with mock.patch.object(wn.requests, "post", return_value=resp):
+            r = wn.send("AT_t", "UID_1", "标题", "正文", verbose=False)
+        self.assertEqual(r["kind"], "rejected")
+        self.assertFalse(r["ok"])
+
+    def test_zero_retries_means_one_attempt(self):
+        with mock.patch.object(wn.requests, "post", side_effect=OSError("down")):
+            r = wn.send("AT_t", "UID_1", "标题", "正文", retries=0, verbose=False)
+        self.assertEqual(r["attempts"], 1)
+
+
+class TestWiring(unittest.TestCase):
+    """所有推送入口必须走统一模块——防止两套 code 判定再次分叉。"""
+
+    def test_publisher_and_orchestrator_delegate_to_unified_module(self):
+        import orchestrator
+        import publisher
+        for mod in (publisher, orchestrator):
+            src = Path(mod.__file__).read_text(encoding="utf-8")
+            self.assertIn("wxpusher_notify.send(", src,
+                          f"{mod.__name__} 的 send_wxpusher 未走统一模块")
+
+    def test_command_line_scripts_use_unified_module(self):
+        for rel in ("scripts/send_wxpusher.py", "scripts/notify_failure.py",
+                    "scripts/wxpusher_selfcheck.py"):
+            src = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertIn("wxpusher_notify", src, f"{rel} 未接统一模块")
+
+
+if __name__ == "__main__":
+    unittest.main()

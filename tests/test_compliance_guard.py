@@ -94,8 +94,12 @@ class TestBreakerBlocksCurrentBatch(unittest.TestCase):
         """发布边界硬闸：熔断中 publish_all 直接退出（先于登录态检查）。"""
         import compliance_guard as cg
         import publisher as pub
+        import wxpusher_notify as wn
         cg.record_violation(cg.FALSE_CONTENT, "单测熔断", date="2026-10-14", path=self.tmp)
         orig = cg.STATE_PATH
+        # 熔断分支会发 WxPusher 通知；台账必须隔离，绝不写 data/audit
+        orig_evidence = wn.EVIDENCE_PATH
+        wn.EVIDENCE_PATH = Path(tempfile.mkdtemp()) / "evidence.json"
         cg.STATE_PATH = self.tmp
         try:
             with self.assertRaises(SystemExit) as ctx:
@@ -103,6 +107,7 @@ class TestBreakerBlocksCurrentBatch(unittest.TestCase):
             self.assertEqual(ctx.exception.code, 1)
         finally:
             cg.STATE_PATH = orig
+            wn.EVIDENCE_PATH = orig_evidence
 
     def test_publisher_passes_gate_when_clear(self):
         """未熔断时熔断闸不得误伤：越过闸门与登录态检查，进入发布流程。"""
