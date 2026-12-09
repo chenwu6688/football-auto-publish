@@ -403,23 +403,26 @@ class TestPayloadShape(unittest.TestCase):
 
         return sent, mock.patch.object(wn.requests, "post", fake_post)
 
-    def test_title_not_repeated_when_body_already_starts_with_it(self):
+    def test_body_drops_leading_title_line(self):
+        """自检正文首行就是标题：去掉那一行，别让正文再重复一遍。"""
         sent, patcher = self._capture()
         with patcher:
             wn.send(self.token, self.uid, "足球自媒体 · 推送通道自检",
                     "足球自媒体 · 推送通道自检\n时间: 11:24", verbose=False,
                     evidence_path=self.ev)
-        self.assertEqual(sent["content"].count("足球自媒体 · 推送通道自检"), 1,
-                         "正文已经以标题开头，不得再前置一次")
+        self.assertNotIn("足球自媒体 · 推送通道自检", sent["content"],
+                         "标题只走 summary，正文不该再出现")
+        self.assertTrue(sent["content"].startswith("时间: 11:24"))
 
-    def test_title_prepended_once_when_body_lacks_it(self):
+    def test_body_never_prepends_title(self):
         sent, patcher = self._capture()
         with patcher:
-            wn.send(self.token, self.uid, "足球自媒体 ✅", "12-09 发布完成\n6 篇",
+            wn.send(self.token, self.uid, "足球自媒体 📝", "2026-12-09 文章生成完成\n\n生成 2/2 篇",
                     verbose=False, evidence_path=self.ev)
-        self.assertTrue(sent["content"].startswith("足球自媒体 ✅\n\n"),
-                        "正文没有标题时仍要补上，否则通知列表只剩正文首行")
-        self.assertIn("12-09 发布完成", sent["content"])
+        self.assertNotIn("足球自媒体 📝", sent["content"],
+                         "summary 已经是标题，正文再前置一遍＝同一条消息里标题出现两次")
+        self.assertTrue(sent["content"].startswith("2026-12-09 文章生成完成"))
+        self.assertEqual(sent["summary"], "足球自媒体 📝")
 
     def test_summary_is_title_not_body_head(self):
         """不传 summary 时服务端截 content 开头 → 列表里标题又出现一遍。"""

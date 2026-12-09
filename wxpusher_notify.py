@@ -119,18 +119,18 @@ KIND_DETAIL = {
 
 
 def compose_body(title: str, content: str) -> str:
-    """标题与正文合并：正文已以标题开头时不再重复前置。
+    """正文只放正文，标题只走 summary —— 同一条消息里标题不出现两遍。
 
-    2026-12-09 截图复现：自检消息正文第一行就是标题，再前置一次 →
-    通知列表摘要和正文里各出现两遍标题。服务端 summary 缺省取 content 开头，
-    重复在通知栏最显眼，看着像消息发重了。
+    2026-12-09 两张真机截图实锤：通知头（summary）已经是标题了，正文又被前置一遍
+    「足球自媒体 📝」，读起来像连发了两条。自检消息的正文首行本身就是标题，同理。
+    所以这里既不再前置标题，也顺手去掉正文开头与标题重复的那一行。
     """
     t, c = (title or "").strip(), (content or "").strip()
     if not t:
         return c
     if c.startswith(t):
-        return c
-    return f"{t}\n\n{c}"
+        c = c[len(t):].lstrip("\n").strip()
+    return c or t
 
 
 def fit_content(body: str) -> tuple[str, bool]:
