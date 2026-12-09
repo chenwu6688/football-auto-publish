@@ -57,7 +57,19 @@ jobs:
           git add -f data/audit/wxpusher_selfcheck_latest.json
           if git diff --cached --quiet; then
             echo "自检证据无变化，跳过提交"
-          else
-            git commit -m "chore(audit): WxPusher 推送通道自检证据"
-            git push
+            exit 0
           fi
+          git commit -m "chore(audit): WxPusher 推送通道自检证据"
+          # 2026-12-09：自检与「批次发布/不变量验收」会同时往 main 推 chore 提交，
+          # 单次 git push 被拒过一次（run 48226332946 第 6 步，推送成功但证据没进库）。
+          # 证据进不了库，等于这轮自检白跑，所以同步后重试。
+          for i in 1 2 3; do
+            if git push; then
+              echo "自检证据已推送（第 $i 次尝试）"
+              exit 0
+            fi
+            echo "::warning::git push 被拒（第 $i 次），fetch 后 rebase 重试"
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; sleep 3; }
+          done
+          echo "::warning::自检证据连续 3 次推送失败，证据仅存于本次 job 日志"
