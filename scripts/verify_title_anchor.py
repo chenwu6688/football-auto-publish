@@ -642,6 +642,35 @@ def _fixture_supply_by_day() -> dict:
     return out
 
 
+def _day_anchor_stats(meta: dict) -> dict | None:
+    """单日锚点统计：全体 + 战报子集（`is_recap`）。空日返回 None，不补 0。
+
+    逐篇用 `has_anchor` 判，同时和 `coverage()` 的合计对一次账：两处口径必须相等，
+    不等就说明判定层内部已经分叉（例如某一处改了正则、另一处没改），
+    宁可把分叉显式报出来，也不拿其中一个数糊过去。
+    """
+    arts = [a for a in (meta.get("articles") or [])
+            if isinstance(a, dict) and not a.get("is_prediction")
+            and str(a.get("title") or "").strip()]
+    if not arts:
+        return None
+    titles = [str(a.get("title") or "") for a in arts]
+    cov = title_gate.coverage(titles)
+    hits = [bool(title_gate.has_anchor(t)) for t in titles]
+    recap = [i for i, a in enumerate(arts) if a.get("is_recap")]
+    return {"anchors": cov["anchors"] or 0, "n": cov["n"],
+            "recap_anchors": sum(1 for i in recap if hits[i]), "recap_n": len(recap),
+            "mismatch": sum(hits) != (cov["anchors"] or 0)}
+
+
+def _date_gap(a: str, b: str) -> int:
+    """相隔天数；任一侧解析失败返回 -1（调用方据此跳过比较，不硬凑相邻）。"""
+    try:
+        return (datetime.strptime(b, "%Y-%m-%d") - datetime.strptime(a, "%Y-%m-%d")).days
+    except Exception:
+        return -1
+
+
 def check_anchor_trend(days: int = 7) -> dict:
     """E. 逐日锚点覆盖（**告警项**）：防「累计值还行、其实连续几天归零」。
 
@@ -654,6 +683,13 @@ def check_anchor_trend(days: int = 7) -> dict:
 
     告警条件：**有赛程供给**（slot 层确定性/战报 ≥1）的日期里，连续 2 天覆盖率 <20%。
     没有赛程的日子照常列出来，但标「无赛程」并且不计入连续计数。
+
+    2026-12-09 增补「战报稿命中率」观察列（不改告警判据）：
+      12-05 的 17% 是 6 篇里只有 1 篇 is_recap 稿撑着的——分母混着赛前/转会/名单稿，
+      覆盖率天然被稀释，看不出「标题到底会不会写过程」。所以把 is_recap 稿单独算一份：
+        · 全体覆盖率 = 当天产出里有多少篇带过程锚点（受供给结构支配）；
+        · 战报命中率 = 有素材可写过程的那几篇，写出来了没有（能归因到标题写法）。
+      两个都列，**不合并、也不互相替代**；没有战报稿的日子给「—」，不写 0%。
     """
     since = TITLE_SINCE
     try:
@@ -662,7 +698,7 @@ def check_anchor_trend(days: int = 7) -> dict:
         floor = since
     floor = max(floor, since)
     supply = _fixture_supply_by_day()
-    per_day: list[tuple[str, int, int]] = []
+    per_day: list[dict] = []
     if OUTPUT_DIR.exists():
         for d in sorted(p for p in OUTPUT_DIR.iterdir() if p.is_dir()):
             if not (floor <= d.name <= datetime.now(CST).strftime("%Y-%m-%d")):
@@ -674,21 +710,19 @@ def check_anchor_trend(days: int = 7) -> dict:
                 meta = json.loads(f.read_text(encoding="utf-8"))
             except Exception:
                 continue
-            titles = [str(a.get("title") or "") for a in (meta.get("articles") or [])
-                      if isinstance(a, dict) and not a.get("is_prediction")
-                      and str(a.get("title") or "").strip()]
-            if not titles:
+            st = _day_anchor_stats(meta)
+            if not st:
                 continue
-            cov = title_gate.coverage(titles)
-            per_day.append((d.name, cov["anchors"] or 0, cov["n"]))
+            per_day.append({"date": d.name, **st, "supply": supply.get(d.name, 0)})
     if not per_day:
         return {"item": "逐日锚点覆盖（告警）", "ok": None, "advisory": True,
                 "detail": [f"窗口 {floor} 起无成稿 → 未判定（不写 0）"]}
 
     rows, streak, flagged = [], 0, []
-    for day, anchors, n in per_day:
+    for r in per_day:
+        day, anchors, n = r["date"], r["anchors"], r["n"]
         pct = 100.0 * anchors / n if n else 0.0
-        had_match = supply.get(day, 0) > 0
+        had_match = r["supply"] > 0
         flag = ""
         if had_match:
             streak = streak + 1 if pct < 20.0 else 0
@@ -697,15 +731,56 @@ def check_anchor_trend(days: int = 7) -> dict:
                 flagged.append(day)
         else:
             streak = 0
-        rows.append(f"{day} {anchors}/{n} = {pct:.0f}%"
-                    f"（赛程供给 {supply.get(day, 0)}）" + (" 无赛程" if not had_match else "") + flag)
-    detail = ["逐日（覆盖面 / 赛程供给篇数）："] + [f"- {r}" for r in rows]
+        rec = ("—（当日无战报稿）" if not r["recap_n"] else
+               f"{r['recap_anchors']}/{r['recap_n']} = "
+               f"{100.0 * r['recap_anchors'] / r['recap_n']:.0f}%")
+        rows.append(f"{day} 全体 {anchors}/{n} = {pct:.0f}%"
+                    f"｜战报 {rec}（赛程供给 {r['supply']}）"
+                    + (" 无赛程" if not had_match else "") + flag)
+    detail = ["逐日（全体覆盖率 / 战报稿命中率 / 赛程供给篇数）："] + [f"- {r}" for r in rows]
+
+    # ---- 战报稿命中率：分母只取有素材可写过程的那几篇（见函数 docstring）
+    RA = sum(r["recap_anchors"] for r in per_day)
+    RN = sum(r["recap_n"] for r in per_day)
+    with_recap = [r for r in per_day if r["recap_n"]]
+    detail.append("")
+    detail.append("战报稿命中率（分母只取 is_recap 稿，剔除赛前/转会/名单对分母的稀释）：")
+    if not RN:
+        detail.append("- 窗口内无战报稿 → 目标值缺失，未判定（不写 0%）")
+    else:
+        detail.append(f"- 合计 {RA}/{RN} = {100.0 * RA / RN:.0f}%"
+                      f"（{len(with_recap)}/{len(per_day)} 天有战报稿）")
+        # 逐日变化：只比**日历相邻且都有样本**的两天；中间断了就不硬凑，否则会把
+        # 「隔了三天的回升」写成「昨天的进步」，趋势就成了编的。
+        for prev, cur in zip(per_day, per_day[1:]):
+            if not (prev["recap_n"] and cur["recap_n"]):
+                continue
+            if _date_gap(prev["date"], cur["date"]) != 1:
+                continue
+            p0 = 100.0 * prev["recap_anchors"] / prev["recap_n"]
+            p1 = 100.0 * cur["recap_anchors"] / cur["recap_n"]
+            detail.append(f"- {prev['date']} → {cur['date']}："
+                          f"{prev['recap_anchors']}/{prev['recap_n']} = {p0:.0f}% → "
+                          f"{cur['recap_anchors']}/{cur['recap_n']} = {p1:.0f}%"
+                          f"（{p1 - p0:+.0f}pp）")
+        na = sum(r["anchors"] - r["recap_anchors"] for r in per_day)
+        nn = sum(r["n"] - r["recap_n"] for r in per_day)
+        if nn:
+            detail.append(f"- 参照·非战报稿 {na}/{nn} = {100.0 * na / nn:.0f}%"
+                          f"（赛前/转会/名单稿有没有过程可写，由供给结构决定，"
+                          f"不能拿来判标题写法）")
+    _mm = [r["date"] for r in per_day if r.get("mismatch")]
+    if _mm:
+        detail.append(f"⚠️ 逐篇 has_anchor 合计与 coverage() 不一致：{_mm} —— "
+                      f"判定层内部口径已分叉，先查实现再读数")
+
     if flagged:
         detail.append(f"⚠️ 有赛程却连续 2 天覆盖率 <20%：{flagged} —— 这是标题问题，不是没比赛")
     else:
         detail.append("未出现「有赛程且连续 2 天 <20%」的组合 ✅")
     return {"item": "逐日锚点覆盖（告警）", "ok": not flagged, "advisory": True,
-            "flagged_days": flagged, "detail": detail}
+            "flagged_days": flagged, "daily": per_day,
+            "recap_total": {"anchors": RA, "n": RN}, "detail": detail}
 
 
 def verify(days: int = 7) -> dict:

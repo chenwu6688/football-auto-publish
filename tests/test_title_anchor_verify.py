@@ -202,3 +202,95 @@ class TestRulerFrozen(unittest.TestCase):
         r = self.va.check_metric_sync()
         self.assertIs(r["ok"], True, r.get("detail"))
         self.assertTrue(r.get("advisory"))
+
+
+class TestDailyRecapRate(unittest.TestCase):
+    """逐日输出里的「战报稿命中率」（2026-12-09 增补）。
+
+    置因：12-05 的全体 17% 是 6 篇里只有 1 篇 is_recap 稿撑着的，分母混着赛前/转会/
+    名单稿，看不出标题会不会写过程。所以战报子集单独算一份命中率，且：
+      · 没战报稿的日子给「—」，不写 0%（0 会把「没素材」伪装成「写不出来」）；
+      · 趋势只比日历相邻的两天，跨天缺口不硬凑；
+      · 告警判据（全体覆盖率连续 2 天 <20%）**一个字都不改**，本项只加观察列。
+    """
+
+    def setUp(self):
+        self.va = _load_verifier()
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.today = datetime.now(CST).date()
+        self.va.TITLE_SINCE = (self.today - timedelta(days=3)).strftime("%Y-%m-%d")
+        self.va.OUTPUT_DIR = self.root
+        self.supply: dict = {}
+        self.va._fixture_supply_by_day = lambda: self.supply
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def _day(self, offset: int) -> str:
+        return (self.today - timedelta(days=offset)).strftime("%Y-%m-%d")
+
+    def _write(self, day: str, arts) -> None:
+        d = self.root / day
+        d.mkdir(parents=True, exist_ok=True)
+        meta = {"articles": [{"title": t, "is_prediction": False, "is_recap": r}
+                             for t, r in arts]}
+        (d / "metadata.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+
+    def test_recap_denominator_excludes_nonrecap_titles(self):
+        """6 篇里只有 1 篇战报稿且命中：全体 1/6 但战报必须显示 1/1。"""
+        self._write(self._day(1), [(ANCHOR_TITLE, True)] + [(PLAIN_TITLE, False)] * 5)
+        r = self.va.check_anchor_trend(7)
+        day = r["daily"][0]
+        self.assertEqual((day["n"], day["anchors"]), (6, 1))
+        self.assertEqual((day["recap_n"], day["recap_anchors"]), (1, 1))
+        self.assertEqual(r["recap_total"], {"anchors": 1, "n": 1})
+        self.assertIn("战报 1/1 = 100%", "\n".join(r["detail"]))
+
+    def test_no_recap_day_is_dash_not_zero(self):
+        """没有战报稿：给「—」，且不许进趋势分母（否则 0% 是凭空造出来的）。"""
+        self._write(self._day(1), [(PLAIN_TITLE, False)] * 4)
+        r = self.va.check_anchor_trend(7)
+        txt = "\n".join(r["detail"])
+        self.assertIn("—（当日无战报稿）", txt)
+        self.assertEqual(r["recap_total"], {"anchors": 0, "n": 0})
+        self.assertIn("未判定（不写 0%）", txt)
+        self.assertNotIn("pp）", txt)    # 没有可比的两天，就不出趋势行
+
+    def test_trend_skips_non_adjacent_days(self):
+        """隔了一天的两天不拼成趋势——否则「隔三天的回升」会被写成「昨天的进步」。"""
+        self._write(self._day(3), [(PLAIN_TITLE, True)])
+        self._write(self._day(1), [(ANCHOR_TITLE, True)])
+        r = self.va.check_anchor_trend(7)
+        txt = "\n".join(r["detail"])
+        self.assertNotIn("pp）", txt)
+        self.assertEqual(r["recap_total"], {"anchors": 1, "n": 2})
+
+    def test_trend_reports_adjacent_delta(self):
+        """相邻两天都有战报稿 → 出趋势行，带 pp 变化。"""
+        self._write(self._day(2), [(PLAIN_TITLE, True)])
+        self._write(self._day(1), [(ANCHOR_TITLE, True)])
+        r = self.va.check_anchor_trend(7)
+        txt = "\n".join(r["detail"])
+        self.assertIn("0/1 = 0% → 1/1 = 100%（+100pp）", txt)
+
+    def test_alert_threshold_unchanged_by_recap_column(self):
+        """加列不改判据：两天全体都 <20% 且都有赛程 → 仍点名第二天。"""
+        self.supply = {self._day(2): 2, self._day(1): 3}
+        self._write(self._day(2), [(PLAIN_TITLE, True)] + [(PLAIN_TITLE, False)] * 5)
+        self._write(self._day(1), [(PLAIN_TITLE, True)] + [(PLAIN_TITLE, False)] * 5)
+        r = self.va.check_anchor_trend(7)
+        self.assertEqual(r["flagged_days"], [self._day(1)])
+        self.assertIs(r["ok"], False)
+
+    def test_mismatch_between_has_anchor_and_coverage_is_reported(self):
+        """逐篇判定与 coverage() 合计不一致时必须显式报出来，不许糊过去。"""
+        from unittest import mock
+        self._write(self._day(1), [(ANCHOR_TITLE, True)])
+        # 必须用上下文管理器还原：`title_gate` 是共享模块对象，
+        # 直接赋值会漏进后面所有用例（unittest 按方法名字母序跑，漏一片）。
+        with mock.patch.object(self.va.title_gate, "has_anchor", lambda t: False):
+            r = self.va.check_anchor_trend(7)
+        txt = "\n".join(r["detail"])
+        self.assertIn("口径已分叉", txt)
+        self.assertEqual(r["daily"][0]["recap_anchors"], 0)
