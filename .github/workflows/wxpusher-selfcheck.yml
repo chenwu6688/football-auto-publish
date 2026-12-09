@@ -4,6 +4,10 @@ name: 推送通道自检
 # data/audit/wxpusher_selfcheck_latest.json 并提交回仓库，直接读证据定位。
 #
 # 触发：push 到相关文件（改代码后立即验一次）+ 手动。
+#
+# 2026-12-09 第三次复验：Secrets 里 WXPUSHER_UID 曾被误贴成 appToken，
+# 用户在 GitHub 侧改正后，靠本文件的一次 trivial push 重新跑自检取证据。
+# 判据：result=accepted 且 receipts>=1 才算通道打通（HTTP 200 和 code=1000 都不够）。
 # 自检消息明确标注「自检」，不冒充真实发文通知。失败不影响任何主任务。
 on:
   push:
