@@ -13,6 +13,7 @@
 
 结果 kind（闭集）：
   accepted            已受理（code==1000，仍需手机确认送达）
+  no_recipient        code==1000 但 data 为空 = 没人收（UID 错/已取关）——重试无效
   missing_credentials 没配 appToken / uid
   credential_invalid  code==1001（appToken 不正确）——重试无效
   uid_invalid         code==1002 / 1003（接收者无效）——重试无效
@@ -41,6 +42,13 @@ EVIDENCE_PATH = DEFAULT_EVIDENCE_PATH
 CODE_OK = 1000
 CODE_TOKEN_BAD = 1001
 CODE_UID_BAD = {1002, 1003}
+
+# WxPusher 的两种凭据前缀固定：appToken 以 AT_ 开头，用户 UID 以 UID_ 开头。
+# 2026-12-09 实测事故：更新 secret 时把 appToken 贴进了 WXPUSHER_UID，
+# 服务端仍返回 code=1000「处理成功」（受理≠有人收），手机一条都收不到。
+# 前缀能在发请求前就判死，省一次无效调用，也给出精确归因。
+APPTOKEN_PREFIX = "AT_"
+UID_PREFIX = "UID_"
 
 # 只重试「重试能改变失败条件」的类别；凭证/额度/内容问题重试一百次也没用。
 RETRYABLE = {"network_error"}
@@ -79,6 +87,7 @@ def classify(http_status: int | None, code: object, error: str | None = None) ->
 
 KIND_DETAIL = {
     "accepted": "已受理（code=1000，送达仍需手机确认）",
+    "no_recipient": "服务端受理但收件人记录为 0 —— UID 错了或已取关，手机收不到（重试无效）",
     "missing_credentials": "未配置 WXPUSHER_APPTOKEN / WXPUSHER_UID",
     "credential_invalid": "appToken 不正确，请到 WxPusher 后台核对/重建应用（重试无效）",
     "uid_invalid": "接收者 UID 无效或已取关，请到后台用户列表确认（重试无效）",
@@ -114,10 +123,12 @@ def record(result: dict, path: Path | None = None) -> dict:
         "uid_masked": mask(result.get("uid", "")),
         "title": result.get("title", ""),
         "kind": result.get("kind"),
-        "detail": KIND_DETAIL.get(result.get("kind"), ""),
+        "detail": result.get("detail_hint") or KIND_DETAIL.get(result.get("kind"), ""),
         "http_status": result.get("http_status"),
         "code": result.get("code"),
         "msg": result.get("msg"),
+        "receipts": result.get("receipts"),
+        "success_field": result.get("success"),
         "attempts": result.get("attempts", 0),
         "ok": bool(result.get("ok")),
     }
@@ -147,8 +158,16 @@ def _post(token: str, uid: str, title: str, content: str, timeout: int) -> dict:
     except Exception:
         body = {}
     code = body.get("code")
+    data = body.get("data")
+    kind = classify(r.status_code, code)
+    # code=1000 只代表「请求被受理」。data 里每条记录对应一个收件人，
+    # 长度为 0 = 受理了但没有任何人收（典型是 UID 错/已取关）。
+    # 只在字段确实存在时判，避免把「服务端没回 data」误判成没人收。
+    receipts = len(data) if isinstance(data, list) else None
+    if kind == "accepted" and receipts == 0:
+        kind = "no_recipient"
     return {"http_status": r.status_code, "code": code, "msg": body.get("msg"),
-            "kind": classify(r.status_code, code)}
+            "success": body.get("success"), "receipts": receipts, "kind": kind}
 
 
 def send(token: str, uid: str, title: str, content: str, *,
@@ -173,6 +192,26 @@ def send(token: str, uid: str, title: str, content: str, *,
         result["kind"] = "duplicate_skipped"
         if verbose:
             print(f"  ⏭️  WxPusher 同内容已受理过，跳过重复推送：{title}")
+        record(result, evidence_path)
+        return result
+
+    # 发请求前的配置体检：前缀不对就是填错了字段，重试/发请求都无意义。
+    if not str(uid).startswith(UID_PREFIX):
+        if str(uid).startswith(APPTOKEN_PREFIX):
+            result.update({"kind": "uid_invalid", "detail_hint":
+                           "WXPUSHER_UID 填成了 appToken（两者都是长串，极易贴错）"})
+        else:
+            result.update({"kind": "uid_invalid", "detail_hint":
+                           "WXPUSHER_UID 不是 UID_ 开头，请到后台用户列表复制"})
+        if verbose:
+            print(f"  ⚠️ WxPusher UID 前缀不对，未发请求：{result['detail_hint']}")
+        record(result, evidence_path)
+        return result
+    if not str(token).startswith(APPTOKEN_PREFIX):
+        result.update({"kind": "credential_invalid", "detail_hint":
+                       "WXPUSHER_APPTOKEN 不是 AT_ 开头，请到 WxPusher 后台应用管理核对"})
+        if verbose:
+            print(f"  ⚠️ WxPusher appToken 前缀不对，未发请求：{result['detail_hint']}")
         record(result, evidence_path)
         return result
 

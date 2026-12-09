@@ -205,5 +205,93 @@ class TestWiring(unittest.TestCase):
             self.assertIn("wxpusher_notify", src, f"{rel} 未接统一模块")
 
 
+class TestCredentialShape(unittest.TestCase):
+    """2026-12-09 实测：appToken 被贴进 WXPUSHER_UID，服务端仍回 code=1000。
+
+    受理不等于送达。这两条锁必须在发请求之前就把「填错字段」判死。
+    """
+
+    def setUp(self):
+        self._tmpdir = tempfile.TemporaryDirectory()
+        self.tmp = Path(self._tmpdir.name) / "ev.json"
+        self.patched = mock.patch.object(wn, "EVIDENCE_PATH", self.tmp)
+        self.patched.start()
+
+    def tearDown(self):
+        self.patched.stop()
+        self._tmpdir.cleanup()
+
+    def test_uid_filled_with_apptoken_is_rejected_before_request(self):
+        with mock.patch.object(wn.requests, "post") as p:
+            r = wn.send("AT_" + "a" * 32, "AT_" + "a" * 32, "标题", "正文", verbose=False)
+        self.assertEqual(r["kind"], "uid_invalid")
+        self.assertIn("appToken", r["detail_hint"])
+        p.assert_not_called()
+
+    def test_uid_without_prefix_is_rejected(self):
+        with mock.patch.object(wn.requests, "post") as p:
+            r = wn.send("AT_" + "a" * 32, "abcdef123456", "标题", "正文", verbose=False)
+        self.assertEqual(r["kind"], "uid_invalid")
+        p.assert_not_called()
+
+    def test_token_without_prefix_is_rejected(self):
+        with mock.patch.object(wn.requests, "post") as p:
+            r = wn.send("sk-something", "UID_" + "b" * 28, "标题", "正文", verbose=False)
+        self.assertEqual(r["kind"], "credential_invalid")
+        p.assert_not_called()
+
+    def test_accepted_with_zero_recipients_is_not_success(self):
+        """code=1000 但 data=[] → 没有任何人会收到，不能算成功。"""
+        with mock.patch.object(wn.requests, "post",
+                               return_value=FakeResp(200, {"code": 1000, "msg": "处理成功",
+                                                           "data": []})):
+            r = wn.send("AT_" + "a" * 32, "UID_" + "b" * 28, "标题", "正文", verbose=False)
+        self.assertFalse(r["ok"], "0 收件人必须判失败，否则手机收不到也显示绿")
+        self.assertEqual(r["kind"], "no_recipient")
+        self.assertEqual(r["receipts"], 0)
+
+    def test_accepted_with_recipient_record_stays_success(self):
+        body = {"code": 1000, "msg": "处理成功",
+                "data": [{"uid": "UID_x", "sendRecordId": 1}]}
+        with mock.patch.object(wn.requests, "post", return_value=FakeResp(200, body)):
+            r = wn.send("AT_" + "a" * 32, "UID_" + "b" * 28, "标题", "正文", verbose=False)
+        self.assertTrue(r["ok"])
+        self.assertEqual(r["receipts"], 1)
+
+    def test_missing_data_field_is_not_treated_as_zero_recipients(self):
+        """服务端没回 data 时不能臆断「没人收」——缺证据≠失败。"""
+        with mock.patch.object(wn.requests, "post",
+                               return_value=FakeResp(200, {"code": 1000})):
+            r = wn.send("AT_" + "a" * 32, "UID_" + "b" * 28, "标题", "正文", verbose=False)
+        self.assertTrue(r["ok"])
+        self.assertIsNone(r["receipts"])
+
+
+class TestVerifyNoSideEffect(unittest.TestCase):
+    """验收脚本调采集 run() 时不得真发告警（2026-12-09 真发过一条）。"""
+
+    def _cte(self):
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import collect_toutiao_exports as cte
+        return cte
+
+    def test_run_with_notify_false_sends_nothing(self):
+        cte = self._cte()
+        with tempfile.TemporaryDirectory() as td, \
+                mock.patch.object(cte, "send_wxpusher") as s:
+            r = cte.run(auth_file=Path(td) / "none.json", inbox=Path(td) / "inbox",
+                        notify=False)
+        self.assertEqual(r["status"], "no_auth")
+        s.assert_not_called()
+
+    def test_run_default_still_notifies_on_no_auth(self):
+        """默认仍要告警——不能为了测试干净把真实故障通知也关掉。"""
+        cte = self._cte()
+        with tempfile.TemporaryDirectory() as td, \
+                mock.patch.object(cte, "send_wxpusher") as s:
+            cte.run(auth_file=Path(td) / "none.json", inbox=Path(td) / "inbox")
+        s.assert_called_once()
+
+
 if __name__ == "__main__":
     unittest.main()

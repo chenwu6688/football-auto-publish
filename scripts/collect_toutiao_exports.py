@@ -926,11 +926,16 @@ def run(auth_file: Path = AUTH_FILE, inbox: Path = INBOX, days: int = 1,
         download_timeout_ms: int = DEFAULT_DOWNLOAD_TIMEOUT_MS, dry_run: bool = False,
         perf_range_days: int | None = None,
         now: datetime | None = None,
+        notify: bool = True,
         playwright_factory=sync_playwright) -> dict:
     """执行一轮回收。返回汇总 dict；ok=False 时调用方应非零退出。
 
     perf_range_days：覆盖作品数据确认框的日期窗口天数（None=按页面配置默认 7）。
     now：注入「当前时间」（CST），供测试固定日期窗口；None=真实当前时间。
+    notify：是否推送告警/完成通知。**验收与测试必须传 False** ——
+        2026-12-09 事故：`verify_perf_ingest` 调 run(auth_file=不存在的路径) 检验
+        no_auth 分支，结果真的发出一条「导出回收跳过」告警，还写进了送达台账；
+        验收脚本产生生产副作用属于硬违规（和「测试触发真实推送」同类）。
     """
     result = {"ok": False, "status": "unknown", "files": [], "problems": [],
               "days": days, "dry_run": dry_run}
@@ -941,7 +946,9 @@ def run(auth_file: Path = AUTH_FILE, inbox: Path = INBOX, days: int = 1,
         print(f"❌ {msg}")
         result["status"] = "no_auth"
         result["problems"].append(msg)
-        send_wxpusher("足球自媒体 ⚠️ 导出回收跳过", f"{msg}；今天请手动导出投递 data/inbox/")
+        if notify:
+            send_wxpusher("足球自媒体 ⚠️ 导出回收跳过",
+                          f"{msg}；今天请手动导出投递 data/inbox/")
         return result
 
     launch_args = ["--disable-blink-features=AutomationControlled", "--no-sandbox",
@@ -1025,14 +1032,16 @@ def run(auth_file: Path = AUTH_FILE, inbox: Path = INBOX, days: int = 1,
     if result["problems"]:
         if result["status"] == "unknown":
             result["status"] = "export_failed"
-        send_wxpusher("足球自媒体 ⚠️ 导出回收未完成",
-                      f"统计日期: {date_tag}\n状态: {result['status']}\n"
-                      f"问题: {'; '.join(result['problems'])}\n"
-                      f"已投递: {len(saved)} 个文件；今天请手动导出投递 data/inbox/ 兜底")
+        if notify:
+            send_wxpusher("足球自媒体 ⚠️ 导出回收未完成",
+                          f"统计日期: {date_tag}\n状态: {result['status']}\n"
+                          f"问题: {'; '.join(result['problems'])}\n"
+                          f"已投递: {len(saved)} 个文件；今天请手动导出投递 data/inbox/ 兜底")
     else:
         result["status"] = "ok"
         result["ok"] = True
-        _notify_summary(result, date_tag)
+        if notify:
+            _notify_summary(result, date_tag)
     print(f"📦 回收汇总: 投递 {len(saved)} 个（重复 {len(dups)} 个），"
           f"统计 {date_tag}，状态 {result['status']}")
     return result

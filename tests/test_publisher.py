@@ -186,8 +186,10 @@ def test_publish_step_injects_wxpusher_secrets():
 def test_send_wxpusher_records_api_result(monkeypatch, capsys):
     """只有 code==1000 算已受理；其他情况必须留证且绝不抛给发布主流程。"""
     import publisher as pub
-    monkeypatch.setattr(pub, "WXPUSHER_APPTOKEN", "fake-token")
-    monkeypatch.setattr(pub, "WXPUSHER_UID", "fake-uid")
+    # 夹具必须长得像真凭据（AT_/UID_ 前缀）——否则会被「前缀体检」提前拦下，
+    # 测不到 API 响应分类这条路径。
+    monkeypatch.setattr(pub, "WXPUSHER_APPTOKEN", "AT_" + "a" * 32)
+    monkeypatch.setattr(pub, "WXPUSHER_UID", "UID_" + "b" * 28)
 
     class Resp:
         status_code = 200

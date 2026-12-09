@@ -68,8 +68,10 @@ def probe(token: str, uid: str, evidence: dict) -> dict:
         "http_status": result.get("http_status"),
         "code": result.get("code"),
         "msg": result.get("msg"),
-        "result": result["kind"],   # accepted / credential_invalid / ...
-        "detail": wxpusher_notify.KIND_DETAIL.get(result["kind"], ""),
+        "receipts": result.get("receipts"),      # 收件人记录数，0=没人收
+        "result": result["kind"],   # accepted / no_recipient / credential_invalid / ...
+        "detail": result.get("detail_hint")
+                  or wxpusher_notify.KIND_DETAIL.get(result["kind"], ""),
         "attempts": result.get("attempts"),
     })
     return evidence
@@ -87,10 +89,11 @@ def main() -> int:
     else:
         ev = probe(token, uid, ev)
         if ev["result"] != "accepted":
-            print(f"::warning::WxPusher 自检未受理：HTTP {ev.get('http_status')} "
-                  f"code={ev.get('code')} msg={ev.get('msg')} error={ev.get('error', '')}")
+            print(f"::warning::WxPusher 自检未受理：{ev['result']} — {ev.get('detail')} "
+                  f"(HTTP {ev.get('http_status')} code={ev.get('code')} msg={ev.get('msg')})")
         else:
-            print(f"✅ WxPusher 自检消息已受理（code=1000），请确认手机是否收到")
+            print(f"✅ WxPusher 自检消息已受理（code=1000，收件人记录 "
+                  f"{ev.get('receipts')} 条），请确认手机是否收到")
 
     AUDIT.parent.mkdir(parents=True, exist_ok=True)
     AUDIT.write_text(json.dumps(ev, ensure_ascii=False, indent=2), encoding="utf-8")

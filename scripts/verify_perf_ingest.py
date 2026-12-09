@@ -343,6 +343,7 @@ def check_collector() -> dict:
         def exploding_factory():
             raise AssertionError("无登录态不应启动浏览器")
         r = cte.run(auth_file=Path(td) / "none.json", inbox=Path(td) / "inbox",
+                    notify=False,   # 验收不得产生生产副作用（2026-12-09 真发过告警）
                     playwright_factory=exploding_factory)
         if r.get("ok") or r.get("status") != "no_auth":
             problems.append(f"无登录态路径异常: status={r.get('status')}")
