@@ -242,15 +242,15 @@
     "disabled_reason": "后台未启用（启用 Token 计费开关为关）"
   },
   "glm-5.2": {
-    "total_tokens": 384652,
-    "prompt_tokens": 33245,
-    "completion_tokens": 5962,
+    "total_tokens": 387020,
+    "prompt_tokens": 33565,
+    "completion_tokens": 8010,
     "free_quota_pct": 61.6,
     "free_quota_total_tokens": 1000000,
     "free_quota_expires_at": "2027-08-11 11:04:10",
     "quota_synced_at": "2026-12-04 15:19:22",
-    "fail_streak": 3,
-    "last_fail_at": "2026-12-08T18:03:00+08:00"
+    "fail_streak": 4,
+    "last_fail_at": "2026-12-09T18:03:19+08:00"
   },
   "minimax-m3": {
     "total_tokens": 243000,
@@ -311,9 +311,9 @@
     "stale_since": "2026-12-04 15:19:22"
   },
   "hy4-flash": {
-    "total_tokens": 560021,
-    "prompt_tokens": 401875,
-    "completion_tokens": 82723,
+    "total_tokens": 585457,
+    "prompt_tokens": 422203,
+    "completion_tokens": 87831,
     "free_quota_pct": 92.4,
     "free_quota_total_tokens": 1000000,
     "free_quota_expires_at": "2027-11-17 10:17:01",
