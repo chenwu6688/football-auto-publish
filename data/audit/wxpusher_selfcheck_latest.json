@@ -1,15 +1,16 @@
 {
-  "checked_at_bj": "2026-12-09 11:09:55",
-  "epoch": 1796785795,
+  "checked_at_bj": "2026-12-09 11:18:59",
+  "epoch": 1796786339,
   "token_configured": true,
   "uid_configured": true,
   "token_masked": "AT_*** (len=35)",
   "uid_masked": "AT_*** (len=35)",
   "api_url": "https://wxpusher.zjiecode.com/api/send/message",
-  "http_status": 200,
-  "code": 1000,
-  "msg": "处理成功",
-  "result": "accepted",
-  "detail": "已受理（code=1000，送达仍需手机确认）",
-  "attempts": 1
+  "http_status": null,
+  "code": null,
+  "msg": null,
+  "receipts": null,
+  "result": "uid_invalid",
+  "detail": "WXPUSHER_UID 填成了 appToken（两者都是长串，极易贴错）",
+  "attempts": 0
 }
