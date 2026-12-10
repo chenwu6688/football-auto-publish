@@ -1,13 +1,13 @@
 {
   "_calibration_note": "2026-11-03 按 TokenHub「模型信息」三张截图全量同步（20 个模型）。口径：total_tokens = 1,000,000 × (100-剩余%)，free_quota_pct / free_quota_expires_at 原样落账，quota_synced_at 记快照时间。本次本地账本整体偏少（vision-exp 少记 9.0 万、step-5 少记 8.1 万、deepseek-flash 少记 7.7 万、0731 少记 7.5 万、glm-5.3-flash 少记 3.4 万），已按后台抬高——本地少记 = 会继续往一个其实快用完的模型上打请求，直接触发按量计费。hy3 后台「已停止 + 剩余 0% + 未启用」，标 disabled 且不写 total（写 100 万会污染用量排行）。mimo 系列后台 UI 显示 v2.5-pro，API ID 是 mimo-v2.6-pro，账本用 ui_name 记 UI 名防对账错位。**2026-11-03 起同步一律走 scripts/sync_llm_quota.py 消费 data/llm_quota_snapshot.json，不再手改本文件。**历史（2026-10-26）：剔除后台无免费体验额度的 glm-5.2 / kimi-k2.7-code-highspeed / deepseek-v4-pro-202606（/v1/models 里有 ≠ 有免费额度，实测不报错、直接扣钱）；fail_streak 加 24h 衰减，避免一次性故障被当成永久拉黑。",
   "kimi-k3": {
-    "prompt_tokens": 447,
-    "completion_tokens": 591,
-    "total_tokens": 309000,
-    "fail_streak": 20,
+    "prompt_tokens": 9456,
+    "completion_tokens": 2639,
+    "total_tokens": 320057,
+    "fail_streak": 21,
     "free_quota_pct": 69.1,
     "free_quota_expires_at": "2027-08-11 11:04:10",
-    "last_fail_at": "2026-12-09T14:38:42+08:00",
+    "last_fail_at": "2026-12-10T18:03:20+08:00",
     "quota_synced_at": "2026-12-04 15:19:22",
     "free_quota_total_tokens": 1000000
   },
@@ -249,8 +249,8 @@
     "free_quota_total_tokens": 1000000,
     "free_quota_expires_at": "2027-08-11 11:04:10",
     "quota_synced_at": "2026-12-04 15:19:22",
-    "fail_streak": 4,
-    "last_fail_at": "2026-12-09T18:03:19+08:00"
+    "fail_streak": 5,
+    "last_fail_at": "2026-12-10T18:04:28+08:00"
   },
   "minimax-m3": {
     "total_tokens": 249718,
@@ -311,9 +311,9 @@
     "stale_since": "2026-12-04 15:19:22"
   },
   "hy4-flash": {
-    "total_tokens": 646694,
-    "prompt_tokens": 469908,
-    "completion_tokens": 101363,
+    "total_tokens": 667874,
+    "prompt_tokens": 487986,
+    "completion_tokens": 104465,
     "free_quota_pct": 92.4,
     "free_quota_total_tokens": 1000000,
     "free_quota_expires_at": "2027-11-17 10:17:01",

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "date": "2026-12-10",
-  "generated_at": "2026-12-10 12:02:31",
+  "generated_at": "2026-12-10 18:03:25",
   "board_total": 132,
   "diag": {
     "providers": {
@@ -10,28 +10,28 @@
         "count": 50,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.48
+        "elapsed_s": 1.22
       },
       "weibo": {
         "status": "ok",
         "count": 52,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 0.94
+        "elapsed_s": 0.89
       },
       "dongqiudi": {
         "status": "empty",
         "count": 0,
         "kind": "media",
         "tier": "P0",
-        "elapsed_s": 0.42
+        "elapsed_s": 0.58
       },
       "tieba": {
         "status": "ok",
         "count": 30,
         "kind": "ugc",
         "tier": "P0",
-        "elapsed_s": 3.74
+        "elapsed_s": 1.39
       },
       "sina_sports": {
         "status": "disabled",
@@ -70,32 +70,20 @@
   },
   "football_hits": [
     {
-      "word": "“美国队长”在8℃的上海穿短袖",
-      "rank": 9,
-      "heat": 0,
-      "source": "baidu",
-      "kind": "board",
-      "url": "",
-      "published_at": "",
-      "entities": [
-        "普利西奇"
-      ]
-    },
-    {
-      "word": "京介疑似被猎鹰下放替补席",
-      "rank": 28,
-      "heat": 10965,
+      "word": "Falcons两大将进转会名单",
+      "rank": 3,
+      "heat": 1720964,
       "source": "tieba",
       "kind": "ugc",
-      "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28373395&amp;topic_name=%E4%BA%AC%E4%BB%8B%E7%96%91%E4%BC%BC%E8%A2%AB%E7%8C%8E%E9%B9%B0%E4%B8%8B%E6%94%BE%E6%9B%BF%E8%A1%A5%E5%B8%AD",
+      "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28374182&amp;topic_name=Falcons%E4%B8%A4%E5%A4%A7%E5%B0%86%E8%BF%9B%E8%BD%AC%E4%BC%9A%E5%90%8D%E5%8D%95",
       "published_at": "",
       "entities": []
     },
     {
-      "word": "2026KPL冬季转会期",
-      "rank": 47,
-      "heat": 147993,
-      "source": "weibo",
+      "word": "男子开会时被解雇 手机“诡异”黑屏",
+      "rank": 8,
+      "heat": 0,
+      "source": "baidu",
       "kind": "board",
       "url": "",
       "published_at": "",
