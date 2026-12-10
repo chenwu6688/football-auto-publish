@@ -1,8 +1,8 @@
 {
   "version": 1,
   "date": "2026-12-10",
-  "generated_at": "2026-12-10 08:06:10",
-  "board_total": 131,
+  "generated_at": "2026-12-10 12:02:31",
+  "board_total": 132,
   "diag": {
     "providers": {
       "baidu": {
@@ -10,28 +10,28 @@
         "count": 50,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.5
+        "elapsed_s": 1.48
       },
       "weibo": {
         "status": "ok",
-        "count": 51,
+        "count": 52,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.23
+        "elapsed_s": 0.94
       },
       "dongqiudi": {
         "status": "empty",
         "count": 0,
         "kind": "media",
         "tier": "P0",
-        "elapsed_s": 0.34
+        "elapsed_s": 0.42
       },
       "tieba": {
         "status": "ok",
         "count": 30,
         "kind": "ugc",
         "tier": "P0",
-        "elapsed_s": 3.7
+        "elapsed_s": 3.74
       },
       "sina_sports": {
         "status": "disabled",
@@ -70,9 +70,21 @@
   },
   "football_hits": [
     {
+      "word": "“美国队长”在8℃的上海穿短袖",
+      "rank": 9,
+      "heat": 0,
+      "source": "baidu",
+      "kind": "board",
+      "url": "",
+      "published_at": "",
+      "entities": [
+        "普利西奇"
+      ]
+    },
+    {
       "word": "京介疑似被猎鹰下放替补席",
-      "rank": 27,
-      "heat": 35012,
+      "rank": 28,
+      "heat": 10965,
       "source": "tieba",
       "kind": "ugc",
       "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28373395&amp;topic_name=%E4%BA%AC%E4%BB%8B%E7%96%91%E4%BC%BC%E8%A2%AB%E7%8C%8E%E9%B9%B0%E4%B8%8B%E6%94%BE%E6%9B%BF%E8%A1%A5%E5%B8%AD",
@@ -80,10 +92,10 @@
       "entities": []
     },
     {
-      "word": "欧冠首支出局队诞生 14连败创纪录",
-      "rank": 44,
-      "heat": 0,
-      "source": "baidu",
+      "word": "2026KPL冬季转会期",
+      "rank": 47,
+      "heat": 147993,
+      "source": "weibo",
       "kind": "board",
       "url": "",
       "published_at": "",
