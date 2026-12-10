@@ -326,7 +326,8 @@
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 872,
+        "retention_rate": 0.3133,
+        "impressions": 1597,
         "follower_reads": 1,
         "click_rate": 0.0
       },
@@ -627,7 +628,8 @@
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 968,
+        "retention_rate": 0.66,
+        "impressions": 1694,
         "follower_reads": 0,
         "click_rate": 0.0
       },
@@ -923,7 +925,8 @@
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 725,
+        "retention_rate": 0.395,
+        "impressions": 1458,
         "follower_reads": 0,
         "click_rate": 0.0
       },
@@ -1528,13 +1531,14 @@
         "degraded": []
       },
       "performance": {
-        "reads": 9,
+        "reads": 12,
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 488,
+        "retention_rate": 0.7744,
+        "impressions": 1642,
         "follower_reads": 0,
-        "click_rate": 0.02
+        "click_rate": 0.01
       },
       "platform_id": "7717242946587755046"
     },
@@ -1837,11 +1841,12 @@
         "degraded": []
       },
       "performance": {
-        "reads": 17,
+        "reads": 19,
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 1284,
+        "retention_rate": 0.4112,
+        "impressions": 2505,
         "follower_reads": 0,
         "click_rate": 0.01
       },
