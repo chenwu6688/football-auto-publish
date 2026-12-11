@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "date": "2026-12-10",
-  "generated_at": "2026-12-10 10:07:34",
-  "batch_filter": "evening",
+  "date": "2026-12-11",
+  "generated_at": "2026-12-11 00:07:08",
+  "batch_filter": "morning",
   "counts": {
     "total": 2,
     "published": 2,
@@ -31,7 +31,7 @@
     "available": true,
     "reason": "",
     "scope": "day_cumulative",
-    "path": "/home/runner/work/_temp/output/2026-12-10/metadata.json",
+    "path": "/home/runner/work/_temp/output/2026-12-11/metadata.json",
     "drafts": 2,
     "dropped_compliance": 0,
     "draft_total": 2,
@@ -44,19 +44,19 @@
   },
   "records": [
     {
-      "title": "拉科鲁尼亚主帅更想赢，毕尔巴鄂竞技却被西甲盯着",
+      "title": "皇家社会对比赫塔菲，西甲聚光灯外那位门将更精明",
       "slug": "",
-      "batch_name": "晚间",
-      "platform_id": "7717614394121159202",
+      "batch_name": "晨读",
+      "platform_id": "7717830644721648138",
       "reason": "",
       "images": 3,
       "status": "published"
     },
     {
-      "title": "500万欧之后，王钰栋球探报告vs申花引援",
+      "title": "塞媒夸贝尔格莱德红星：一队不用去转会市场vs万项世界杯表现",
       "slug": "",
-      "batch_name": "晚间",
-      "platform_id": "7717614676128940559",
+      "batch_name": "晨读",
+      "platform_id": "7717831036704440870",
       "reason": "",
       "images": 3,
       "status": "published"
