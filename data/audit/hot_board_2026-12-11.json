@@ -1,7 +1,7 @@
 {
   "version": 1,
   "date": "2026-12-11",
-  "generated_at": "2026-12-11 12:06:47",
+  "generated_at": "2026-12-11 18:04:29",
   "board_total": 130,
   "diag": {
     "providers": {
@@ -10,28 +10,28 @@
         "count": 50,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 4.19
+        "elapsed_s": 1.72
       },
       "weibo": {
         "status": "ok",
         "count": 51,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.19
+        "elapsed_s": 1.14
       },
       "dongqiudi": {
         "status": "empty",
         "count": 0,
         "kind": "media",
         "tier": "P0",
-        "elapsed_s": 0.4
+        "elapsed_s": 0.18
       },
       "tieba": {
         "status": "ok",
         "count": 29,
         "kind": "ugc",
         "tier": "P0",
-        "elapsed_s": 1.63
+        "elapsed_s": 1.86
       },
       "sina_sports": {
         "status": "disabled",
@@ -71,8 +71,8 @@
   "football_hits": [
     {
       "word": "Falcons两大将进转会名单",
-      "rank": 8,
-      "heat": 300938,
+      "rank": 15,
+      "heat": 264720,
       "source": "tieba",
       "kind": "ugc",
       "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28374182&amp;topic_name=Falcons%E4%B8%A4%E5%A4%A7%E5%B0%86%E8%BF%9B%E8%BD%AC%E4%BC%9A%E5%90%8D%E5%8D%95",
@@ -80,20 +80,10 @@
       "entities": []
     },
     {
-      "word": "傅园慧退役后在家躺了3个月",
-      "rank": 24,
-      "heat": 285482,
+      "word": "Cat官宣RW主教练",
+      "rank": 43,
+      "heat": 172814,
       "source": "weibo",
-      "kind": "board",
-      "url": "",
-      "published_at": "",
-      "entities": []
-    },
-    {
-      "word": "傅园慧退役后在家躺了3个月",
-      "rank": 40,
-      "heat": 0,
-      "source": "baidu",
       "kind": "board",
       "url": "",
       "published_at": "",
