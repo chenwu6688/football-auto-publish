@@ -273,7 +273,17 @@
         "cta": true,
         "images": 3,
         "degraded": []
-      }
+      },
+      "performance": {
+        "reads": 11,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 1251,
+        "follower_reads": 0,
+        "click_rate": 0.01
+      },
+      "platform_id": "7717830644721648138"
     },
     {
       "index": 2,
@@ -576,7 +586,17 @@
       "hot_event_key": "贝尔格莱德红星#transfer",
       "hot_rank": 21,
       "hot_source": "dongqiudi",
-      "hot_channel": "media"
+      "hot_channel": "media",
+      "performance": {
+        "reads": 58,
+        "comments": 0,
+        "likes": 1,
+        "shares": 0,
+        "impressions": 1386,
+        "follower_reads": 0,
+        "click_rate": 0.04
+      },
+      "platform_id": "7717831036704440870"
     },
     {
       "index": 2,
@@ -842,7 +862,17 @@
         "cta": false,
         "images": 3,
         "degraded": []
-      }
+      },
+      "performance": {
+        "reads": 0,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 792,
+        "follower_reads": 0,
+        "click_rate": 0.0
+      },
+      "platform_id": "7717893274795360803"
     },
     {
       "index": 1,
@@ -1113,7 +1143,17 @@
         "cta": false,
         "images": 3,
         "degraded": []
-      }
+      },
+      "performance": {
+        "reads": 0,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 775,
+        "follower_reads": 0,
+        "click_rate": 0.0
+      },
+      "platform_id": "7717985769306014218"
     },
     {
       "index": 2,
@@ -1405,7 +1445,17 @@
         "cta": true,
         "images": 3,
         "degraded": []
-      }
+      },
+      "performance": {
+        "reads": 4,
+        "comments": 0,
+        "likes": 0,
+        "shares": 0,
+        "impressions": 607,
+        "follower_reads": 3,
+        "click_rate": 0.01
+      },
+      "platform_id": "7717986065625219634"
     }
   ],
   "topics": [

@@ -296,9 +296,10 @@
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 980,
+        "retention_rate": 0.515,
+        "impressions": 1608,
         "follower_reads": 0,
-        "click_rate": 0.01
+        "click_rate": 0.0
       },
       "platform_id": "7717460338995675674"
     },
@@ -626,7 +627,8 @@
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 1048,
+        "retention_rate": 0.08,
+        "impressions": 1682,
         "follower_reads": 1,
         "click_rate": 0.0
       },
@@ -959,7 +961,8 @@
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 1208,
+        "retention_rate": 0.3354,
+        "impressions": 1844,
         "follower_reads": 1,
         "click_rate": 0.01
       },
@@ -1244,7 +1247,8 @@
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 970,
+        "retention_rate": 0.3333,
+        "impressions": 1651,
         "follower_reads": 0,
         "click_rate": 0.0
       },
@@ -1521,13 +1525,14 @@
         "degraded": []
       },
       "performance": {
-        "reads": 5,
+        "reads": 12,
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 1294,
+        "retention_rate": 0.395,
+        "impressions": 2254,
         "follower_reads": 0,
-        "click_rate": 0.0
+        "click_rate": 0.01
       },
       "platform_id": "7717521572898144819"
     },
@@ -1842,7 +1847,8 @@
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 943,
+        "retention_rate": 0.53,
+        "impressions": 1710,
         "follower_reads": 0,
         "click_rate": 0.01
       },
@@ -2125,11 +2131,12 @@
         "degraded": []
       },
       "performance": {
-        "reads": 0,
+        "reads": 1,
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 642,
+        "retention_rate": 0.0,
+        "impressions": 1906,
         "follower_reads": 0,
         "click_rate": 0.0
       },
@@ -2432,13 +2439,14 @@
         "degraded": []
       },
       "performance": {
-        "reads": 132,
+        "reads": 143,
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 3280,
+        "retention_rate": 0.0278,
+        "impressions": 4392,
         "follower_reads": 0,
-        "click_rate": 0.04
+        "click_rate": 0.03
       },
       "platform_id": "7717614676128940559"
     }
