@@ -1,24 +1,24 @@
 {
   "version": 2,
   "date": "2026-12-12",
-  "generated_at": "2026-12-12 04:07:18",
-  "batch_filter": "noon",
+  "generated_at": "2026-12-12 10:25:29",
+  "batch_filter": "evening",
   "counts": {
-    "total": 1,
-    "published": 1,
+    "total": 2,
+    "published": 2,
     "failed": 0,
     "skipped_prediction": 0,
     "skipped_already_published": 0,
     "published_without_id": 0,
     "published_without_cover": 0,
-    "drafts": 1,
-    "dropped_compliance": 1,
+    "drafts": 2,
+    "dropped_compliance": 0,
     "lost_upstream": null,
     "published_with_title_gate_issue": 0
   },
   "identity": {
-    "n_records": 1,
-    "known_status": 1,
+    "n_records": 2,
+    "known_status": 2,
     "unaccounted_status": 0,
     "records_identity_ok": true,
     "cover_ok": null,
@@ -32,22 +32,31 @@
     "reason": "",
     "scope": "day_cumulative",
     "path": "/home/runner/work/_temp/output/2026-12-12/metadata.json",
-    "drafts": 1,
-    "dropped_compliance": 1,
+    "drafts": 2,
+    "dropped_compliance": 0,
     "draft_total": 2,
     "title_gate_blocked_published": 0
   },
   "platform_id_binding": {
-    "bound": 1,
+    "bound": 2,
     "unmatched": [],
     "missing_meta": false
   },
   "records": [
     {
-      "title": "12场等来首球，黄喜灿vs沙尔克终于破门",
+      "title": "戈登6球6助值8000万，拉什福德14球12助却回了曼联",
       "slug": "",
-      "batch_name": "午间",
-      "platform_id": "7718264001267794495",
+      "batch_name": "晚间",
+      "platform_id": "7718361163603395072",
+      "reason": "",
+      "images": 3,
+      "status": "published"
+    },
+    {
+      "title": "海港与坎波斯从牵手到告别，亚冠专属外援合作太短",
+      "slug": "",
+      "batch_name": "晚间",
+      "platform_id": "7718361444760273442",
       "reason": "",
       "images": 3,
       "status": "published"
