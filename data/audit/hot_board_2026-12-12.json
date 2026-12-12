@@ -1,7 +1,7 @@
 {
   "version": 1,
   "date": "2026-12-12",
-  "generated_at": "2026-12-12 08:03:28",
+  "generated_at": "2026-12-12 12:04:34",
   "board_total": 131,
   "diag": {
     "providers": {
@@ -10,28 +10,28 @@
         "count": 50,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 3.05
+        "elapsed_s": 1.58
       },
       "weibo": {
         "status": "ok",
         "count": 51,
         "kind": "board",
         "tier": "P0",
-        "elapsed_s": 1.18
+        "elapsed_s": 1.06
       },
       "dongqiudi": {
         "status": "empty",
         "count": 0,
         "kind": "media",
         "tier": "P0",
-        "elapsed_s": 0.84
+        "elapsed_s": 1.5
       },
       "tieba": {
         "status": "ok",
         "count": 30,
         "kind": "ugc",
         "tier": "P0",
-        "elapsed_s": 1.84
+        "elapsed_s": 5.24
       },
       "sina_sports": {
         "status": "disabled",
@@ -71,8 +71,8 @@
   "football_hits": [
     {
       "word": "Falcons两大将进转会名单",
-      "rank": 18,
-      "heat": 119782,
+      "rank": 20,
+      "heat": 182017,
       "source": "tieba",
       "kind": "ugc",
       "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28374182&amp;topic_name=Falcons%E4%B8%A4%E5%A4%A7%E5%B0%86%E8%BF%9B%E8%BD%AC%E4%BC%9A%E5%90%8D%E5%8D%95",
