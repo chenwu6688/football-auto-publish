@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12 08:03:28",
+  "board_total": 131,
+  "diag": {
+    "providers": {
+      "baidu": {
+        "status": "ok",
+        "count": 50,
+        "kind": "board",
+        "tier": "P0",
+        "elapsed_s": 3.05
+      },
+      "weibo": {
+        "status": "ok",
+        "count": 51,
+        "kind": "board",
+        "tier": "P0",
+        "elapsed_s": 1.18
+      },
+      "dongqiudi": {
+        "status": "empty",
+        "count": 0,
+        "kind": "media",
+        "tier": "P0",
+        "elapsed_s": 0.84
+      },
+      "tieba": {
+        "status": "ok",
+        "count": 30,
+        "kind": "ugc",
+        "tier": "P0",
+        "elapsed_s": 1.84
+      },
+      "sina_sports": {
+        "status": "disabled",
+        "count": 0,
+        "note": "首页可解析；RSS pubDate 全为 2018-09（死档），接入前必须先修时效"
+      },
+      "tencent_sports": {
+        "status": "disabled",
+        "count": 0,
+        "note": "纯 JS 壳，需 API"
+      },
+      "hupu": {
+        "status": "disabled",
+        "count": 0,
+        "note": "全 JS 渲染，朴素抓取 0 条"
+      },
+      "goal_cn": {
+        "status": "disabled",
+        "count": 0,
+        "note": "年龄门 + 博彩广告同页，需合规评审"
+      },
+      "qiutianxia": {
+        "status": "disabled",
+        "count": 0,
+        "note": "Cloudflare 挑战页"
+      },
+      "k7": {
+        "status": "disabled",
+        "count": 0,
+        "note": "查不到正规新闻站，命中结果均为博彩平台 SEO（用户未提供域名前不接）"
+      }
+    },
+    "errors": [],
+    "stale_dropped": 0,
+    "unknown_time": 0
+  },
+  "football_hits": [
+    {
+      "word": "Falcons两大将进转会名单",
+      "rank": 18,
+      "heat": 119782,
+      "source": "tieba",
+      "kind": "ugc",
+      "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28374182&amp;topic_name=Falcons%E4%B8%A4%E5%A4%A7%E5%B0%86%E8%BF%9B%E8%BD%AC%E4%BC%9A%E5%90%8D%E5%8D%95",
+      "published_at": "",
+      "entities": []
+    }
+  ],
+  "candidates": [],
+  "note": "热搜词只作选题线索；候选必须带支撑报道才会被产出。football_hits 是榜单的足球切片，用于事后核对「今天到底热了什么」。"
+}
