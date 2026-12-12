@@ -1,27 +1,28 @@
 {
   "version": 2,
   "date": "2026-12-12",
-  "generated_at": "2026-12-12 00:07:46",
-  "batch_filter": "morning",
+  "generated_at": "2026-12-12 04:07:18",
+  "batch_filter": "morning+noon",
   "batches": [
-    "morning"
+    "morning",
+    "noon"
   ],
   "counts": {
-    "total": 2,
-    "published": 2,
+    "total": 3,
+    "published": 3,
     "failed": 0,
     "skipped_prediction": 0,
     "skipped_already_published": 0,
     "published_without_id": 0,
     "published_without_cover": 0,
-    "drafts": 2,
-    "dropped_compliance": 0,
+    "drafts": 3,
+    "dropped_compliance": 1,
     "lost_upstream": 0,
     "published_with_title_gate_issue": 0
   },
   "identity": {
-    "n_records": 2,
-    "known_status": 2,
+    "n_records": 3,
+    "known_status": 3,
     "unaccounted_status": 0,
     "records_identity_ok": true,
     "cover_ok": true,
@@ -31,7 +32,7 @@
     "reason": ""
   },
   "platform_id_binding": {
-    "bound": 2,
+    "bound": 1,
     "unmatched": [],
     "missing_meta": false
   },
@@ -55,8 +56,20 @@
       "images": 3,
       "status": "published",
       "batch": "morning"
+    },
+    {
+      "title": "12场等来首球，黄喜灿vs沙尔克终于破门",
+      "slug": "",
+      "batch_name": "午间",
+      "platform_id": "7718264001267794495",
+      "reason": "",
+      "images": 3,
+      "status": "published",
+      "batch": "noon"
     }
   ],
   "no_publishable": null,
-  "note": "成稿数 ≠ 发布数。published_without_id > 0 说明平台没返回作品 ID，这些篇只能等后台导出按标题回填，跨 7 天窗口就永久缺失。本文件是当天各批次聚合，批次明细见 publish_ledger_{date}_<batch>.json。counts.drafts 是当天落盘成稿数（metadata 累计口径），counts.lost_upstream = drafts - total，即「成稿在、台账没记录」的篇数；dropped_compliance 是合规剔除（成了稿但没发），published_with_title_gate_issue 是**已发布**带标题瑕疵的篇数，不是丢稿。"
+  "note": "成稿数 ≠ 发布数。published_without_id > 0 说明平台没返回作品 ID，这些篇只能等后台导出按标题回填，跨 7 天窗口就永久缺失。本文件是当天各批次聚合，批次明细见 publish_ledger_{date}_<batch>.json。counts.drafts 是当天落盘成稿数（metadata 累计口径），counts.lost_upstream = drafts - total，即「成稿在、台账没记录」的篇数；dropped_compliance 是合规剔除（成了稿但没发），published_with_title_gate_issue 是**已发布**带标题瑕疵的篇数，不是丢稿。 成稿侧字段于 drafts_reconciled_at 按合并后的当天 metadata 重算（此前停在最后一批的瞬时值，会让 lost_upstream 变负）。",
+  "drafts_reconciled_at": "2026-12-12 04:07:19",
+  "drafts_before_reconcile": 1
 }
