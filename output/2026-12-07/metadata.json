@@ -593,8 +593,8 @@
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "retention_rate": 1.0,
-        "impressions": 2835,
+        "retention_rate": 0.62,
+        "impressions": 2892,
         "follower_reads": 0,
         "click_rate": 0.0
       },
@@ -1187,12 +1187,12 @@
         "degraded": []
       },
       "performance": {
-        "reads": 19,
+        "reads": 20,
         "comments": 0,
         "likes": 0,
         "shares": 0,
         "retention_rate": 0.76,
-        "impressions": 2937,
+        "impressions": 3004,
         "follower_reads": 0,
         "click_rate": 0.01
       },
@@ -1497,7 +1497,7 @@
         "likes": 0,
         "shares": 0,
         "retention_rate": 0.3983,
-        "impressions": 3080,
+        "impressions": 3137,
         "follower_reads": 0,
         "click_rate": 0.01
       },

@@ -275,11 +275,12 @@
         "degraded": []
       },
       "performance": {
-        "reads": 11,
+        "reads": 13,
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 1251,
+        "retention_rate": 0.0,
+        "impressions": 1835,
         "follower_reads": 0,
         "click_rate": 0.01
       },
@@ -588,13 +589,14 @@
       "hot_source": "dongqiudi",
       "hot_channel": "media",
       "performance": {
-        "reads": 58,
+        "reads": 204,
         "comments": 0,
-        "likes": 1,
+        "likes": 2,
         "shares": 0,
-        "impressions": 1386,
-        "follower_reads": 0,
-        "click_rate": 0.04
+        "retention_rate": 0.121,
+        "impressions": 3057,
+        "follower_reads": 1,
+        "click_rate": 0.07
       },
       "platform_id": "7717831036704440870"
     },
@@ -868,7 +870,8 @@
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 792,
+        "retention_rate": 0.0,
+        "impressions": 1727,
         "follower_reads": 0,
         "click_rate": 0.0
       },
@@ -1145,11 +1148,12 @@
         "degraded": []
       },
       "performance": {
-        "reads": 0,
+        "reads": 9,
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 775,
+        "retention_rate": 0.0,
+        "impressions": 1821,
         "follower_reads": 0,
         "click_rate": 0.0
       },
@@ -1451,9 +1455,10 @@
         "comments": 0,
         "likes": 0,
         "shares": 0,
-        "impressions": 607,
+        "retention_rate": 0.495,
+        "impressions": 1552,
         "follower_reads": 3,
-        "click_rate": 0.01
+        "click_rate": 0.0
       },
       "platform_id": "7717986065625219634"
     }
