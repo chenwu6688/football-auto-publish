@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "date": "2026-12-11",
-  "generated_at": "2026-12-11 10:08:44",
-  "batch_filter": "evening",
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12 00:07:46",
+  "batch_filter": "morning",
   "counts": {
     "total": 2,
     "published": 2,
@@ -31,7 +31,7 @@
     "available": true,
     "reason": "",
     "scope": "day_cumulative",
-    "path": "/home/runner/work/_temp/output/2026-12-11/metadata.json",
+    "path": "/home/runner/work/_temp/output/2026-12-12/metadata.json",
     "drafts": 2,
     "dropped_compliance": 0,
     "draft_total": 2,
@@ -44,19 +44,19 @@
   },
   "records": [
     {
-      "title": "法甲尼斯vs朗斯，瓦希9球被聚光灯冷落，别装看不见",
+      "title": "卡马达处子球，AC米兰vs桑德兰，3-0真按住",
       "slug": "",
-      "batch_name": "晚间",
-      "platform_id": "7717985769306014218",
+      "batch_name": "晨读",
+      "platform_id": "7718201866375250432",
       "reason": "",
       "images": 3,
       "status": "published"
     },
     {
-      "title": "4连扑定胜负，塔什干火车头点球大战夺冠",
+      "title": "第2分钟破门，尤文5-1贝尔谢巴夏普尔",
       "slug": "",
-      "batch_name": "晚间",
-      "platform_id": "7717986065625219634",
+      "batch_name": "晨读",
+      "platform_id": "7718202230871982592",
       "reason": "",
       "images": 3,
       "status": "published"
