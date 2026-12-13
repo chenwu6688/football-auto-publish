@@ -675,21 +675,6 @@
   },
   "history": [
     {
-      "at": "2026-10-16 19:52",
-      "files": [
-        {
-          "file": "图文_20261010-20261016_1-28_2026-10-15.xlsx",
-          "kind": "perf",
-          "status": "ok"
-        },
-        {
-          "file": "粉丝趋势_2026-09-16-2026-10-15.xlsx",
-          "kind": "growth",
-          "status": "ok"
-        }
-      ]
-    },
-    {
       "at": "2026-10-17 19:08",
       "files": [
         {
@@ -1519,8 +1504,12 @@
           "status": "ok"
         }
       ]
+    },
+    {
+      "at": "2026-12-14 06:12",
+      "files": []
     }
   ],
-  "updated_at": "2026-12-13 06:42",
+  "updated_at": "2026-12-14 06:12",
   "_note": "导出投递箱幂等台账（建议7）：key = 文件 sha256，value = {kind, file, at, status}；history 保留最近 60 次投递。由 scripts/ingest_exports.py 维护。"
 }
