@@ -81,6 +81,17 @@ def stock(article: dict, *, section: str = "", date_str: str = "",
         groups = "、".join(sorted({str(h.get("group", "")) for h in (_res.get("hits") or [])}))
         print(f"   ⛔ 拒收带诱导话术的备货（{groups}）：{(article.get('title') or '')[:24]}")
         return ""
+    # 2026-12-14 事故：备货稿「梅西7座金球」是 LLM 用过时知识写的，直发头条。
+    # 入库即对账荣誉事实（config/honor_facts.yaml），表不可用降级放行不阻断。
+    try:
+        import honor_facts
+        _ok, _reason = honor_facts.check_article(article)
+    except Exception:
+        _ok, _reason = True, ""
+    if not _ok:
+        print(f"   ⛔ 拒收荣誉事实未过的备货（{_reason[:60]}）："
+              f"{(article.get('title') or '')[:24]}")
+        return ""
     now = now or _now()
     data = _load()
     rid = f"rsv-{now.strftime('%Y%m%d')}-{uuid.uuid4().hex[:6]}"
@@ -188,6 +199,21 @@ def fill_gap(n: int, today: datetime | None = None, accept=None,
                 print(f"   ⛔ 蓄水池条目准入未过（{str(reason)[:40]}）："
                       f"{(it.get('title') or '')[:30]}")
                 continue
+        # 荣誉事实对账（2026-12-14 事故）：accept 是调用方给的，本条与调用方无关，
+        # 必须在模块内兜底——否则换条路径转正就绕过了。过时荣誉数字 = 编造事实红线。
+        try:
+            import honor_facts
+            _ok, _reason = honor_facts.check_article(it.get("article") or {})
+        except Exception:
+            _ok, _reason = True, ""
+        if not _ok:
+            it["status"] = "rejected"
+            it["rejected_at"] = today.isoformat(timespec="seconds")
+            it["reject_reason"] = str(_reason)[:200]
+            changed = True
+            print(f"   ⛔ 蓄水池条目荣誉事实未过（{str(_reason)[:60]}）："
+                  f"{(it.get('title') or '')[:30]}")
+            continue
         it["status"] = "used"
         it["used_at"] = today.isoformat(timespec="seconds")
         picked.append(it)

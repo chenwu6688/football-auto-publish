@@ -4695,7 +4695,7 @@
       "title": "梅西7座金球与C罗5座金球，第3次冲刺拉开差距",
       "stocked_at": "2026-12-04T00:02:35",
       "expires_at": "2026-12-18T00:02:35",
-      "status": "stocked",
+      "status": "rejected",
       "used_at": "",
       "article": {
         "title": "梅西7座金球与C罗5座金球，第3次冲刺拉开差距",
@@ -4735,7 +4735,9 @@
         "_column_name": "战术榜单",
         "ai_generated": true,
         "ai_annotation_added": true
-      }
+      },
+      "rejected_at": "2026-12-14T13:50:00",
+      "reject_reason": "荣誉事实对账未过：梅西「7座金球」≠事实表金球奖8（截至2026-12-14）"
     },
     {
       "id": "rsv-20261204-d44029",

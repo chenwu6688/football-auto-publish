@@ -1,46 +1,55 @@
 {
   "version": 2,
   "date": "2026-12-14",
-  "generated_at": "2026-12-14 13:17:01",
+  "generated_at": "2026-12-14 14:18:09",
   "batch_filter": "noon",
   "batches": [
     "noon"
   ],
   "counts": {
-    "total": 2,
+    "total": 3,
     "published": 2,
     "failed": 0,
     "skipped_prediction": 0,
-    "skipped_already_published": 0,
+    "skipped_already_published": 1,
     "published_without_id": 0,
     "published_without_cover": 0,
     "drafts": 2,
     "dropped_compliance": 0,
-    "lost_upstream": 0,
+    "lost_upstream": -1,
     "published_with_title_gate_issue": 0
   },
   "identity": {
-    "n_records": 2,
-    "known_status": 2,
+    "n_records": 3,
+    "known_status": 3,
     "unaccounted_status": 0,
     "records_identity_ok": true,
-    "cover_ok": true,
-    "lost_upstream": 0,
+    "cover_ok": false,
+    "lost_upstream": -1,
     "scope": "day_cumulative",
     "available": true,
     "reason": ""
   },
   "platform_id_binding": {
-    "bound": 2,
+    "bound": 1,
     "unmatched": [],
     "missing_meta": false
   },
   "records": [
     {
-      "title": "梅西7座金球压C罗5座，34岁美洲杯后才补上落差",
+      "status": "skipped_already_published",
+      "title": "罗纳尔多2002年8球封王，如今发福慢走让人鼻酸",
       "slug": "",
       "batch_name": "午间",
-      "platform_id": "7719023650342486538",
+      "platform_id": "",
+      "reason": "同日台账已有发布记录，防重复发文",
+      "batch": "noon"
+    },
+    {
+      "title": "梅西8座金球压C罗5座，34岁美洲杯后才补上落差",
+      "slug": "",
+      "batch_name": "午间",
+      "platform_id": "7719039807187436041",
       "reason": "",
       "images": 3,
       "status": "published",
@@ -48,13 +57,14 @@
     },
     {
       "title": "罗纳尔多2002年8球封王，如今发福慢走让人鼻酸",
-      "slug": "",
+      "slug": "罗纳尔多2002-f429eb",
       "batch_name": "午间",
       "platform_id": "7719024141462716966",
       "reason": "",
       "images": 3,
       "status": "published",
-      "batch": "noon"
+      "batch": "noon",
+      "note": "13:17 发布，内容管理列表 API 核实 status=3 已发布"
     }
   ],
   "no_publishable": null,

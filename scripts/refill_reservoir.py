@@ -62,7 +62,16 @@ _TMPL = """你是头条号足球博主"球评人老六"，受众是 41 岁以上
 - 正文 600-900 字，含 ≥2 个 ## 小标题，口语化、像老球迷喝酒聊球
 - 用情怀、通俗战术、国足记忆或世界杯经典时刻引发共鸣
 - 不要编造可核查的具体比分/转会金额等硬事实；用公认的历史数据与常识
+- **荣誉/奖杯总数（金球、欧冠、世界杯/洲际冠军）必须逐字取自下方荣誉事实表**，
+  不得凭记忆写、不得「大概」；表里没有的球员或荣誉一律不写具体数字，
+  改用过程叙事（第几分钟、那年夏天、那脚射门）。生成后机器会对照事实表校验，
+  数字不一致直接拒收入库
+  （2026-12-14 事故：备货稿写「梅西7座金球」——梅西 2023-10 已是第 8 座，
+  过时数据直发头条。模型知识会过时，事实表才是唯一口径。）
 - 禁用词：震惊、吓尿、看傻了、众所周知、值得一提的是、从某种意义上说、不得不说
+
+**荣誉事实表**（口径截至 {facts_as_of}，来源见 config/honor_facts.yaml）：
+{facts_lines}
 
 **收尾钩子（生成后会校验，缺了直接打回）**：
 - 必须有一个读者能直接回答的问题（评论区/你怎么看/你站哪边），问题要贴着正文那件事，不要空问
@@ -118,6 +127,27 @@ def _title_gate(obj: dict, content_type: str) -> tuple[bool, str]:
                    "18-30 字，**不要以疑问句收尾**。")
 
 
+def _facts_for_prompt() -> dict:
+    """把荣誉事实表渲染进提示词（2026-12-14 事故：模型知识过时，事实表才是口径）。
+
+    表不可用时给「禁写数字」的降级话术——宁可不写数字，也不许凭记忆写。"""
+    try:
+        import honor_facts as _hf
+        facts = _hf.load_facts()
+        as_of = facts.get("_as_of", "未知")
+        lines = []
+        for alias, honors in facts.items():
+            if alias.startswith("_"):
+                continue
+            lines.append(f"- {alias}：" + "、".join(f"{k}{v}" for k, v in honors.items()))
+        if lines:
+            return {"facts_as_of": as_of, "facts_lines": "\n".join(lines)}
+    except Exception:
+        pass
+    return {"facts_as_of": "未知",
+            "facts_lines": "-（事实表不可用：本次备货**一律不写荣誉总数数字**，全用过程叙事）"}
+
+
 def _make_one(angle: dict, index: int) -> dict:
     """生成一条软性备货，按互动引导与标题两道闸门自检（不过就重试一次）。
 
@@ -128,7 +158,8 @@ def _make_one(angle: dict, index: int) -> dict:
     """
     import interaction_bait
 
-    base = _TMPL.format(content_type=angle["content_type"], brief=angle["brief"])
+    base = _TMPL.format(content_type=angle["content_type"], brief=angle["brief"],
+                        **_facts_for_prompt())
     last_hint = ""
     obj: dict = {}
     for _attempt in range(2):

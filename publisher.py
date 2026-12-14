@@ -699,6 +699,27 @@ def fill_title(page, title, selector=".publish-editor-title textarea"):
         return {"ok": False, "error": str(e), "textLen": 0}
 
 
+def _dismiss_promo_tips(page) -> None:
+    """只关平台引导气泡（「我知道了」），**不动 modal**。
+
+    2026-12-14 二次事故：曾把 dismiss_overlays（无差别移除 .byte-modal 等所有
+    遮罩）挂进发布确认路径——确认对话框本身就是 modal，被先删掉了，确认按钮
+    永远找不到，全部掉进 API 直调兜底（保存失败）。发布确认路径只允许点气泡
+    按钮，任何移除 DOM 的动作都不得在确认链路上跑。
+    """
+    for _ in range(3):
+        try:
+            _tip = page.get_by_text("我知道了", exact=True)
+            if _tip.count() and _tip.first.is_visible():
+                _tip.first.click(timeout=2000)
+                page.wait_for_timeout(500)
+                print("  🧹 已关闭平台引导气泡（我知道了）")
+                continue
+        except Exception:
+            pass
+        break
+
+
 def dismiss_overlays(page):
     """Close any AI assistant drawers or popups that block the editor. Use JS for reliability."""
     try:
@@ -718,6 +739,20 @@ def dismiss_overlays(page):
         page.wait_for_timeout(300)
     except Exception:
         pass
+    # 2026-12-14 事故：平台随机弹「支持为文章添加城市，提升推荐效果」蓝色引导气泡，
+    # 带一个「我知道了」按钮，正好悬浮在「预览并发布」确认路径上方——梅西稿两次
+    # 卡在草稿、罗纳尔多稿偶尔成功的差异就来自它。先点掉再走发布确认。
+    for _ in range(3):
+        try:
+            _tip = page.get_by_text("我知道了", exact=True)
+            if _tip.count() and _tip.first.is_visible():
+                _tip.first.click(timeout=2000)
+                page.wait_for_timeout(500)
+                print("  🧹 已关闭平台引导气泡（我知道了）")
+                continue
+        except Exception:
+            pass
+        break
 
 
 def _first_pgc_id(results) -> str:
@@ -732,6 +767,154 @@ def _first_pgc_id(results) -> str:
         if pid and pid not in ("0", "-1", "None", "null"):
             return pid
     return ""
+
+
+# 头条内容管理列表 status 语义（2026-12-14 用发布接口实测核对）：3=已发布，1=草稿
+PUBLISHED_STATUS = 3
+
+
+def _query_pgc_status(session, pgc_id: str, timeout: int = 15) -> tuple[int, str]:
+    """从内容管理列表反查作品平台侧状态（只读）。返回 (status, status_desc)。
+
+    2026-12-14 事故：publish 接口对「预览并发布」的自动保存也回 code=0
+    「保存成功」+pgc_id，此时稿件只是草稿——响应层的 message 分不出草稿与
+    已发布，只有平台侧列表状态是唯一真值。查不到/网络异常返回 (-1, "")。
+    """
+    if not str(pgc_id or "").strip():
+        return -1, ""
+    try:
+        resp = session.get(
+            "https://mp.toutiao.com/mp/agw/article/list",
+            params={"count": "30", "offset": "0"},
+            timeout=timeout,
+            headers={"Referer": "https://mp.toutiao.com/profile_v4/graphic/articles",
+                     "User-Agent": "Mozilla/5.0"})
+        if resp.status_code != 200:
+            return -1, ""
+        arts = (resp.json().get("data") or {}).get("articles") or []
+    except Exception:
+        return -1, ""
+    for a in arts:
+        if str(a.get("pgc_id") or "") == str(pgc_id):
+            try:
+                st = int(a.get("status", -1))
+            except Exception:
+                st = -1
+            return st, str(a.get("status_desc") or "")
+    return -1, ""
+
+
+def _verify_published(page, pgc_id: str) -> tuple[bool, str]:
+    """用浏览器会话 cookie 反查平台侧状态。返回 (已发布?, 状态描述)。
+
+    查不到状态时**降级放行**（按旧逻辑记成功）——校验器不可用不应阻断发布，
+    但只要查得到，就必须以平台状态为准，杜绝「草稿被记成已发布」。
+    """
+    pid = str(pgc_id or "").strip()
+    if not pid:
+        return True, "无pgc_id跳过校验"
+    try:
+        import requests as _rq
+        s = _rq.Session()
+        for c in page.context.cookies():
+            if c.get("name") and "toutiao" in str(c.get("domain", "")):
+                s.cookies.set(c["name"], c["value"],
+                              domain=str(c.get("domain", "")).lstrip("."))
+    except Exception:
+        return True, "cookie不可取跳过校验"
+    st, desc = _query_pgc_status(s, pid)
+    if st == -1:
+        return True, "平台状态不可查（降级放行）"
+    return st == PUBLISHED_STATUS, desc or str(st)
+
+
+def _api_submit_draft(page, pgc_id: str) -> bool:
+    """对已建草稿的 pgc_id 直调 publish 接口补发（save=0）。成功返回 True。
+
+    从「轮询超时后兜底」路径抽出复用：2026-12-14 事故里草稿建好但确认流没走完，
+    这条直调正是把草稿推成正式发布的手段——现在也用于平台状态核验未过时的补发。
+    """
+    try:
+        import requests as _req
+        cookies = page.context.cookies()
+        s = _req.Session()
+        for c in cookies:
+            if c.get("name"):
+                s.cookies.set(c["name"], c["value"])
+        api_headers = {
+            "User-Agent": "Mozilla/5.0",
+            "Referer": "https://mp.toutiao.com/",
+            "Content-Type": "application/x-www-form-urlencoded",
+        }
+        payload = {
+            "pgc_id": str(pgc_id),
+            "source": "29",
+            "save": "0",
+            "timer_status": "0",
+            "entrance": "main",
+        }
+        r = s.post("https://mp.toutiao.com/mp/agw/article/publish",
+                   data=payload, headers=api_headers, timeout=15)
+        if r.status_code == 200:
+            result = r.json()
+            if result.get("code") == 0:
+                return True
+            print(f"  ⚠️ API返回: {result.get('message', 'unknown')}")
+        else:
+            print(f"  ⚠️ API HTTP {r.status_code}")
+    except Exception as api_err:
+        print(f"  ⚠️ API直调失败: {api_err}")
+    return False
+
+
+def _replay_publish_form(page, post_data: str) -> bool:
+    """把自动保存捕获的**完整表单**改 save=0 后经页面 fetch 重放（同源带凭据）。
+
+    2026-12-14 实测：裸 pgc_id 直调必「保存失败」——发布接口校验完整表单
+    （封面/声明/csrf 等），缺字段直接拒。而 UI 的第二段提交（确认对话框的
+    「发布」按钮）偶发不落地，此时把页面自己发的 save=1 自动保存表单原样
+    重放成 save=0，就是与 UI 等价的发布请求。
+    """
+    if not post_data:
+        return False
+    try:
+        from urllib.parse import parse_qs, urlencode
+        parsed = {k: v[0] for k, v in parse_qs(post_data, keep_blank_values=True).items()}
+        parsed["save"] = "0"
+        parsed["timer_status"] = "0"
+        body = urlencode(parsed)
+        res = page.evaluate(
+            """async (body) => {
+                const r = await fetch('/mp/agw/article/publish', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                    body: body, credentials: 'include'});
+                const j = await r.json().catch(() => ({code: -999, message: 'non-json'}));
+                return JSON.stringify({code: (j.code ?? j.err_no ?? -999),
+                                       msg: j.message || j.msg || ''});
+            }""", body)
+        d = json.loads(res)
+        print(f"  🔄 表单重放: code={d.get('code')} {str(d.get('msg'))[:40]}")
+        return d.get("code") == 0
+    except Exception as e:
+        print(f"  ⚠️ 表单重放失败: {e}")
+        return False
+
+
+def _wait_published(page, pgc_id: str, attempts: int = 10,
+                    interval_ms: int = 2000) -> tuple[bool, str]:
+    """轮询平台状态直到已发布或次数用尽。
+
+    2026-14 竞态教训：确认对话框的「发布」点击后，平台第二段提交（save=0
+    全表单）需要几秒落地，**立即反查必然查到草稿**——曾因此把提交中的稿子
+    误判失败再去做多余兜底。"""
+    desc = ""
+    for _ in range(attempts):
+        ok, desc = _verify_published(page, pgc_id)
+        if ok:
+            return True, desc
+        page.wait_for_timeout(interval_ms)
+    return False, desc
 
 
 def publish_article(page, article, date_str, draft_mode=False):
@@ -1015,12 +1198,15 @@ def publish_article(page, article, date_str, draft_mode=False):
         print("\n  🚀 公开发布...")
 
         publish_results = []  # Collect all responses; check for any code=0
+        # 自动保存请求的完整表单（save=1）：表单重放兜底的原料（2026-12-14）
+        captured_save_form = {"post_data": ""}
 
         def handle_publish_route(route):
             req = route.request
             if "/article/publish" in req.url:
                 post_data = req.post_data
                 if post_data:
+                    captured_save_form["post_data"] = post_data   # 始终留最新一份完整表单
                     print(f"\n  📤 === PUBLISH REQUEST ===")
                     print(f"  URL: {req.url[:150]}")
                     try:
@@ -1069,6 +1255,9 @@ def publish_article(page, article, date_str, draft_mode=False):
         page.on("response", on_publish_response)
 
         try:
+            # 点发布前只清引导气泡（2026-12-14 事故：「我知道了」气泡挡住确认路径）；
+            # 不得在确认链路跑 dismiss_overlays——它会连确认对话框一起删。
+            _dismiss_promo_tips(page)
             publish_btn = page.locator('button:has-text("预览并发布")').first
             if publish_btn.is_visible(timeout=3000):
                 publish_btn.click(force=True)
@@ -1089,6 +1278,8 @@ def publish_article(page, article, date_str, draft_mode=False):
 
                 # Click confirmation button in the dialog
                 confirmed = False
+                # 确认对话框渲染后引导气泡仍可能盖住按钮；只点气泡，不动 modal
+                _dismiss_promo_tips(page)
                 for btn_text in ["发布", "确认发布", "确定", "确认并发布", "提交"]:
                     try:
                         btn = page.locator(f'button:has-text("{btn_text}")').last
@@ -1140,17 +1331,39 @@ def publish_article(page, article, date_str, draft_mode=False):
                     return {"ok": False, "error": "未找到发布确认按钮"}
 
                 # Check ALL publish responses for success (if any returned Code:0, it's published).
-                # The "预览并发布" auto-save response (Code:0) counts as success too.
-                # After clicking confirm, poll briefly for new responses but accept any Code:0.
+                # 2026-12-14 修正：code=0「保存成功」+pgc_id 在**自动保存（草稿）**阶段
+                # 就会返回，不能直接当「已发布」——梅西稿就是这样被记成 published、
+                # 实际停在草稿的。必须以平台侧列表状态为准；确认点击后第二段提交
+                # 需要落地时间，轮询而非立即反查；仍未过则表单重放补发，再核验，
+                # 仍未过则如实记 failed（草稿已留存，platform_id 带出供人工处理）。
                 all_results_ok = any(r["code"] == 0 for r in publish_results)
                 if all_results_ok:
-                    return {"ok": True, "pgc_id": _first_pgc_id(publish_results)}
+                    pid = _first_pgc_id(publish_results)
+                    _vok, _vdesc = _wait_published(page, pid, attempts=10)
+                    if _vok:
+                        return {"ok": True, "pgc_id": pid}
+                    print(f"  ⚠️ 平台侧状态={_vdesc}（非已发布）——表单重放补发")
+                    if (_replay_publish_form(page, captured_save_form["post_data"])
+                            or _api_submit_draft(page, pid)):
+                        _vok, _vdesc = _wait_published(page, pid, attempts=5)
+                        if _vok:
+                            print("  ✅ 补发成功（平台确认已发布）")
+                            return {"ok": True, "pgc_id": pid}
+                    return {"ok": False,
+                            "error": f"平台确认未发布（{_vdesc}），草稿已留存",
+                            "pgc_id": pid or "",
+                            "debug_label": f"not_published_{pid}"}
 
                 # Poll for new publish result after confirmation (up to 15s).
                 for _ in range(15):
                     page.wait_for_timeout(1000)
                     if any(r["code"] == 0 for r in publish_results):
-                        return {"ok": True, "pgc_id": _first_pgc_id(publish_results)}
+                        pid = _first_pgc_id(publish_results)
+                        _vok, _vdesc = _wait_published(page, pid, attempts=10)
+                        if _vok:
+                            return {"ok": True, "pgc_id": pid}
+                        print(f"  ⚠️ 轮询到 code=0 但平台侧={_vdesc}，转表单重放兜底")
+                        break
 
                 # Timed out — try direct API call as fallback
                 # First API response already saved the draft; extract pgc_id and submit
@@ -1167,41 +1380,14 @@ def publish_article(page, article, date_str, draft_mode=False):
                             pgc_id = r["pgc_id"]
                             break
                 if pgc_id:
-                    try:
-                        print(f"  🔄 尝试API直调发布 (pgc_id={pgc_id})...")
-                        import requests as _req
-                        cookies = page.context.cookies()
-                        s = _req.Session()
-                        for c in cookies:
-                            if c.get('name'):
-                                s.cookies.set(c['name'], c['value'])
-                        api_headers = {
-                            'User-Agent': 'Mozilla/5.0',
-                            'Referer': 'https://mp.toutiao.com/',
-                            'Content-Type': 'application/x-www-form-urlencoded',
-                        }
-                        payload = {
-                            'pgc_id': str(pgc_id),
-                            'source': '29',
-                            'save': '0',
-                            'timer_status': '0',
-                            'entrance': 'main',
-                        }
-                        r = s.post(
-                            'https://mp.toutiao.com/mp/agw/article/publish',
-                            data=payload, headers=api_headers, timeout=15)
-                        if r.status_code == 200:
-                            result = r.json()
-                            if result.get('code') == 0:
-                                print(f"  ✅ API直调发布成功!")
-                                _pid = _first_pgc_id(publish_results) or str(pgc_id).strip()
-                                return {"ok": True, "pgc_id": _pid}
-                            else:
-                                print(f"  ⚠️ API返回: {result.get('message', 'unknown')}")
-                        else:
-                            print(f"  ⚠️ API HTTP {r.status_code}")
-                    except Exception as api_err:
-                        print(f"  ⚠️ API直调失败: {api_err}")
+                    print(f"  🔄 尝试补发 (pgc_id={pgc_id})...")
+                    if (_replay_publish_form(page, captured_save_form["post_data"])
+                            or _api_submit_draft(page, pgc_id)):
+                        _vok, _vdesc = _wait_published(page, pgc_id, attempts=5)
+                        if _vok:
+                            print(f"  ✅ API直调发布成功!")
+                            _pid = _first_pgc_id(publish_results) or str(pgc_id).strip()
+                            return {"ok": True, "pgc_id": _pid}
 
                 if not publish_results:
                     msg = "发布超时: 无API响应"
@@ -1402,6 +1588,24 @@ def write_publish_ledger(date_str: str, records: list[dict], *, batch_filter: st
     """
     AUDIT_DIR.mkdir(parents=True, exist_ok=True)
     batch = (batch_filter or "all").strip() or "all"
+    # 2026-12-14 修正：同批次重跑会整体覆盖批次文件，此前把「已发布」记录洗掉——
+    # 发布去重集合（按批次文件里的 published 构建随之失效），已发布稿被再次尝试
+    # 发布（今日 noon 重跑实测罗纳尔多稿被重发）。重跑对「此前已 published 的标题」
+    # 不做降级：本次记录里没出现、或只是 skipped/failed 的已发布稿原样保留。
+    try:
+        _prev_path = AUDIT_DIR / f"publish_ledger_{date_str}_{batch}.json"
+        if _prev_path.exists():
+            _prev = json.loads(_prev_path.read_text(encoding="utf-8"))
+            _new_titles = {str(r.get("title") or "") for r in records
+                           if r.get("status") == "published"}
+            _kept = [r for r in (_prev.get("records") or [])
+                     if r.get("status") == "published"
+                     and str(r.get("title") or "") not in _new_titles]
+            if _kept:
+                print(f"  📒 台账保留此前已发布记录 {_kept} 篇（重跑不降级）")
+                records = list(records) + _kept
+    except Exception:
+        pass
     ok = sum(1 for r in records if r.get("status") == "published")
     fail = sum(1 for r in records if r.get("status") == "failed")
     skip = sum(1 for r in records if r.get("status") == "skipped_prediction")
@@ -1633,6 +1837,12 @@ def publish_all(date_str, draft_mode=False, headless=False, batch_filter=None):
                     _rec["status"] = "failed"
                     _rec["reason"] = str(err)[:200]
                     records.append(_rec)
+                    # 平台确认未发布必须留页面证据，否则「为什么卡住」永远是黑箱
+                    if result.get("debug_label"):
+                        try:
+                            debug_dump_page(page, result["debug_label"])
+                        except Exception:
+                            pass
                 # Longer delay between articles to ensure clean state
                 print(f"  ⏳ 等待页面稳定...")
                 time.sleep(5)
