@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14 13:12:49",
+  "board_total": 132,
+  "diag": {
+    "providers": {
+      "baidu": {
+        "status": "ok",
+        "count": 50,
+        "kind": "board",
+        "tier": "P0",
+        "elapsed_s": 0.34
+      },
+      "weibo": {
+        "status": "ok",
+        "count": 52,
+        "kind": "board",
+        "tier": "P0",
+        "elapsed_s": 0.2
+      },
+      "dongqiudi": {
+        "status": "ok",
+        "count": 30,
+        "kind": "media",
+        "tier": "P0",
+        "elapsed_s": 0.13
+      },
+      "tieba": {
+        "status": "ok",
+        "count": 30,
+        "kind": "ugc",
+        "tier": "P0",
+        "elapsed_s": 0.27
+      },
+      "sina_sports": {
+        "status": "disabled",
+        "count": 0,
+        "note": "首页可解析；RSS pubDate 全为 2018-09（死档），接入前必须先修时效"
+      },
+      "tencent_sports": {
+        "status": "disabled",
+        "count": 0,
+        "note": "纯 JS 壳，需 API"
+      },
+      "hupu": {
+        "status": "disabled",
+        "count": 0,
+        "note": "全 JS 渲染，朴素抓取 0 条"
+      },
+      "goal_cn": {
+        "status": "disabled",
+        "count": 0,
+        "note": "年龄门 + 博彩广告同页，需合规评审"
+      },
+      "qiutianxia": {
+        "status": "disabled",
+        "count": 0,
+        "note": "Cloudflare 挑战页"
+      },
+      "k7": {
+        "status": "disabled",
+        "count": 0,
+        "note": "查不到正规新闻站，命中结果均为博彩平台 SEO（用户未提供域名前不接）"
+      }
+    },
+    "errors": [],
+    "stale_dropped": 0,
+    "unknown_time": 8
+  },
+  "football_hits": [
+    {
+      "word": "英超13冠王曼联深陷降级区",
+      "rank": 22,
+      "heat": 0,
+      "source": "baidu",
+      "kind": "board",
+      "url": "",
+      "published_at": "",
+      "entities": [
+        "曼联"
+      ]
+    },
+    {
+      "word": "文班亚马绝杀超时",
+      "rank": 26,
+      "heat": 333853,
+      "source": "weibo",
+      "kind": "board",
+      "url": "",
+      "published_at": "",
+      "entities": []
+    },
+    {
+      "word": "Falcons两大将进转会名单",
+      "rank": 27,
+      "heat": 27192,
+      "source": "tieba",
+      "kind": "ugc",
+      "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28374182&amp;topic_name=Falcons%E4%B8%A4%E5%A4%A7%E5%B0%86%E8%BF%9B%E8%BD%AC%E4%BC%9A%E5%90%8D%E5%8D%95",
+      "published_at": "",
+      "entities": []
+    },
+    {
+      "word": "文班亚马绝杀超时",
+      "rank": 51,
+      "heat": 0,
+      "source": "baidu",
+      "kind": "board",
+      "url": "",
+      "published_at": "",
+      "entities": []
+    }
+  ],
+  "candidates": [
+    {
+      "word": "彩经前瞻：本菲卡冲7连胜，布拉加上轮进球功臣停赛五洲",
+      "rank": 6,
+      "heat": 0,
+      "source": "dongqiudi",
+      "entities": [
+        "本菲卡"
+      ],
+      "support": [
+        {
+          "title": "彩经前瞻：本菲卡冲7连胜，布拉加上轮进球功臣停赛五洲",
+          "url": "https://www.dongqiudi.com/articles/6756577.html",
+          "source": "dongqiudi"
+        }
+      ],
+      "event_key": "本菲卡#ban",
+      "providers": [
+        "dongqiudi"
+      ],
+      "channel": "media"
+    }
+  ],
+  "note": "热搜词只作选题线索；候选必须带支撑报道才会被产出。football_hits 是榜单的足球切片，用于事后核对「今天到底热了什么」。"
+}
