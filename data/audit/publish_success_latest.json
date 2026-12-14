@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-14 13:03",
+  "generated_at": "2026-12-14 14:25",
   "window_days": 7,
-  "ok": true,
+  "ok": false,
   "checks": [
     {
       "item": "发布成功率（近 7 天）",
       "ok": true,
       "pending": false,
-      "published": 30,
+      "published": 32,
       "failed": 0,
       "rate": 100.0,
       "detail": [
-        "✅ 近 7 天：成功 30 / 尝试 30 篇，成功率 100.0%（下限 85%）",
-        "台账覆盖 5 天，缺 2 天（2026-12-13, 2026-12-14）"
+        "✅ 近 7 天：成功 32 / 尝试 32 篇，成功率 100.0%（下限 85%）",
+        "台账覆盖 6 天，缺 1 天（2026-12-13）"
       ]
     },
     {
@@ -37,7 +37,7 @@
       "ok": false,
       "advisory": true,
       "detail": [
-        "近 7 天有台账 5 天，缺 2 天（2026-12-13, 2026-12-14）",
+        "近 7 天有台账 6 天，缺 1 天（2026-12-13）",
         "缺台账的两种可能：① 该日没跑批次；② 跑了但发布前就中断；③ 台账未提交。三者处置不同，需看当日 Actions 结论"
       ]
     },
@@ -46,9 +46,9 @@
       "ok": true,
       "advisory": true,
       "no_cover": 0,
-      "published": 30,
+      "published": 32,
       "detail": [
-        "已发布 30 篇，其中零配图 0 篇（0.0%）",
+        "已发布 32 篇，其中零配图 0 篇（0.0%）",
         "判定权在 verify_cover_coverage（上限 5%）；本项只报数不回滚"
       ]
     },
@@ -56,30 +56,34 @@
       "item": "成稿口径成功率（近 7 天，只报数）",
       "ok": true,
       "advisory": true,
-      "draft_rate": 100.0,
-      "drafts": 30,
+      "draft_rate": 103.2,
+      "drafts": 32,
       "dropped_compliance": 0,
-      "lost_upstream": 0,
-      "published": 30,
+      "lost_upstream": -1,
+      "published": 32,
       "detail": [
-        "成稿 30 篇 + 合规剔除 0 篇 − 按设计跳过 0 篇 = 应发 30 篇；实发 30 篇 → **100.0%**",
-        "缺口拆解：成稿在但台账无记录 0 篇、合规剔除 0 篇（后者是规则挡下的稿子，不是发失败）",
+        "成稿 32 篇 + 合规剔除 0 篇 − 按设计跳过 1 篇 = 应发 31 篇；实发 32 篇 → **103.2%**",
+        "缺口拆解：成稿在但台账无记录 -1 篇、合规剔除 0 篇（后者是规则挡下的稿子，不是发失败）",
         "对照 A 项（尝试口径）只算 published/(published+failed)，两数并列看；把取证缺口读成发失败，会去修发布器——修错了地方"
       ]
     },
     {
       "item": "台账恒等式",
-      "ok": true,
+      "ok": false,
       "pending": false,
       "partition_bad": 0,
-      "cover_bad": 0,
-      "cover_judged": 5,
+      "cover_bad": 1,
+      "cover_judged": 6,
       "detail": [
-        "✅ I1 记录分区成立：5 天，counts.total = 记录数 = 已登记 status 之和",
-        "✅ I2 成稿覆盖成立：5 天，drafts ≥ total"
+        "✅ I1 记录分区成立：6 天，counts.total = 记录数 = 已登记 status 之和",
+        "❌ I2 成稿覆盖不成立 1 天：",
+        "   · 2026-12-14：成稿 2 篇 < 台账记录 3 条",
+        "   ⇒ 台账记录多于成稿 = 日级聚合重复合并或混进别天记录"
       ]
     }
   ],
-  "hard_failed": [],
+  "hard_failed": [
+    "台账恒等式"
+  ],
   "hard_pending": []
 }
