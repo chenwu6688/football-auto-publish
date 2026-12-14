@@ -70,7 +70,12 @@ jobs:
         run: |
           # 仅周一实际检查；非周一脚本自行跳过。已触发（含 queued/in_progress）不告警，
           # 只在一整天都没有任何运行记录时提醒手动补跑。
-          python3 scripts/check_calibration_push.py
+          # 2026-12-14 事故：必须传 resolve_slot 算出的**调度目标日**，不能让脚本
+          # 用 datetime.now() 自己定。heartbeat 常被 GitHub 延迟 4~5 小时（12-13
+          # 22:17 的终检拖到 12-14 03:26），此时 now()=12-14（周一）而目标日=12-13
+          # （周日）——结果在周一凌晨三点查「今天 09:03 该跑的调度」，那时还没到点，
+          # 必然告警。告警文案还说「非脚本/推送故障」，可 12-07 那次其实是 failed。
+          python3 scripts/check_calibration_push.py --date "${{ steps.slot.outputs.target }}"
 
       - name: 检查批次完成情况
         id: check

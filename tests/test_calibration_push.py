@@ -147,3 +147,64 @@ def test_dry_run_does_not_push(github_env, monkeypatch):
     monkeypatch.setattr("requests.post", lambda *a, **k: posted.append(k) or FakeResp(200, {"code": 1000}))
     assert ccp.main(["--date", "2026-10-19", "--dry-run"]) == 0
     assert not posted
+
+
+class TestDefaultTargetAndFailure:
+    """2026-12-14 事故：日期口径分叉 + failed 被当成「已触发」静默放过。"""
+
+    @pytest.fixture(autouse=True)
+    def _env(self, github_env):
+        return github_env
+
+    def test_early_morning_defaults_to_previous_day(self):
+        """CST 03:26 的延迟终检不能拿「今天」当目标日——09:03 调度还没到点。"""
+        from datetime import datetime, timezone, timedelta
+        cst = timezone(timedelta(hours=8))
+        d, assumed = ccp._default_target(datetime(2026, 12, 14, 3, 26, tzinfo=cst))
+        assert d.isoformat() == "2026-12-13"
+        assert assumed is True
+
+    def test_after_schedule_uses_today(self):
+        from datetime import datetime, timezone, timedelta
+        cst = timezone(timedelta(hours=8))
+        d, assumed = ccp._default_target(datetime(2026, 12, 14, 10, 0, tzinfo=cst))
+        assert d.isoformat() == "2026-12-14"
+        assert assumed is False
+
+    def test_failed_run_also_alerts(github_env, monkeypatch):
+        """有运行但全 failed 必须告警，且文案要说「脚本故障」不是「丢调度」。"""
+        posted = []
+        monkeypatch.setattr(
+            "requests.get",
+            lambda *a, **k: FakeResp(200, {"workflow_runs": _runs(
+                "2026-12-07T01:42:00Z", status="completed", conclusion="failure")}),
+        )
+        monkeypatch.setattr("requests.post",
+                            lambda *a, **k: posted.append(k) or FakeResp(200, {"code": 1000}))
+        assert ccp.main(["--date", "2026-12-07"]) == 0
+        assert len(posted) == 1
+        body = str(posted[0])
+        assert "脚本/推送故障" in body
+        assert "不是丢调度" in body
+
+    def test_success_run_still_silent(github_env, monkeypatch):
+        posted = []
+        monkeypatch.setattr(
+            "requests.get",
+            lambda *a, **k: FakeResp(200, {"workflow_runs": _runs("2026-11-30T01:05:00Z")}),
+        )
+        monkeypatch.setattr("requests.post",
+                            lambda *a, **k: posted.append(k) or FakeResp(200, {"code": 1000}))
+        assert ccp.main(["--date", "2026-11-30"]) == 0
+        assert not posted
+
+
+def test_workflow_passes_resolved_target_date():
+    """workflow 调用形式契约：必须把 resolve_slot 的 target 传给脚本。
+
+    10-15 已经有「workflow 传 --headless 但 argparse 没有」的教训——
+    两份契约必须至少有一处静态守卫，否则只在真实调度日才炸。
+    """
+    wf = (ROOT / ".github" / "workflows" / "heartbeat.yml").read_text(encoding="utf-8")
+    assert "check_calibration_push.py --date" in wf
+    assert "steps.slot.outputs.target" in wf

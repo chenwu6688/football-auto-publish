@@ -3,12 +3,12 @@
   "kimi-k3": {
     "prompt_tokens": 447,
     "completion_tokens": 591,
-    "total_tokens": 309000,
+    "total_tokens": 479000,
     "fail_streak": 20,
-    "free_quota_pct": 69.1,
+    "free_quota_pct": 52.1,
     "free_quota_expires_at": "2027-08-11 11:04:10",
     "last_fail_at": "2026-12-09T14:38:42+08:00",
-    "quota_synced_at": "2026-12-04 15:19:22",
+    "quota_synced_at": "2026-12-14 10:46:07",
     "free_quota_total_tokens": 1000000
   },
   "deepseek-v4-flash-202605": {
@@ -21,28 +21,28 @@
     "quota_synced_at": "2026-11-23 10:29:06",
     "free_quota_total_tokens": 1000000,
     "note": "后台状态「待下线」：仍可调用，但属末位备援，不进轮换列表前排",
-    "stale_since": "2026-12-04 15:19:22"
+    "stale_since": "2026-12-14 10:46:07"
   },
   "glm-5.3-flash": {
     "prompt_tokens": 2575,
     "completion_tokens": 3165,
-    "total_tokens": 209000,
+    "total_tokens": 398000,
     "fail_streak": 7,
-    "free_quota_pct": 79.1,
+    "free_quota_pct": 60.2,
     "free_quota_expires_at": "2027-08-27 13:40:03",
     "last_fail_at": "2026-12-08T18:03:36+08:00",
-    "quota_synced_at": "2026-12-04 15:19:22",
+    "quota_synced_at": "2026-12-14 10:46:07",
     "free_quota_total_tokens": 1000000
   },
   "glm-5.3": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
-    "total_tokens": 127000,
+    "total_tokens": 238000,
     "fail_streak": 16,
-    "free_quota_pct": 87.3,
+    "free_quota_pct": 76.2,
     "free_quota_expires_at": "2027-09-14 09:24:30",
     "last_fail_at": "2026-12-08T18:04:36+08:00",
-    "quota_synced_at": "2026-12-04 15:19:22",
+    "quota_synced_at": "2026-12-14 10:46:07",
     "free_quota_total_tokens": 1000000
   },
   "deepseek/deepseek-v4-flash-vision-exp": {
@@ -55,16 +55,16 @@
     "quota_synced_at": "2026-11-23 10:29:06",
     "free_quota_total_tokens": 1000000,
     "note": "后台状态「待下线」：仍可调用，但属末位备援，不进轮换列表前排",
-    "stale_since": "2026-12-04 15:19:22"
+    "stale_since": "2026-12-14 10:46:07"
   },
   "deepseek/deepseek-flash": {
     "prompt_tokens": 469966,
     "completion_tokens": 123955,
-    "total_tokens": 842000,
+    "total_tokens": 844000,
     "fail_streak": 0,
-    "free_quota_pct": 15.8,
+    "free_quota_pct": 15.6,
     "free_quota_expires_at": "2027-09-14 09:24:30",
-    "quota_synced_at": "2026-12-04 15:19:22",
+    "quota_synced_at": "2026-12-14 10:46:07",
     "free_quota_total_tokens": 1000000
   },
   "deepseek-v4-flash-0731": {
@@ -74,7 +74,7 @@
     "fail_streak": 0,
     "free_quota_pct": 100.0,
     "free_quota_expires_at": "2027-10-26 09:32:41",
-    "quota_synced_at": "2026-12-04 15:19:22",
+    "quota_synced_at": "2026-12-14 10:46:07",
     "note": "后台标「模型待下线」：额度还能用，但随时可能停服，只作末位备援",
     "free_quota_total_tokens": 1000000,
     "quota_restored_at": "2026-12-04 15:19:22"
@@ -88,20 +88,24 @@
     "free_quota_expires_at": "2027-09-14 09:24:30",
     "quota_synced_at": "2026-11-03 10:29:34",
     "last_fail_at": "2026-11-08T18:06:15+08:00",
-    "stale_since": "2026-12-04 15:19:22"
+    "stale_since": "2026-12-14 10:46:07"
   },
   "hy4-preview": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
-    "total_tokens": 851000,
+    "total_tokens": 0,
     "fail_streak": 4,
-    "free_quota_pct": 14.9,
-    "free_quota_expires_at": "2027-09-14 09:24:30",
-    "quota_synced_at": "2026-11-23 10:29:06",
+    "free_quota_pct": 0.0,
+    "free_quota_expires_at": "2027-11-09 11:41:10",
+    "quota_synced_at": "2026-12-14 10:46:07",
     "last_fail_at": "2026-11-09T08:03:05+08:00",
     "free_quota_total_tokens": 1000000,
     "note": "后台状态「待下线」：仍可调用，但属末位备援，不进轮换列表前排",
-    "stale_since": "2026-12-04 15:19:22"
+    "retired_total_tokens": 851000,
+    "retired_at": "2026-12-14 10:46:07",
+    "disabled": true,
+    "disabled_reason": "后台未启用（启用 Token 计费开关为关）",
+    "quota_restored_at": "2026-12-14 10:46:07"
   },
   "deepseek-v4-pro-0813": {
     "prompt_tokens": 521233,
@@ -110,17 +114,17 @@
     "fail_streak": 0,
     "free_quota_pct": 13.5,
     "free_quota_expires_at": "2027-09-14 09:24:30",
-    "quota_synced_at": "2026-12-04 15:19:22",
+    "quota_synced_at": "2026-12-14 10:46:07",
     "free_quota_total_tokens": 1000000
   },
   "glm-5.3-flashx": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
-    "total_tokens": 147000,
+    "total_tokens": 403000,
     "fail_streak": 5,
-    "free_quota_pct": 85.3,
+    "free_quota_pct": 59.7,
     "free_quota_expires_at": "2027-09-27 10:07:07",
-    "quota_synced_at": "2026-12-04 15:19:22",
+    "quota_synced_at": "2026-12-14 10:46:07",
     "free_quota_total_tokens": 1000000,
     "last_fail_at": "2026-12-08T18:04:50+08:00"
   },
@@ -132,7 +136,7 @@
     "free_quota_pct": 58.1,
     "free_quota_expires_at": "2027-09-27 10:07:07",
     "quota_synced_at": "2026-11-03 10:29:34",
-    "stale_since": "2026-12-04 15:19:22"
+    "stale_since": "2026-12-14 10:46:07"
   },
   "mimo-v2.6-flash": {
     "prompt_tokens": 49609,
@@ -144,7 +148,7 @@
     "quota_synced_at": "2026-11-30 14:34:57",
     "free_quota_total_tokens": 1000000,
     "quota_restored_at": "2026-11-30 14:34:57",
-    "stale_since": "2026-12-04 15:19:22"
+    "stale_since": "2026-12-14 10:46:07"
   },
   "mimo-v2.6-pro": {
     "prompt_tokens": 41536,
@@ -157,7 +161,7 @@
     "ui_name": "mimo-v2.5-pro",
     "free_quota_total_tokens": 1000000,
     "quota_restored_at": "2026-11-30 14:34:57",
-    "stale_since": "2026-12-04 15:19:22"
+    "stale_since": "2026-12-14 10:46:07"
   },
   "deepseek-v4.1-flash": {
     "prompt_tokens": 425263,
@@ -167,38 +171,38 @@
     "free_quota_pct": 28.5,
     "free_quota_expires_at": "2027-09-27 10:07:07",
     "quota_synced_at": "2026-11-03 10:29:34",
-    "stale_since": "2026-12-04 15:19:22"
+    "stale_since": "2026-12-14 10:46:07"
   },
   "kimi-k3.1-pro": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
-    "total_tokens": 60000,
+    "total_tokens": 239000,
     "fail_streak": 5,
-    "free_quota_pct": 94.0,
+    "free_quota_pct": 76.1,
     "free_quota_expires_at": "2027-10-26 09:32:41",
-    "quota_synced_at": "2026-12-04 15:19:22",
+    "quota_synced_at": "2026-12-14 10:46:07",
     "free_quota_total_tokens": 1000000,
     "last_fail_at": "2026-12-08T18:05:32+08:00"
   },
   "kimi-k3.1-pro-highspeed": {
     "prompt_tokens": 1864,
     "completion_tokens": 3900,
-    "total_tokens": 108764,
+    "total_tokens": 393000,
     "fail_streak": 4,
-    "free_quota_pct": 89.7,
+    "free_quota_pct": 60.7,
     "free_quota_expires_at": "2027-10-26 09:32:41",
-    "quota_synced_at": "2026-12-04 15:19:22",
+    "quota_synced_at": "2026-12-14 10:46:07",
     "free_quota_total_tokens": 1000000,
     "last_fail_at": "2026-12-08T18:06:29+08:00"
   },
   "minimax-m3.1-flash": {
     "prompt_tokens": 0,
     "completion_tokens": 0,
-    "total_tokens": 104000,
+    "total_tokens": 347000,
     "fail_streak": 5,
-    "free_quota_pct": 89.6,
+    "free_quota_pct": 65.3,
     "free_quota_expires_at": "2027-10-26 09:32:41",
-    "quota_synced_at": "2026-12-04 15:19:22",
+    "quota_synced_at": "2026-12-14 10:46:07",
     "free_quota_total_tokens": 1000000,
     "last_fail_at": "2026-12-08T18:06:05+08:00"
   },
@@ -209,7 +213,7 @@
     "fail_streak": 0,
     "free_quota_pct": 100.0,
     "free_quota_expires_at": "2027-10-26 09:32:41",
-    "quota_synced_at": "2026-12-04 15:19:22",
+    "quota_synced_at": "2026-12-14 10:46:07",
     "free_quota_total_tokens": 1000000,
     "quota_restored_at": "2026-12-04 15:19:22"
   },
@@ -224,7 +228,7 @@
     "disabled_reason": "后台未启用（启用 Token 计费开关为关）",
     "note": "模型本身仍「已上线」，但剩余 0% 且按量计费开关未开通 —— 用它就是纯按量扣钱，绝不允许进入轮换列表",
     "free_quota_total_tokens": 1000000,
-    "stale_since": "2026-12-04 15:19:22"
+    "stale_since": "2026-12-14 10:46:07"
   },
   "hy4": {
     "total_tokens": 0,
@@ -233,7 +237,7 @@
     "free_quota_pct": 0.0,
     "free_quota_total_tokens": 1000000,
     "free_quota_expires_at": "2027-11-09 11:41:10",
-    "quota_synced_at": "2026-12-04 15:19:22",
+    "quota_synced_at": "2026-12-14 10:46:07",
     "note": "后台额度是其它模型的 10 倍（1000 万 vs 100 万）；按到期时间排在最后，其它额度耗尽才轮得到它",
     "fail_streak": 0,
     "retired_total_tokens": 1078112,
@@ -242,24 +246,24 @@
     "disabled_reason": "后台未启用（启用 Token 计费开关为关）"
   },
   "glm-5.2": {
-    "total_tokens": 384652,
+    "total_tokens": 613000,
     "prompt_tokens": 33245,
     "completion_tokens": 5962,
-    "free_quota_pct": 61.6,
+    "free_quota_pct": 38.7,
     "free_quota_total_tokens": 1000000,
     "free_quota_expires_at": "2027-08-11 11:04:10",
-    "quota_synced_at": "2026-12-04 15:19:22",
+    "quota_synced_at": "2026-12-14 10:46:07",
     "fail_streak": 3,
     "last_fail_at": "2026-12-08T18:03:00+08:00"
   },
   "minimax-m3": {
-    "total_tokens": 243000,
+    "total_tokens": 520000,
     "prompt_tokens": 3365,
     "completion_tokens": 1534,
-    "free_quota_pct": 75.7,
+    "free_quota_pct": 48.0,
     "free_quota_total_tokens": 1000000,
     "free_quota_expires_at": "2027-08-11 11:04:10",
-    "quota_synced_at": "2026-12-04 15:19:22",
+    "quota_synced_at": "2026-12-14 10:46:07",
     "fail_streak": 9,
     "last_fail_at": "2026-12-09T08:03:09+08:00"
   },
@@ -270,7 +274,7 @@
     "free_quota_pct": 16.6,
     "free_quota_total_tokens": 1000000,
     "free_quota_expires_at": "2027-08-11 11:04:10",
-    "quota_synced_at": "2026-12-04 15:19:22",
+    "quota_synced_at": "2026-12-14 10:46:07",
     "fail_streak": 0
   },
   "deepseek-v4-pro": {
@@ -283,7 +287,8 @@
     "quota_synced_at": "2026-12-04 15:19:22",
     "disabled": true,
     "disabled_reason": "后台未启用（启用 Token 计费开关为关）",
-    "note": "剩余 0% + 按量计费未开通：与 hy3 同性质，禁止进入轮换列表"
+    "note": "剩余 0% + 按量计费未开通：与 hy3 同性质，禁止进入轮换列表",
+    "stale_since": "2026-12-14 10:46:07"
   },
   "kimi-k2.7-code-highspeed": {
     "total_tokens": 378000,
@@ -295,7 +300,7 @@
     "quota_synced_at": "2026-11-30 14:34:57",
     "fail_streak": 2,
     "last_fail_at": "2026-11-15T08:06:05+08:00",
-    "stale_since": "2026-12-04 15:19:22"
+    "stale_since": "2026-12-14 10:46:07"
   },
   "kimi-k2.7-code": {
     "total_tokens": 55000,
@@ -308,16 +313,16 @@
     "fail_streak": 7,
     "last_fail_at": "2026-11-16T08:04:04+08:00",
     "quota_restored_at": "2026-11-30 14:34:57",
-    "stale_since": "2026-12-04 15:19:22"
+    "stale_since": "2026-12-14 10:46:07"
   },
   "hy4-flash": {
-    "total_tokens": 560021,
+    "total_tokens": 847000,
     "prompt_tokens": 401875,
     "completion_tokens": 82723,
-    "free_quota_pct": 92.4,
+    "free_quota_pct": 15.3,
     "free_quota_total_tokens": 1000000,
     "free_quota_expires_at": "2027-11-17 10:17:01",
-    "quota_synced_at": "2026-12-04 15:19:22",
+    "quota_synced_at": "2026-12-14 10:46:07",
     "fail_streak": 0,
     "last_fail_at": "2026-12-05T08:02:58+08:00"
   },
@@ -328,7 +333,7 @@
     "free_quota_pct": 100.0,
     "free_quota_total_tokens": 1000000,
     "free_quota_expires_at": "2027-12-04 14:30:10",
-    "quota_synced_at": "2026-12-04 15:19:22"
+    "quota_synced_at": "2026-12-14 10:46:07"
   },
   "minimax-m4": {
     "total_tokens": 0,
@@ -337,7 +342,7 @@
     "free_quota_pct": 100.0,
     "free_quota_total_tokens": 1000000,
     "free_quota_expires_at": "2027-12-04 14:30:10",
-    "quota_synced_at": "2026-12-04 15:19:22"
+    "quota_synced_at": "2026-12-14 10:46:07"
   },
   "step-5": {
     "total_tokens": 0,
@@ -346,6 +351,6 @@
     "free_quota_pct": 100.0,
     "free_quota_total_tokens": 1000000,
     "free_quota_expires_at": "2027-12-04 14:30:10",
-    "quota_synced_at": "2026-12-04 15:19:22"
+    "quota_synced_at": "2026-12-14 10:46:07"
   }
 }
