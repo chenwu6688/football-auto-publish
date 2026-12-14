@@ -8,6 +8,8 @@ import json, time, re, requests
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 
+import gen_budget
+
 from constants import (
     LLM_USAGE_FILE,
     LLM_FREE_QUOTA_TOKENS,
@@ -507,6 +509,15 @@ def call_llm_json(messages, candidates, *, temperature=0.7, max_tokens=4096, tim
         QuotaExhaustedError if all candidates are quota-exhausted or disabled.
         ValueError if available candidates all fail to return usable JSON.
     """
+    # 生成阶段内部硬截止（2026-12-14）：到点后不再发起任何新的 LLM 调用，返回空
+    # 结果让各生成函数的「本篇不生成」降级分支就地消化，主流程照常落盘发布。
+    # **不抛异常**：抛异常可能从某个未捕获调用点冒到 main 外层 except 跳过 save。
+    # 未 start() 时 expired() 恒 False，验收/补货脚本与单测不受影响。
+    if gen_budget.expired():
+        gen_budget.mark("call_llm_json")
+        print("   ⏱️ 生成预算已耗尽，跳过本次 LLM 调用（已生成稿件照常落盘发布）")
+        return {}, gen_budget.DEADLINE_MODEL_TAG
+
     usage = _load_llm_usage(usage_file)
     provider_attempts = {}  # 防御：max_per_provider 分支引用，未初始化会触发 NameError
 
@@ -598,15 +609,26 @@ def call_llm_json(messages, candidates, *, temperature=0.7, max_tokens=4096, tim
         raise ValueError("没有可用的 LLM 候选（请检查 API key 与额度）")
 
     last_err = None
+    # 预算后半程压缩候选数：慢模型的尾延迟不该把批次拖过 job 超时（未武装时原样返回）。
+    _effective_max = gen_budget.candidate_cap(max_candidates)
     for i, (url, key, model) in enumerate(available):
-        if i >= max_candidates:
-            print(f"   ⏭️ 已达最大尝试数 {max_candidates}，停止 LLM 轮换")
+        if i >= _effective_max:
+            print(f"   ⏭️ 已达最大尝试数 {_effective_max}，停止 LLM 轮换")
             break
+        # 轮换途中也可能耗尽预算（上一候选吃掉一堆时间）。到点直接返回空结果，
+        # 不再尝试后续候选——与入口处同一语义，绝不抛异常跳过 save。
+        if gen_budget.expired():
+            gen_budget.mark("call_llm_json:轮换中")
+            print(f"   ⏱️ 生成预算在候选中途耗尽，停止轮换（已尝试 {i} 个）")
+            return {}, gen_budget.DEADLINE_MODEL_TAG
+
+        # 单次 HTTP 超时压到剩余预算内，留尾部给落盘/发布（未武装时原样返回）。
+        _call_timeout = gen_budget.clamp_timeout(timeout)
         try:
             print(f"   🔧 尝试 LLM: {model}")
             usage_ref = {}
             resp_text = call_llm(url, key, model, messages,
-                                 temperature=temperature, max_tokens=max_tokens, timeout=timeout,
+                                 temperature=temperature, max_tokens=max_tokens, timeout=_call_timeout,
                                  fallback_url=None, fallback_key=None, fallback_model=None,
                                  usage_ref=usage_ref,
                                  max_retries=llm_max_retries)

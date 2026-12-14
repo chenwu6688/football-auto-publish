@@ -26,6 +26,7 @@ from constants import (PROJECT_ROOT, OUTPUT_DIR,
                        BATCH_CONFIG, LLM_JSON_CANDIDATES)
 from utils import (retry, call_llm, safe_json_loads, load_prompt_template,
                    call_llm_json, QuotaExhaustedError)
+import gen_budget
 from logger import log
 import degrade
 import wxpusher_notify
@@ -6581,6 +6582,10 @@ def main():
         article_count = max_articles
         target_types = batch_mix.required_types(article_count)
     start_time = time.time()
+    # 生成阶段内部硬截止（2026-12-14）：早于 job 的 25 分钟超时，到点后 call_llm_json
+    # 抛 ValueError 子类，被各生成点就地降级，主流程照常落盘发布（不会整批被 cancel）。
+    # 预算默认 20 分钟（env WB_GEN_BUDGET_SEC 可覆盖），留 5 分钟给验收/发布/git push。
+    gen_budget.start(date_str=date_str, batch=batch_cfg.get("name", batch_mode))
     # 选题漏斗台账（2026-11-04）：本批从这里开始记「候选在每一层还剩多少」。
     # 不是闸门，没有阈值、不阻断任何流程；它存在的唯一目的是让 S2（把四套配额
     # 收成一套）有数据可依 —— 否则「删哪一层」只能靠猜。
@@ -7338,6 +7343,12 @@ def main():
             if topic_funnel.LAST.get("ok") is False:
                 print(f"   ⚠️ 漏斗台账落盘失败（不影响发布）: {topic_funnel.LAST.get('reason')}")
             result_msg = "未能生成任何文章（所有话题改写失败）"
+            # 生成截止导致的 0 篇要把明确原因带进告警，不能只说「改写失败」（2026-12-14）
+            if gen_budget.expired():
+                _deadline_reason = gen_budget.persist_reason()
+                result_msg = f"{result_msg}；{_deadline_reason}"
+                degrade.note("生成截止", _deadline_reason,
+                             action="已停止 LLM 调用；本批 0 篇，由下一批次补发")
             print(f"ERROR: {result_msg}")
             # 保存空批次元数据 — 避免同批次其他 cron 触发点重复重试
             save_batch_state(date_str, batch_mode if batch_mode != "auto" else "full", [])
@@ -7354,6 +7365,18 @@ def main():
         if _filled:
             print(f"   🏷️ 批次归属兜底：{_filled} 篇漏写 batch_name，"
                   f"已按「{batch_cfg.get('name', '')}」补齐（否则发布器会静默跳过）")
+
+        # 生成阶段内部硬截止（2026-12-14）：预算快照写进 metadata（产物可取证）。
+        # 到点的具体原因也落进失败原因文件与降级事件——「本批是否被截止截断」
+        # 必须能从产物里读出来，而不是靠翻 Actions 日志猜。到点不阻断发布：
+        # 已生成的稿件照常落盘，由 publisher 发布。
+        extra_meta["generation_deadline"] = gen_budget.snapshot()
+        if gen_budget.expired():
+            _deadline_reason = gen_budget.persist_reason()
+            degrade.note("生成截止", _deadline_reason,
+                         action="停止新增 LLM 调用，已生成稿件与备用供给照常落盘发布")
+            print(f"   ⏱️ {_deadline_reason}")
+
         result = save_articles_local(date_str, articles_sorted, images_map, topics, match_data,
                                      extra=extra_meta)
 
