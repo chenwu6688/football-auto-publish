@@ -85,6 +85,20 @@ class TestStoreLifecycle(unittest.TestCase):
         # 取用后不再可用
         self.assertEqual(ds.available(date_str="2027-02-01"), [])
 
+    def test_fill_gap_want_types_skips_without_consuming(self):
+        """want_types 定向补位：跳过类型不符的，且不消耗库存（12-14 与蓄水池同语义）。"""
+        # 两条都在 2027-02-01 的发布窗口内，只靠 content_type 区分
+        ds.stock({"title": "常规节点", "content": "x" * 300, "content_type": "热点球评"},
+                 self._topic())
+        ds.stock({"title": "数据节点", "content": "x" * 300, "content_type": "数据对比"},
+                 self._topic(node_id="n_close2", pb="2027-02-02", pf="2027-01-26"))
+        picked = ds.fill_gap(1, date_str="2027-02-01",
+                             want_types=("数据对比", "排行榜"))
+        self.assertEqual([p["title"] for p in picked], ["数据节点"])
+        items = {it["title"]: it["status"] for it in ds._load_store()["items"]}
+        self.assertEqual(items["常规节点"], "stocked")   # 类型不符不消耗
+        self.assertEqual(items["数据节点"], "used")
+
     def test_available_outside_window(self):
         ds.stock({"title": "冬窗倒计时", "content": "x" * 300}, self._topic())
         # 早于 publish_from

@@ -88,6 +88,61 @@ class TestReservoir(unittest.TestCase):
                                                        "疑问收尾"))
         self.assertEqual([p["title"] for p in picked], ["好标题"])
 
+    def test_want_types_skips_earlier_items_without_consuming(self):
+        """data 槽定向补位：跳过前面的人物故事，取到数据对比；被跳过的仍 stocked。
+
+        12-14 根因：池子 FIFO 里 4 人物+1 榜单挡住 3 篇数据对比，data 槽永远补不上。
+        """
+        for i in range(4):
+            reservoir.stock({"title": f"人物{i}", "content": "x" * 300,
+                             "content_type": "人物故事"}, now=self.now)
+        reservoir.stock({"title": "榜单1", "content": "x" * 300,
+                         "content_type": "榜单"}, now=self.now)
+        reservoir.stock({"title": "数据A", "content": "x" * 300,
+                         "content_type": "数据对比"}, now=self.now)
+        picked = reservoir.fill_gap(1, today=self.now, want_types=("数据对比", "排行榜"))
+        self.assertEqual([p["title"] for p in picked], ["数据A"])
+        items = {it["title"]: it["status"] for it in reservoir._load()["items"]}
+        self.assertEqual(items["人物0"], "stocked")   # 类型不符不消耗库存
+        self.assertEqual(items["榜单1"], "stocked")
+        self.assertEqual(items["数据A"], "used")
+
+    def test_want_types_no_match_returns_empty(self):
+        """没有目标类型时如实返回空，不用别的类型凑数。"""
+        reservoir.stock({"title": "人物", "content": "x" * 300,
+                         "content_type": "人物故事"}, now=self.now)
+        self.assertEqual(reservoir.fill_gap(2, today=self.now,
+                                            want_types=("数据对比",)), [])
+        self.assertEqual(reservoir._load()["items"][0]["status"], "stocked")
+
+    def test_want_types_still_passes_accept_gate(self):
+        """定向补位不绕过准入闸门：数据型但标题违规仍被拒。"""
+        reservoir.stock({"title": "数据标题？", "content": "x" * 300,
+                         "content_type": "数据对比"}, now=self.now)
+        picked = reservoir.fill_gap(1, today=self.now, want_types=("数据对比",),
+                                    accept=lambda it: (not it["article"]["title"].endswith("？"),
+                                                       "疑问收尾"))
+        self.assertEqual(picked, [])
+        self.assertEqual(reservoir._load()["items"][0]["status"], "rejected")
+
+
+class TestDataSlotWiring(unittest.TestCase):
+    """orchestrator 必须真的把 data 槽降级接到定向补位上（12-14 接线守卫）。
+
+    没有这个守卫，fill_gap 的参数加了但调用处没传，测试照样全绿、线上照旧 58/92 批
+    降级——「参数被接收就必须生效」的同类事故。用文本守卫（与 verify_rule_coverage
+    H 项一致），不硬造 orchestrator 集成环境。
+    """
+
+    def test_orchestrator_passes_want_types_on_data_slot_shortage(self):
+        src = (Path(__file__).resolve().parent.parent / "orchestrator.py").read_text(encoding="utf-8")
+        self.assertIn('want_types=_DATA_TYPES', src)
+        # 判据与 verify_batch_mix._data_slot_degraded 完全同源（都认 "data" 前缀）
+        self.assertIn('startswith("data")', src)
+        vbm = (Path(__file__).resolve().parent.parent / "scripts" /
+               "verify_batch_mix.py").read_text(encoding="utf-8")
+        self.assertIn('startswith("data")', vbm)
+
 
 if __name__ == "__main__":
     unittest.main()

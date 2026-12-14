@@ -394,7 +394,8 @@ def _allow(item: dict, exclude) -> tuple[bool, str]:
 
 
 def fill_gap(n: int, date_str: str | None = None, now: datetime | None = None,
-             exclude=None, stats: dict | None = None) -> list[dict]:
+             exclude=None, stats: dict | None = None,
+             want_types: tuple[str, ...] | None = None) -> list[dict]:
     """供给不足时从库存取 n 条补位（先进先出），标记 used，返回条目列表。
 
     exclude（2026-11-16，改动点 1）：补位准入。命中的条目不标记 used —— 留在库里
@@ -403,6 +404,10 @@ def fill_gap(n: int, date_str: str | None = None, now: datetime | None = None,
 
     stats（可选出参）：写入 `补位拒绝重复` 计数，供漏斗台账留痕。不用模块级计数器，
     因为「谁在读谁在写」看不见 —— 事后无法判断闸门到底有没有接线。
+
+    want_types（2026-12-14）：可选槽位类型过滤，语义与 `reservoir.fill_gap` 完全一致——
+    非空时只取 content_type 命中的条目，不符合的不标记 used（这批用不上不代表下批
+    用不上）。两处补位共用同一参数名与语义，避免口径分叉。
     """
     if n <= 0:
         return []
@@ -413,6 +418,8 @@ def fill_gap(n: int, date_str: str | None = None, now: datetime | None = None,
         if len(picked) >= n:
             break
         if it.get("status") != "stocked":
+            continue
+        if want_types and (it.get("content_type") or "") not in want_types:
             continue
         pf, pb = _as_date(it.get("publish_from")), _as_date(it.get("publish_by"))
         if (pf and today < pf) or (pb and today > pb):

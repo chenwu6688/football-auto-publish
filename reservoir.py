@@ -136,7 +136,8 @@ def available(today: datetime | None = None) -> list[dict]:
     return out
 
 
-def fill_gap(n: int, today: datetime | None = None, accept=None) -> list[dict]:
+def fill_gap(n: int, today: datetime | None = None, accept=None,
+             want_types: tuple[str, ...] | None = None) -> list[dict]:
     """供给不足时从池中取 n 条补位（先进先出），标记 used，返回条目列表。
 
     禁发类型（BANNED_TYPES）不参与补位，且**不标记 used** —— 留在池里由 expire
@@ -146,6 +147,13 @@ def fill_gap(n: int, today: datetime | None = None, accept=None) -> list[dict]:
     2026-11-05 加这条是因为蓄水池条目是 10 月存进来的，标题不过后来才生效的
     「疑问收尾限额 / 三要素」闸门，转正后直接把违规标题发出去（当天两篇）。
     判定不过的条目记 `status="rejected"` + reason，既不会每批重复重试，也不占用配额。
+
+    want_types（2026-12-14）：可选的**槽位类型过滤**。非空时只取 content_type 命中的
+    条目，用来填 `batch_mix` 的 data 槽——此前 fill_gap 是无类型概念的 FIFO，池里
+    3 篇「数据对比」会被前面的「人物故事/榜单」先取走，data 槽永远补不上。
+    **不符合类型的条目不标记 used**（与禁发类型同一纪律）：这批用不上，不代表下批
+    用不上，悄悄消耗库存只会让漏斗更黑。判据读 item 顶层 content_type（stock 时已
+    从 article 同步），与 is_banned/available 同源，不在补位侧另立一套口径。
     """
     if n <= 0:
         return []
@@ -159,6 +167,8 @@ def fill_gap(n: int, today: datetime | None = None, accept=None) -> list[dict]:
         if it.get("status") != "stocked":
             continue
         if is_banned(it.get("content_type")):
+            continue
+        if want_types and (it.get("content_type") or "") not in want_types:
             continue
         try:
             if datetime.fromisoformat(it.get("expires_at", "")) < today:

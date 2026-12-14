@@ -222,6 +222,53 @@ def load_brand_manual():
     return _render_brand_manual(data)
 
 
+def load_topic_category_quota():
+    """从 config/ratio_config.yaml 派生 topic_category 轴的选题配额提示（2026-12-14）。
+
+    为什么需要：content_type（content_mix）与 topic_category（ratio_tuner）是**两个
+    不相交的轴**。prompt 原本只约束 content_type（每批 1 篇数据对比），配比目标
+    （战报 10% / 转会 30%）只写在 config 里、从未进入选题决策——于是 content_type
+    轴上战报 0%、topic_category 轴上战报 37%，`verify_topic_mix` 常年 FAIL。
+
+    数字全部从 config 派生，不写死（守「同一量一处定义」）：目标占比来自
+    `选题类型配比`，单批上限来自 `config/topic_category.yaml` 的 `单批软上限`。
+    只读不写、不缓存：调参器改了 config 后下次选题即生效。
+    """
+    try:
+        rc = yaml.safe_load((PROJECT_ROOT / "config" / "ratio_config.yaml").read_text(
+            encoding="utf-8")) or {}
+        tc = yaml.safe_load((PROJECT_ROOT / "config" / "topic_category.yaml").read_text(
+            encoding="utf-8")) or {}
+    except Exception as e:
+        log.warning(f"topic_category 配额加载失败，跳过注入: {e}")
+        return ""
+    pct = rc.get("选题类型配比") or {}
+    caps = tc.get("单批软上限") or {}
+    if not isinstance(pct, dict) or not pct:
+        return ""
+
+    scoreline = int(pct.get("战报比分") or 0)
+    transfer = int(pct.get("转会官宣") or 0)
+    lines = [
+        "## 选题类型配额（topic_category 轴 · 与内容类型分开的另一个维度）",
+        "同一篇稿子既有「内容类型」（热点球评/数据对比…）也有「选题类型」"
+        "（战报比分/转会官宣/中国足球/冲突舆情/未分类）。两者是不同维度，都要满足。",
+        f"- 按近 14 天的滚动视角，选题类型占比向目标靠拢：战报比分≈{scoreline}%、"
+        f"转会官宣≈{transfer}%、中国足球≈{int(pct.get('中国足球') or 0)}%、"
+        f"冲突舆情≈{int(pct.get('冲突舆情') or 0)}%、未分类≈{int(pct.get('未分类') or 0)}%。",
+    ]
+    if scoreline:
+        lines.append(f"- 战报比分 CTR 最低且无爆款，**每批最多 {int(caps.get('战报比分') or 1)} 篇**；"
+                     "有比赛日也只挑最值得写的一场，其余比赛改用「数据对比」或人的角度，"
+                     "不要每场都写成比分播报。")
+    if transfer:
+        lines.append(f"- 转会官宣 CTR 最高，优先给够配额：无比赛日或转会窗期，"
+                     f"每批尽量含 1 篇转会；素材不足时如实少写，不编造官宣。")
+    lines.append("- 以上是流量优化目标，不是硬性禁发：拿不到真实素材时按实际情况写，"
+                 "宁可少一篇也不凑数、不臆造。")
+    return "\n".join(lines)
+
+
 def get_brand_style_guide():
     """从品牌手册的 columns 派生 style_guide（content_type → 风格引导），
     保留三大核心类型的兜底文案，新增栏目自动纳入。"""
@@ -803,6 +850,13 @@ def select_topics(match_data, topic_history=None, preferred_types=None, season_w
             + "\n\n## 品牌手册（球评人老六 · 单一事实源，选题须遵循）\n"
             + brand_manual_block
         )
+
+    # 维度2：topic_category 轴配额（2026-12-14）。此前配比目标只在 config 里、
+    # 从未进入选题 prompt，导致战报 37% / 转会 10% 长期超标（verify_topic_mix 红）。
+    # 数字全部从 config 派生，不在这里写死；软闸门，不阻断发布、不交 0 篇。
+    _quota_block = load_topic_category_quota()
+    if _quota_block:
+        topic_selector_prompt = topic_selector_prompt + "\n\n" + _quota_block
 
     messages = [
         {"role": "system", "content": topic_selector_prompt},
@@ -7095,7 +7149,28 @@ def main():
                     dedup.remember(_fill_ctx, _t)
                     return True, ""
 
-                _picked = reservoir.fill_gap(_supply_gap, accept=_reservoir_accept)
+                # data 槽定向补位（2026-12-14）：fill_gap 原本是无类型概念的 FIFO，
+                # 池里 3 篇「数据对比」会被前面的「人物故事/榜单」先取走，data 槽
+                # 每批都降级（58/92 批）。这里按 batch_mix 的降级明细判断缺口：
+                # 只有 data 槽真的降级了才定向取数据型，且优先于通用补位。
+                # 判据字符串与 verify_batch_mix._data_slot_degraded 同源（"data" 前缀），
+                # 不另立口径。
+                _degraded = []
+                try:
+                    _degraded = [str(x) for x in (
+                        (_mix_rep.get("degraded") if isinstance(_mix_rep, dict) else None) or [])]
+                except NameError:
+                    pass                     # batch_mix 异常时 _mix_rep 可能未赋值
+                _data_slot_short = any(x.startswith("data") for x in _degraded)
+                _DATA_TYPES = ("数据对比", "排行榜")
+                _picked = []
+                if _data_slot_short and _supply_gap > 0:
+                    _picked.extend(reservoir.fill_gap(
+                        1, accept=_reservoir_accept, want_types=_DATA_TYPES))
+                # 剩余缺口按原 FIFO 逻辑补齐（不再限制类型），总数严格不超过 _supply_gap。
+                _rest = _supply_gap - len(_picked)
+                if _rest > 0:
+                    _picked.extend(reservoir.fill_gap(_rest, accept=_reservoir_accept))
                 if _rejected:
                     degrade.note("蓄水池准入",
                                  f"{len(_rejected)} 条未过准入（标题结构 / 诱导话术 / 重复），未转正",
