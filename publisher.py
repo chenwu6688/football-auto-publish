@@ -1846,6 +1846,24 @@ def publish_all(date_str, draft_mode=False, headless=False, batch_filter=None):
                       f"{date_str} 发布已中止：{_cg.get('reason', '')}")
         sys.exit(EXIT_FAIL)
 
+    # 发布冻结闸门（12-14 信用分 55 事故）：养分期所有发布通道一律拦截，
+    # 含本地补发——CI 由 batch.yml params 步骤拦（见 scripts/check_publish_freeze.py），
+    # 这里是本地通道的同一把锁。唯一事实源 config/publish_freeze.yaml。
+    try:
+        import publish_freeze
+        # path 必须在调用时求值（12-14 谱系：def 时绑定默认参数，patch 模块属性
+        # 无效——测试隔离必须能替换 FREEZE_FILE）
+        _fz_hit, _fz_reason = publish_freeze.blocked(path=publish_freeze.FREEZE_FILE)
+    except Exception as _e:
+        # 与 compliance_guard 同口径：闸门异常不得静默放行也不得静默拦截
+        print(f"   ⚠️ 发布冻结检查异常（按未冻结继续）: {_e}")
+        _fz_hit, _fz_reason = False, ""
+    if _fz_hit:
+        print(f"   ⏸️ 发布冻结中，本批中止：{_fz_reason}")
+        print("      恢复步骤：后台确认信用分回 100 → 把 config/publish_freeze.yaml")
+        print("      的 frozen 改回 false、resume_confirmed 改为 true，提交推送。")
+        sys.exit(EXIT_FAIL)
+
     if not AUTH_FILE.exists():
         print("❌ 未找到登录状态，请先运行: python scripts/publisher.py --login")
         sys.exit(EXIT_FAIL)

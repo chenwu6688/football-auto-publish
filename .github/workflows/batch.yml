@@ -217,6 +217,30 @@ jobs:
             echo "✅ 时区校验通过"
           fi
 
+          # 发布冻结闸门（2026-12-14 信用分 55 事故）：停发养分。此检查位于
+          # 所有跳过分支**最前**，CF Worker 主调度 / 兜底 cron / 人工补发
+          # 一律在批次入口被拦——不生成、不发布、不烧 LLM 额度。
+          # 这里 exit 0 + skip=true 是**计划内绿跳过**：冻结不是故障，
+          # 绝不能红着触发 failure()||cancelled() 告警（会连发 45 天推送）。
+          if ! python3 scripts/check_publish_freeze.py; then
+            echo "⏸️  发布冻结中（config/publish_freeze.yaml），本批不生成不发布"
+            echo "::warning::发布冻结中（信用分养分期），本批已按计划跳过"
+            {
+              echo "## ⏸️ 本批未执行（发布冻结中）"
+              echo ""
+              echo "| 项 | 值 |"
+              echo "|---|---|"
+              echo "| 目标批次 | \`${BATCH}\` |"
+              echo "| 日期 | \`${TODAY}\` |"
+              echo "| 冻结原因 | 见 \`config/publish_freeze.yaml\` |"
+              echo ""
+              echo "> 信用分回到 100 后：把 publish_freeze.yaml 的 frozen 改回 false、"
+              echo "> resume_confirmed 改为 true，提交推送即重启发文。"
+            } >> $GITHUB_STEP_SUMMARY
+            echo "skip=true" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+
           # 发布时段护栏（2026-10-12）：CST 00:00-05:59 为死区，一律不发。
           # 依据：869 条真实数据中凌晨发布 122 条、篇均阅读 60.5（全时段最差；
           #      最优为晚间 18:00 档，点击率 2.27%）。9-10 月有 41 条凌晨误发，

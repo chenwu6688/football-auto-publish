@@ -120,8 +120,15 @@ class TestBreakerBlocksCurrentBatch(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             auth = Path(td) / "auth.json"
             auth.write_text("{}", encoding="utf-8")
+            # 12-14 起发布冻结闸门在熔断闸之后：隔离到未冻结 tempfile，
+            # 否则仓库现行配置（冻结中）会让本测试在闸门前就 sys.exit。
+            freeze = Path(td) / "freeze.yaml"
+            freeze.write_text("frozen: false\n", encoding="utf-8")
             orig_auth, orig_pw, orig_load = pub.AUTH_FILE, pub.sync_playwright, pub.load_articles
             orig_state = cg.STATE_PATH
+            import publish_freeze as _pf
+            orig_freeze = _pf.FREEZE_FILE
+            _pf.FREEZE_FILE = freeze
             pub.AUTH_FILE = auth
             pub.sync_playwright = lambda: (_ for _ in ()).throw(_Reached())
             pub.load_articles = lambda *a, **k: []
@@ -133,6 +140,7 @@ class TestBreakerBlocksCurrentBatch(unittest.TestCase):
                 pub.AUTH_FILE, pub.sync_playwright = orig_auth, orig_pw
                 pub.load_articles = orig_load
                 cg.STATE_PATH = orig_state
+                _pf.FREEZE_FILE = orig_freeze
 
     def test_orchestrator_breaker_active(self):
         """生成侧：进程内触发或状态文件已熔断，_breaker_active() 均为真。"""
