@@ -40,6 +40,24 @@ class TestBuildContent(unittest.TestCase):
         self.assertIn("原因: 详见运行日志", body)
         self.assertNotIn("原因: \n", body)
 
+    def test_cancelled_outcome_is_not_mislabeled_as_failure(self):
+        body = notify_failure.build_content(
+            "noon", "2026-12-14", "中断步骤: 生成文章（job 取消/超时）",
+            "o/r", "123", outcome="cancelled")
+        self.assertIn("未发出（运行取消/超时）", body)
+        self.assertNotIn("发布失败", body)
+        self.assertIn("中断步骤: 生成文章", body)
+
+
+class TestWorkflowGuard(unittest.TestCase):
+    """2026-12-14 超时静默：cancelled 也必须跑原因兜底 + 通知。"""
+
+    def test_failure_notification_runs_on_cancel(self):
+        text = (ROOT / ".github" / "workflows" / "batch.yml").read_text(encoding="utf-8")
+        self.assertEqual(text.count("if: failure() || cancelled()"), 2,
+                         "失败原因兜底与失败通知都要覆盖 cancelled")
+        self.assertIn("WB_RUN_OUTCOME: ${{ job.status }}", text)
+
 
 class TestReasonFile(unittest.TestCase):
     def setUp(self):
@@ -116,6 +134,14 @@ class TestRunApiFallback(unittest.TestCase):
              mock.patch("requests.get", self._fake_get(steps)):
             self.assertEqual(wfr.main(["x", "--from-run-api"]), 0)
         self.assertIn("失败步骤: 生成文章", self.path.read_text(encoding="utf-8"))
+
+    def test_api_locates_cancelled_step(self):
+        steps = [{"name": "生成文章", "conclusion": "cancelled"}]
+        env = {"GITHUB_REPOSITORY": "o/r", "GITHUB_RUN_ID": "123", "GITHUB_TOKEN": "t"}
+        with mock.patch.dict("os.environ", env), \
+             mock.patch("requests.get", self._fake_get(steps)):
+            self.assertEqual(wfr.main(["x", "--from-run-api"]), 0)
+        self.assertIn("中断步骤: 生成文章", self.path.read_text(encoding="utf-8"))
 
     def test_api_does_not_overwrite_specific_reason(self):
         wfr.write("合规熔断（未解除）：比分不一致", self.path)

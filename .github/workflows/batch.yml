@@ -842,7 +842,9 @@ jobs:
       - name: 失败原因兜底（定位失败步骤）
         # 合规熔断两处中止点会写精确原因；其余失败（生成/发布/登录/git push）由此处
         # 从 API 反查失败步骤名，保证告警正文永远有「原因」而不是「详见日志」。
-        if: failure()
+        # 2026-12-14：job 超时会被 Actions 标成 cancelled，failure() 为 false ——
+        # 原先这两步都跳过，连续 25 分钟超时静默丢批、手机一条告警都收不到。
+        if: failure() || cancelled()
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -851,7 +853,7 @@ jobs:
         run: python3 scripts/write_failure_reason.py --from-run-api
 
       - name: 失败通知
-        if: failure()
+        if: failure() || cancelled()
         env:
           WXPUSHER_APPTOKEN: ${{ secrets.WXPUSHER_APPTOKEN }}
           WXPUSHER_UID: ${{ secrets.WXPUSHER_UID }}
@@ -859,5 +861,6 @@ jobs:
           WB_TODAY: ${{ steps.params.outputs.today }}
           WB_REPO: ${{ github.repository }}
           WB_RUN_ID: ${{ github.run_id }}
+          WB_RUN_OUTCOME: ${{ job.status }}
         run: |
           python3 scripts/notify_failure.py

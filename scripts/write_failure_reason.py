@@ -59,11 +59,15 @@ def write(reason: str, path: Path | None = None) -> str:
 
 
 def failed_step_from_api(repo: str, run_id: str, token: str, timeout: int = 15) -> str:
-    """查当前运行的 jobs/steps，返回第一个失败步骤名（拿不到返回空串）。
+    """查当前运行的 jobs/steps，返回第一个失败/中断步骤名（拿不到返回空串）。
 
     为什么需要：原因文件此前只在两处「合规熔断」中止点写入，其他失败（生成、发布、
     登录态、git push）仍然只说「详见日志」——手机上看不到日志，等于没告警。
     任何步骤失败后本函数都能从 API 反查出是哪一步，作为通用兜底。
+
+    2026-12-14：25 分钟 job 超时在 Actions 里是 `conclusion=cancelled`，
+    不是 `failure`。只认后者会把「生成文章超时」报成「未知原因」，告警等于白发。
+    这里把 cancelled 也认下来，并用「中断步骤」区别于真正的脚本失败。
     """
     if not (repo and run_id and token):
         return ""
@@ -83,12 +87,14 @@ def failed_step_from_api(repo: str, run_id: str, token: str, timeout: int = 15) 
     except Exception:
         return ""
 
+    labels = {"failure": "失败步骤", "cancelled": "中断步骤"}
     for job in jobs:
         for step in job.get("steps", []) or []:
-            if step.get("conclusion") == "failure":
+            label = labels.get(step.get("conclusion"))
+            if label:
                 name = (step.get("name") or "").strip()
                 if name:
-                    return f"失败步骤: {name}"
+                    return f"{label}: {name}"
     return ""
 
 
