@@ -2282,26 +2282,34 @@ def _rewrite_with_retry(topic, match_context, index, source, max_retries, date_s
                              action="丢弃该选题，交由候选池补位")
                 return {}, f"事实矛盾: {last_hint}"
 
-            # 计划 11.3 / 12.3 反洗稿：v2 只记分。反洗稿管的是「有没有人看」（增量），
-            # 不伤「存量」（信不信）——为它丢整篇是本末倒置。
+            # 计划 11.3 / 12.3 反洗稿。2026-12-14 信用分事故后**两者分道**：
+            # 平台对「站内相似内容」按次真扣分（信用分 90→55，权益全停），
+            # 洗稿型指标（连续重合 / gram 重合率）升级为**阻断**——重生成一次，
+            # 仍不过丢该篇（合规方向，配得上阻断项资格）；
+            # 信息增量（事实点数 parity）是流量优化项，维持只记分不阻断——
+            # 纪律：流量优化项不配当发布阻断项，为它丢整篇是本末倒置。
             _src_texts = extract_source_texts(source)
             if _src_texts:
                 _sim_ok, _sim_issues, _sim_metrics = check_similarity_gate(art, _src_texts)
                 _inc_ok, _inc_issues, _inc_metrics = check_information_increment(art, _src_texts)
                 art["_similarity"] = _sim_metrics
                 art["_increment"] = _inc_metrics
-                if not (_sim_ok and _inc_ok):
-                    _ac_hint = "；".join(_sim_issues + _inc_issues)
-                    art["_anti_copy"] = {"ok": False, "issues": _sim_issues + _inc_issues}
-                    if gate_v2.blocking("anti_copy"):      # strict 回滚口径
-                        last_hint = (_ac_hint + "。请用全新表达重写、切勿复述源文句子，"
-                                     "并补充源文没有的事实（数据补充 / 历史对比 / 双源交叉）。")
-                        if attempt < max_retries:
-                            print(f"   🔁 反洗稿未过(attempt {attempt+1}/{max_retries+1}): {_ac_hint[:80]}")
-                            continue
-                        return {}, f"反洗稿检查未过: {last_hint}"
-                    degrade.note("反洗稿记分", _ac_hint[:60],
-                                 action="不阻断发布，已记入 metadata 的 _anti_copy（v2 只记分）")
+                if not _sim_ok:
+                    _ac_hint = "；".join(_sim_issues)
+                    art["_anti_copy"] = {"ok": False, "issues": _sim_issues,
+                                         "blocking": True}
+                    last_hint = (_ac_hint + "。请用全新表达重写、切勿复述源文句子，"
+                                 "并补充源文没有的事实（数据补充 / 历史对比 / 双源交叉）。")
+                    if attempt < max_retries:
+                        print(f"   🔁 洗稿型相似度未过(attempt {attempt+1}/{max_retries+1}):"
+                              f" {_ac_hint[:80]}")
+                        continue
+                    return {}, f"反洗稿相似度检查未过: {last_hint}"
+                if not _inc_ok:
+                    art["_anti_copy"] = {"ok": False, "issues": _inc_issues}
+                    degrade.note("反洗稿记分", "；".join(_inc_issues)[:60],
+                                 action="不阻断发布，已记入 metadata 的 _anti_copy"
+                                        "（信息增量为流量优化项）")
 
             # 计划合规·标题评分（及格线 60）：v2 只记分 + 机械兜底，不再因分数丢弃成稿。
             # 旧逻辑「重拟→仍不过→丢弃」是 11-04 那篇「大罗VS C罗」绕道出口的由来，

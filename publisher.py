@@ -917,6 +917,88 @@ def _wait_published(page, pgc_id: str, attempts: int = 10,
     return False, desc
 
 
+# 标题相似度拦裁线：规范化后 SequenceMatcher 比例 ≥ 此值即视为「实质性相似作品」。
+# 依据头条官方规则「作品在头条平台发布过一次，后续再次发布相同或实质性相似作品、
+# 删除之前的作品重新发布的，该行为可能将认定违规」（头条百科·首发规则）。
+_TITLE_SIM_RATIO = 0.92
+
+
+def _normalize_title(title: str) -> str:
+    """标题规范化：去掉空白/标点后小写，用于站内同题判定（只读用途）。"""
+    return re.sub(r"[\s\W_]+", "", str(title or ""), flags=re.UNICODE).lower()
+
+
+def _platform_article_list(page, count: int = 50) -> list:
+    """用浏览器会话 cookie 拉内容管理列表（只读）。异常/不可达返回空表。
+
+    返回元素含 pgc_id / title / status（3=已发布，1=草稿，语义见
+    ``PUBLISHED_STATUS`` 注释）。近 50 篇足够覆盖 72h 相似内容窗口
+    （常态日发 6-8 篇）。
+    """
+    import requests as _rq
+    s = _rq.Session()
+    try:
+        for c in page.context.cookies():
+            if c.get("name") and "toutiao" in str(c.get("domain", "")):
+                s.cookies.set(c["name"], c["value"],
+                              domain=str(c.get("domain", "")).lstrip("."))
+    except Exception:
+        return []
+    try:
+        resp = s.get("https://mp.toutiao.com/mp/agw/article/list",
+                     params={"count": str(count), "offset": "0"},
+                     headers={"Referer": "https://mp.toutiao.com/profile_v4/graphic/articles",
+                              "User-Agent": "Mozilla/5.0"},
+                     timeout=15)
+        if resp.status_code != 200:
+            return []
+        return (resp.json().get("data") or {}).get("articles") or []
+    except Exception:
+        return []
+
+
+def preflight_duplicate_check(page, title: str) -> tuple[bool, str]:
+    """发布前站内查重（只读，进编辑器**之前**拦）。返回 (放行?, 原因)。
+
+    2026-12-14 信用分 55 事故：同一篇稿在事故处置里被「发布→删→重发」多轮，
+    头条**按次审核按次扣分**（梅西稿一天 6 次 -5）。官方规则明文：
+    「作品在头条平台发布过一次，后续再次发布相同或实质性相似作品、
+    删除之前的作品重新发布的，该行为可能将认定违规」。
+    本闸门拦两类会形成违规的操作：
+      ① 规范化后同题（已发布或草稿都算）→ 拦；草稿在 reason 里点名 pgc_id，
+         人工决定「完成该草稿的发布」还是「删除草稿」，不许静默新建第二个实例；
+      ② 标题相似度 ≥ _TITLE_SIM_RATIO → 拦（72h 站内相似内容同样扣分）。
+    列表拉不到时**降级放行**——校验器不可用不阻断发布，但 reason 里写明降级
+    （与 _verify_published 的降级语义一致，留证不装死）。
+    """
+    import difflib
+    norm = _normalize_title(title)
+    if not norm:
+        return True, ""
+    arts = _platform_article_list(page)
+    if not arts:
+        return True, "站内列表不可查（降级放行）"
+    for a in arts:
+        t = str(a.get("title") or "")
+        if not t:
+            continue
+        pid = str(a.get("pgc_id") or "")
+        st = a.get("status")
+        t_norm = _normalize_title(t)
+        if t_norm == norm:
+            return False, (f"站内已存在同题作品 pgc_id={pid} status={st}"
+                           "（删除重发同题会被平台按次扣分，须人工处置该作品后重跑）")
+        try:
+            ratio = difflib.SequenceMatcher(None, norm, t_norm).ratio()
+        except Exception:
+            ratio = 0.0
+        if ratio >= _TITLE_SIM_RATIO:
+            return False, (f"站内已存在高相似标题作品 pgc_id={pid} status={st}"
+                           f"（相似度 {ratio:.2f}≥{_TITLE_SIM_RATIO}，"
+                           "72h 内站内相似内容会被判非原创扣分）")
+    return True, ""
+
+
 def publish_article(page, article, date_str, draft_mode=False):
     """Publish a single article on Toutiao."""
     title = article["title"]
@@ -939,6 +1021,16 @@ def publish_article(page, article, date_str, draft_mode=False):
     # Close AI assistant drawer
     dismiss_overlays(page)
     page.wait_for_timeout(1000)
+
+    # === 站内查重闸门（12-14 信用分事故根源修复）===
+    # 必须在填标题/正文之前拦：一旦进了编辑器就会触发自动保存建草稿，
+    # 那时再拦就多了一个残留实例——正是本次事故「发布→删→重发」循环的起点。
+    dup_ok, dup_reason = preflight_duplicate_check(page, title)
+    if not dup_ok:
+        print(f"  ⛔ {dup_reason}")
+        return {"ok": False, "error": dup_reason, "duplicate_blocked": True}
+    if dup_reason:
+        print(f"  ⚠️ {dup_reason}")
 
     # Wait for editor to be fully ready (SPA hydration can be slow)
     editor_ready = False
@@ -1521,6 +1613,7 @@ def _merge_day(date_str: str, current: dict) -> dict:
     fail = sum(1 for r in rows if r.get("status") == "failed")
     skip = sum(1 for r in rows if r.get("status") == "skipped_prediction")
     dup = sum(1 for r in rows if r.get("status") == "skipped_already_published")
+    dup_gate = sum(1 for r in rows if r.get("status") == "skipped_duplicate")
     # 成稿侧（2026-11-16 改动点 6）：只有「当天聚合」这一层能算
     # `lost_upstream` —— metadata 是当天累计，这里的 records 也是当天累计，两把尺子才同口径。
     # 单批次文件里绝不能用本批 records 去减当天 drafts，那会得到一个巨大的假缺口。
@@ -1528,6 +1621,7 @@ def _merge_day(date_str: str, current: dict) -> dict:
     counts = {
         "total": len(rows), "published": ok, "failed": fail,
         "skipped_prediction": skip, "skipped_already_published": dup,
+        "skipped_duplicate": dup_gate,
         "published_without_id": sum(1 for r in rows if r.get("status") == "published"
                                     and not r.get("platform_id")),
         "published_without_cover": sum(1 for r in rows if r.get("status") == "published"
@@ -1610,6 +1704,8 @@ def write_publish_ledger(date_str: str, records: list[dict], *, batch_filter: st
     fail = sum(1 for r in records if r.get("status") == "failed")
     skip = sum(1 for r in records if r.get("status") == "skipped_prediction")
     dup = sum(1 for r in records if r.get("status") == "skipped_already_published")
+    # 站内查重闸门拦截（12-14 信用分事故新增状态）
+    dup_gate = sum(1 for r in records if r.get("status") == "skipped_duplicate")
     no_pid = sum(1 for r in records if r.get("status") == "published" and not r.get("platform_id"))
     # 无封面发布篇数：头条「封面模式」在 0 图时被主动设成「无封面」，
     # 而这条路径的聚合点击率只有有封面篇的 1/4（2026-11-01 体检）。
@@ -1621,6 +1717,7 @@ def write_publish_ledger(date_str: str, records: list[dict], *, batch_filter: st
     _snap = ledger_funnel.draft_snapshot(date_str, OUTPUT_BASE)
     counts = {"total": len(records), "published": ok, "failed": fail,
               "skipped_prediction": skip, "skipped_already_published": dup,
+              "skipped_duplicate": dup_gate,
               "published_without_id": no_pid,
               "published_without_cover": no_cover,
               "drafts": _snap.get("drafts"),
@@ -1760,6 +1857,7 @@ def publish_all(date_str, draft_mode=False, headless=False, batch_filter=None):
 
     publish_ok = 0
     publish_fail = 0
+    publish_dup = 0          # 站内查重闸门拦截数（设计内拒绝，非故障）
     publish_details = []
     records: list[dict] = list(_skip_records)
 
@@ -1828,6 +1926,17 @@ def publish_all(date_str, draft_mode=False, headless=False, batch_filter=None):
                         # 过 7 天窗口就永久缺失。**必须点名**，不能只报「发布成功」。
                         print(f"       ⚠️ 未取得 platform_id，该篇绩效将依赖导出回填")
                         _rec["reason"] = "平台未返回 pgc_id，需靠导出回填"
+                    records.append(_rec)
+                elif result.get("duplicate_blocked"):
+                    # 12-14 信用分事故：站内查重闸门拦下（同题/高相似已在平台）。
+                    # 这不是「发布失败」——是**设计内拒绝**，归宿必须单列，否则
+                    # 「failed」会把查重闸门和真故障混在一起，复盘永远算不清。
+                    err = result.get("error", "站内查重拦截")
+                    print(f"  ⛔ [{article['index']}] 查重拦截: {title_short} — {err}")
+                    publish_dup += 1
+                    publish_details.append(f"⛔ {title_short}: {err}")
+                    _rec["status"] = "skipped_duplicate"
+                    _rec["reason"] = str(err)[:200]
                     records.append(_rec)
                 else:
                     err = result.get("error", "未知错误")
@@ -1907,7 +2016,9 @@ def publish_all(date_str, draft_mode=False, headless=False, batch_filter=None):
     _id_warn = (f"\n⚠️ {_no_id} 篇发布成功但未取得作品 ID（绩效需靠导出回填，超 7 天永久缺失）"
                 if _no_id else "")
 
-    summary = f"发布 {publish_ok}/{publish_ok + publish_fail} 篇\n" + "\n".join(publish_details) + _id_warn
+    summary = (f"发布 {publish_ok}/{publish_ok + publish_fail + publish_dup} 篇"
+               + (f"（另有 {publish_dup} 篇被站内查重拦截）" if publish_dup else "")
+               + "\n" + "\n".join(publish_details) + _id_warn)
 
     print(f"\n{'='*60}")
     print(f"发布完成! {summary}")
@@ -1921,9 +2032,11 @@ def publish_all(date_str, draft_mode=False, headless=False, batch_filter=None):
     else:
         send_wxpusher("足球自媒体 ❌", f"{date_str} 发布全部失败\n\n{summary}")
 
-    # 全部失败必须体现在退出码上：此前这里一律 return，CI 看到 rc=0 就当发布了，
-    # 于是「2 篇全发失败」在流水线上长得和「2 篇全发成功」一模一样。
-    return EXIT_FAIL if (publish_fail > 0 and publish_ok == 0) else EXIT_OK
+    # 全部失败/全部被查重拦截都必须体现在退出码上：此前这里一律 return，CI 看到
+    # rc=0 就当发布了，「2 篇全发失败」在流水线上长得和「2 篇全发成功」一模一样。
+    # 查重拦截不算 fail，但「0 发布 + 全拦截」同样不能装绿——平台上有草稿/同题
+    # 作品等人工处置，静默放行就是下一轮扣分的起点。
+    return EXIT_FAIL if ((publish_fail > 0 or publish_dup > 0) and publish_ok == 0) else EXIT_OK
 
 
 def _emit_no_publishable(date_str, batch_filter, exc):

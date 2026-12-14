@@ -31,7 +31,8 @@
      合并会把「成稿没进台账」算成「发布失败」，或者反过来把它藏起来。
   G. 台账恒等式（硬项）——2026-11-16 新增，改动点 6。
      I1 记录分区：``counts.total == len(records) ==
-        published + failed + skipped_prediction + skipped_already_published``。
+        published + failed + skipped_prediction + skipped_already_published
+        + skipped_duplicate``（12-14 起新增站内查重拦截状态）。
         直接数 records 复核，**不依赖文件自己写的数字**；老台账也能判。
      I2 成稿覆盖：``counts.drafts >= counts.total``（成稿不可能少于台账记录）。
         只在带 ``counts.drafts`` 的日期可判（口径生效日 2026-11-16 起），
@@ -238,7 +239,9 @@ def check_draft_rate(days: int) -> dict:
         lost += int(c.get("lost_upstream") or 0)
         gate += int(c.get("published_with_title_gate_issue") or 0)
         pub += int(c.get("published") or 0)
-        skipped += int(c.get("skipped_prediction") or 0) + int(c.get("skipped_already_published") or 0)
+        skipped += (int(c.get("skipped_prediction") or 0)
+                    + int(c.get("skipped_already_published") or 0)
+                    + int(c.get("skipped_duplicate") or 0))
     if days_with == 0:
         return {"item": item, "ok": None, "advisory": True, "pending": True,
                 "detail": [f"⏸ 近 {days} 天没有一天带 counts.drafts"

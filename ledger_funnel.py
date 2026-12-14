@@ -33,7 +33,8 @@ from pathlib import Path
 
 # 台账记录的全部合法状态。新增状态码必须同时在这里登记，
 # 否则恒等式会把它算成「未计数」——这正是这条判据存在的意义。
-STATUS_KEYS = ("published", "failed", "skipped_prediction", "skipped_already_published")
+STATUS_KEYS = ("published", "failed", "skipped_prediction",
+               "skipped_already_published", "skipped_duplicate")
 
 # 口径生效日：此前的日级台账没有成稿侧字段，只能留证不能判红。
 FUNNEL_SINCE = "2026-11-16"
