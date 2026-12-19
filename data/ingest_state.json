@@ -743,19 +743,21 @@
       "file": "粉丝趋势_2026-11-18-2026-12-17.xlsx",
       "at": "2026-12-18 21:18",
       "status": "ok"
+    },
+    "ca95b2370fa29934547551821cf12e08a7b7692d955c1a3381f9a3460f9493d0": {
+      "kind": "perf",
+      "file": "图文_20261213-20261219_1-2_2026-12-18.xlsx",
+      "at": "2026-12-19 20:43",
+      "status": "empty"
+    },
+    "bbdec2ccf0a49d991bc41c8a6280915a962e8b697b06d3b5510c9a0a0e931ead": {
+      "kind": "growth",
+      "file": "粉丝趋势_2026-11-19-2026-12-18.xlsx",
+      "at": "2026-12-19 20:43",
+      "status": "ok"
     }
   },
   "history": [
-    {
-      "at": "2026-10-22 20:21",
-      "files": [
-        {
-          "file": "粉丝趋势_2026-09-22-2026-10-21.xlsx",
-          "kind": "growth",
-          "status": "ok"
-        }
-      ]
-    },
     {
       "at": "2026-10-23 20:03",
       "files": [
@@ -1595,8 +1597,23 @@
           "status": "ok"
         }
       ]
+    },
+    {
+      "at": "2026-12-19 20:43",
+      "files": [
+        {
+          "file": "图文_20261213-20261219_1-2_2026-12-18.xlsx",
+          "kind": "perf",
+          "status": "empty"
+        },
+        {
+          "file": "粉丝趋势_2026-11-19-2026-12-18.xlsx",
+          "kind": "growth",
+          "status": "ok"
+        }
+      ]
     }
   ],
-  "updated_at": "2026-12-18 21:18",
+  "updated_at": "2026-12-19 20:43",
   "_note": "导出投递箱幂等台账（建议7）：key = 文件 sha256，value = {kind, file, at, status}；history 保留最近 60 次投递。由 scripts/ingest_exports.py 维护。"
 }
