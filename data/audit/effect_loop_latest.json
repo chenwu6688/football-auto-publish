@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15 05:18",
+  "generated_at": "2026-12-21 20:05",
   "ok": true,
   "checks": [
     {
@@ -49,12 +49,12 @@
       "item": "近 14 天真实数据字段覆盖（存量，仅提示）",
       "ok": true,
       "advisory": true,
-      "total": 74,
-      "with_category": 74,
-      "with_click_rate": 62,
+      "total": 38,
+      "with_category": 38,
+      "with_click_rate": 30,
       "detail": [
-        "近 14 天 74 篇：topic_category 覆盖 74 篇（100%）",
-        "click_rate 覆盖 62 篇（84%）",
+        "近 14 天 38 篇：topic_category 覆盖 38 篇（100%）",
+        "click_rate 覆盖 30 篇（79%）",
         "存量 metadata 缺字段属正常（历史未落盘）；新批次起 topic_category 自动落盘，绩效回填后 click_rate 同步可得。"
       ]
     }

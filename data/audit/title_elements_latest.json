@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15 05:18",
+  "generated_at": "2026-12-21 20:05",
   "min_elements": 2,
   "require_proper": true,
   "ok": true,
@@ -81,19 +81,9 @@
       "item": "近7天三要素通过率（告警）",
       "ok": true,
       "advisory": true,
-      "skipped": false,
-      "coverage": {
-        "n": 26,
-        "number": 73.1,
-        "contrast": 80.8,
-        "proper": 96.2,
-        "all_three": 53.8,
-        "pass_rate": 96.2,
-        "median_count": 3.0
-      },
+      "skipped": true,
       "detail": [
-        "成稿 26 条：数字 73.1% / 对比 80.8% / 专名 96.2% / 三项全过 53.8%",
-        "达下限通过率 96.2%（上不设目标：这是存量+新管线混合值，只看趋势）"
+        "近 7 天无成稿，本项跳过"
       ]
     }
   ],
