@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-14 20:59:30",
-  "ok": true,
+  "generated_at": "2026-12-21 11:55:16",
+  "ok": false,
   "checks": [
     {
       "item": "模块自检（许可/署名/消歧/解析）",
@@ -47,15 +47,15 @@
     },
     {
       "item": "联网实测（Commons API）",
-      "ok": true,
+      "ok": false,
       "skipped": false,
       "detail": [
-        "取回 2 张，全部带 attribution：True",
-        "· Kylian Sanmi Mbappé Lottin (French pronu / CC BY 4.0",
-        "· Kylian Mbappé / CC BY 2.0"
+        "取回 0 张，全部带 attribution：False"
       ]
     }
   ],
-  "hard_failed": [],
+  "hard_failed": [
+    "联网实测（Commons API）"
+  ],
   "pending": []
 }
