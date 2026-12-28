@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21 20:05",
+  "generated_at": "2026-12-28 13:52",
   "ok": true,
   "checks": [
     {
@@ -35,7 +35,7 @@
       "ok": true,
       "advisory": false,
       "detail": [
-        "data/growth/fans_daily.json：97 个日期",
+        "data/growth/fans_daily.json：104 个日期",
         "解析 / 相邻日差分 / 跨度守卫 / 缺失不猜 / 合并写不覆盖真实值 全部通过 ✅"
       ]
     },
