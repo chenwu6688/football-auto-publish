@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14 15:01",
+  "generated_at": "2026-12-21 20:05",
   "ok": true,
   "checks": [
     {
@@ -87,21 +87,24 @@
     },
     {
       "item": "当前滞后实况（仅提示）",
-      "ok": true,
+      "ok": false,
       "advisory": true,
-      "perf_lag": 2,
-      "growth_lag": 3,
+      "perf_lag": 9,
+      "growth_lag": 2,
       "coverage": {
-        "total": 80,
-        "filled": 68,
-        "rate": 85.0
+        "total": 38,
+        "filled": 30,
+        "rate": 78.9
       },
       "detail": [
-        "绩效最新 2026-12-12（滞后 2 天）；转粉最新 2026-12-11（滞后 3 天）",
-        "近 14 天回填覆盖率 85.0%（68/80）"
+        "绩效最新 2026-12-12（滞后 9 天）；转粉最新 2026-12-19（滞后 2 天）",
+        "近 14 天回填覆盖率 78.9%（30/38）",
+        "⚠️ 绩效滞后 9 天（阈值 3）：最新 2026-12-12"
       ]
     }
   ],
   "hard_failed": [],
-  "advisory_failed": []
+  "advisory_failed": [
+    "当前滞后实况（仅提示）"
+  ]
 }
