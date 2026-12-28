@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-28 12:45",
+  "generated_at": "2026-12-28 12:56",
   "snapshot_at": "2026-12-28 12:39:43",
-  "models": 18,
+  "models": 20,
   "rotation": 13,
   "ok": true,
   "checks": [
@@ -9,7 +9,7 @@
       "item": "账本与快照一致",
       "ok": true,
       "detail": [
-        "✅ 18 个在用模型：total 不低于后台推算值、剩余%与到期时间一致；0 个停用模型已标 disabled"
+        "✅ 20 个在用模型：total 不低于后台推算值、剩余%与到期时间一致；0 个停用模型已标 disabled"
       ]
     },
     {
@@ -27,8 +27,8 @@
       "item": "可用池容量",
       "ok": true,
       "detail": [
-        "✅ 可用 12 个 / 停用或到线 6 个（下限 4）",
-        "可用额度合计约 8,181,000 tokens（单模型 1,000,000，按各模型实际额度累加）",
+        "✅ 可用 14 个 / 停用或到线 6 个（下限 4）",
+        "可用额度合计约 10,181,000 tokens（单模型 1,000,000，按各模型实际额度累加）",
         "  不可用：hy4-flash（剩 15.3%）、deepseek-v4-flash-202605（剩 15.8%）、deepseek/deepseek-flash（剩 15.8%）、deepseek/deepseek-v4-flash-vision-exp（剩 15.8%）、deepseek-v4-pro-0813（剩 13.5%）、deepseek-v4-pro-202606（剩 16.6%）"
       ]
     },

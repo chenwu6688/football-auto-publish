@@ -364,7 +364,8 @@
     "free_quota_pct": 100.0,
     "free_quota_total_tokens": 1000000,
     "quota_synced_at": "2026-12-28 12:39:43",
-    "stale_since": "2026-12-28 12:39:43"
+    "free_quota_expires_at": "2027-12-28 12:27:00",
+    "quota_restored_at": "2026-12-28 12:39:43"
   },
   "minimax-m4-highspeed": {
     "total_tokens": 0,
@@ -373,6 +374,7 @@
     "free_quota_pct": 100.0,
     "free_quota_total_tokens": 1000000,
     "quota_synced_at": "2026-12-28 12:39:43",
-    "stale_since": "2026-12-28 12:39:43"
+    "free_quota_expires_at": "2027-12-28 12:27:00",
+    "quota_restored_at": "2026-12-28 12:39:43"
   }
 }
