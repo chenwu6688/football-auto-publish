@@ -235,7 +235,8 @@ class FakePage:
     def __init__(self, *, url_map=None, button_texts=(), link_texts=(), downloads=None,
                  goto_error=None, login_redirect_after_ms=None, navigate_on_click=None,
                  inputs=(), picker_cells=(), toast_texts=(), confirm_disabled=False,
-                 popup_url=None, popup_download=None, picker_day_values=None):
+                 popup_url=None, popup_download=None, picker_day_values=None,
+                 work_count=None):
         self._url_map = dict(url_map or {})
         self.button_texts = list(button_texts)
         self.link_texts = list(link_texts)
@@ -258,8 +259,13 @@ class FakePage:
         self.confirm_disabled = confirm_disabled
         self.popup_url = popup_url
         self.popup_download = popup_download
+        self.work_count = work_count   # 确认框「作品总数」；None=读不到，沿用旧下载路径
         self.context = None
         self._handlers = {}
+
+    def evaluate(self, js, arg=None):
+        # 供 _read_work_count 读「作品总数」；默认 None=读不到
+        return self.work_count
 
     def _link(self, el):
         """给输入框/日历单元格挂 page 回引（点中日单元格要能回填输入框）。"""
@@ -1284,6 +1290,81 @@ class TestTransientRetry(CollectorTestBase):
         self.assertTrue(result["ok"], result)
         saved = [f for f in result["files"] if f["action"] == "saved"]
         self.assertEqual(len(saved), 2, "popup 下载 + growth 都应落箱")
+
+
+class TestEmptyExportWindow(CollectorTestBase):
+    """停发养分/窗口内 0 作品：确认框「作品总数 0」应计划内跳过，不空等超时误报。
+
+    2026-12-24~27 连续 4 天 export_failed 告警真根因：按钮仍可点，后台对 0
+    作品不产出下载，旧代码干等 120s 超时。修复后明确读到 0 即跳过；读不到
+    (None) 必须沿用旧下载路径，绝不把「未知」当 0 误跳过真有作品的窗口。
+    """
+
+    PERF_URL = "https://mp.toutiao.com/profile_v4/analysis/works-single/article"
+
+    def _page(self, **kw):
+        opts = dict(
+            url_map={"works-single": self.PERF_URL},
+            link_texts=("下载Excel",),
+            button_texts=("开始下载",),
+            downloads=[FakeDownload("作品数据.xlsx", b"perf"),
+                       FakeDownload("b.xlsx", b"growth")],
+        )
+        opts.update(kw)
+        return FakePage(**opts)
+
+    def test_read_work_count_parses_number_and_missing(self):
+        """解析 DOM 数值；读不到或非法值一律 None（缺失标 missing）。"""
+        class _P:
+            def __init__(self, v):
+                self.v = v
+
+            def evaluate(self, js, arg=None):
+                return self.v
+
+        self.assertEqual(cte._read_work_count(_P("0")), 0)
+        self.assertEqual(cte._read_work_count(_P("12")), 12)
+        self.assertIsNone(cte._read_work_count(_P(None)))
+        self.assertIsNone(cte._read_work_count(_P("abc")))
+
+        class _Broken:
+            def evaluate(self, js, arg=None):
+                raise RuntimeError("DOM 改版")
+
+        self.assertIsNone(cte._read_work_count(_Broken()))
+
+    def test_zero_work_count_skips_without_click_or_failure(self):
+        """作品总数 0 → 不点「开始下载」、不空等、不判 export_failed、不推告警。"""
+        page = self._page(work_count=0)
+        result = self._run(page)
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(result["problems"], [])
+        self.assertEqual(len(result["skipped_empty"]), 1)
+        self.assertIn("作品总数 0", result["skipped_empty"][0])
+        self.assertNotIn("开始下载", page.clicked, "0 作品不应点开始下载")
+        # perf 跳过、growth 页不受影响照常投递（仅 1 个文件）
+        self.assertEqual(len(result["files"]), 1)
+        self.assertEqual(result["files"][0]["action"], "saved")
+        self.assertFalse(any("导出回收未完成" in t for t, _ in self.notifications))
+
+    def test_unknown_work_count_keeps_legacy_download(self):
+        """读不到作品总数（None）→ 绝不假设为 0，沿用旧路径正常下载。"""
+        page = self._page(work_count=None)
+        result = self._run(page)
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(result["skipped_empty"], [])
+        self.assertIn("开始下载", page.clicked)
+        self.assertEqual(len(result["files"]), 2)
+
+    def test_positive_work_count_downloads_normally(self):
+        """窗口内有作品 → 正常点击并下载，无误跳过。"""
+        page = self._page(work_count=1)
+        result = self._run(page)
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(result["skipped_empty"], [])
+        self.assertIn("开始下载", page.clicked)
+        self.assertEqual(len(result["files"]), 2)
 
 
 if __name__ == "__main__":

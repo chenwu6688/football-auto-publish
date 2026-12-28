@@ -222,6 +222,15 @@ class ExportAsyncRequired(Exception):
     文件不会触发浏览器下载事件——需要改走「下载中心」链路（下一步）。"""
 
 
+class EmptyExportWindow(Exception):
+    """确认框「作品总数 0」：窗口内无作品，后台不会触发浏览器下载事件。
+
+    2026-12-24~27 停发养分期连续 4 天误报 export_failed 的真根因：按钮仍可点，
+    但后台对 0 作品不产出下载，旧代码干等 120s 超时并推失败告警。这是计划内
+    空窗口（真没数据），不是「被拦」也不是故障——单独成异常、留痕、不告警。
+    """
+
+
 class LoginExpired(Exception):
     """登录态失效（跳登录页）。"""
 
@@ -702,6 +711,41 @@ def _evidence_brief(ev: dict | None) -> str:
     return " ".join(parts)
 
 
+# 确认框「作品总数」DOM：2026-12-28 真机实测 <div><span class="label">作品总数</span>
+# <span class="value">0</span></div>。0 = 窗口内无作品，后台不触发下载。
+WORK_COUNT_LABEL = "作品总数"
+
+
+def _read_work_count(page) -> int | None:
+    """读确认框「作品总数」数值；读不到/解析不出返回 None（绝不假设为 0）。
+
+    语义：只有明确读到 0 才判空窗口跳过；读不到时沿用旧下载等待，
+     「缺失标 missing 绝不用 0」——不能因为读不到就把真有作品的窗口误跳过。
+    """
+    try:
+        raw = page.evaluate("""() => {
+            const labels = [...document.querySelectorAll('span,div')]
+              .filter(el => el.children.length === 0 && (el.textContent || '').trim() === '作品总数');
+            for (const lab of labels) {
+              const parent = lab.parentElement;
+              if (!parent) continue;
+              const v = parent.querySelector('.value');
+              if (v) return (v.textContent || '').trim();
+              const m = (parent.textContent || '').match(/\\d+/);
+              if (m) return m[0];
+            }
+            return null;
+        }""")
+    except Exception:
+        return None
+    if raw is None:
+        return None
+    try:
+        return int(str(raw).strip())
+    except (TypeError, ValueError):
+        return None
+
+
 def _confirm_export_modal(page, spec: PageSpec, range_days: int = 0,
                           now: datetime | None = None) -> dict:
     """导出确认框：等它出现 →（可选）填日期范围 → 点「开始下载」。
@@ -748,6 +792,19 @@ def _confirm_export_modal(page, spec: PageSpec, range_days: int = 0,
         else:
             evidence["dates"] = [
                 f"未找到日期输入框（目标 {start} ~ {end}），按后台默认范围导出"]
+
+    # 停发养分/窗口内无作品时，确认框「作品总数 0」但「开始下载」仍可点，
+    # 后台不会触发下载事件 → 旧代码干等 120s 超时误报。明确读到 0 就直接判空窗口，
+    # 跳过点击与下载等待；读不到（None）沿用旧路径，绝不把「未知」当成 0。
+    work_count = _read_work_count(page)
+    evidence["work_count"] = work_count
+    if work_count == 0:
+        msg = (f"{spec.name} 页确认框「{WORK_COUNT_LABEL} 0」（窗口内无作品，"
+               f"后台不触发下载）；日期框: {evidence.get('dates')}")
+        print(f"   ⏭️ {msg}")
+        err = EmptyExportWindow(msg)
+        err.modal_evidence = evidence      # type: ignore[attr-defined]
+        raise err
 
     btn = page.get_by_text("开始下载", exact=False).first
     if _is_confirm_disabled(btn):
@@ -817,10 +874,15 @@ def _collect_one(page, context, spec: PageSpec, nav_timeout_ms: int,
         download = dl_info.value
     except Exception as e:
         evidence["requestfailed"] = request_failures[-5:]
+        _modal = getattr(e, "modal_evidence", None)
+        if isinstance(_modal, dict):
+            evidence.update(_modal)
         try:
             e.evidence = evidence      # type: ignore[attr-defined]
         except Exception:
             pass
+        if isinstance(e, EmptyExportWindow):
+            raise      # 计划内空窗口，留证在 e.evidence，由 run() 单独记账
         # playwright 的超时不是内置 TimeoutError 的子类（2026-10-23 实测：
         # mro 只有 Error→Exception），旧代码只判内置 TimeoutError，等于这条
         # popup 下载回收分支从来没在真实环境生效过
@@ -906,6 +968,8 @@ def _notify_summary(result: dict, date_tag: str) -> None:
         lines.append(f"{mark} {f['file']}（{note}{rng}）")
     if not result.get("files"):
         lines.append("（无文件投递）")
+    for s in result.get("skipped_empty", []):
+        lines.append(f"⏭️ 计划内跳过: {s}")
     lines.append("perf-ingest 14:40 自动识别入库，看板/调参样本稍后自动更新。")
     send_wxpusher(f"足球自媒体 ✅ 导出回收完成（{date_tag}）", "\n".join(lines))
 
@@ -938,7 +1002,7 @@ def run(auth_file: Path = AUTH_FILE, inbox: Path = INBOX, days: int = 1,
         验收脚本产生生产副作用属于硬违规（和「测试触发真实推送」同类）。
     """
     result = {"ok": False, "status": "unknown", "files": [], "problems": [],
-              "days": days, "dry_run": dry_run}
+              "skipped_empty": [], "days": days, "dry_run": dry_run}
     date_tag = _yesterday_str()
     result["date"] = date_tag
     if not Path(auth_file).exists():
@@ -998,6 +1062,11 @@ def run(auth_file: Path = AUTH_FILE, inbox: Path = INBOX, days: int = 1,
                 except LoginExpired as e:
                     login_expired = True
                     _record_login_expired(result, spec, e)
+                    break
+                except EmptyExportWindow as e:
+                    # 计划内空窗口：窗口内 0 作品，后台不产出下载。留痕但不计失败、
+                    # 不推告警（停发养分期间每天都会触发，绝不能天天报 export_failed）
+                    result["skipped_empty"].append(str(e))
                     break
                 except Exception as e:
                     # 单页重载重试一次：10-22 事故里 perf 页只失败一次就整天断档，
