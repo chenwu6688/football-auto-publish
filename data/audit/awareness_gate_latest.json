@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02 02:46",
+  "generated_at": "2027-01-01 17:23",
   "ok": true,
   "checks": [
     {
@@ -13,11 +13,11 @@
     {
       "item": "映射表 awareness 合法性",
       "ok": true,
-      "total": 704,
+      "total": 699,
       "illegal": [],
       "confidence_mismatch": [],
       "detail": [
-        "实体 704 个（无中文名 0 个跳过）",
+        "实体 699 个（无中文名 0 个跳过）",
         "非法 awareness：0　confidence 不一致：0",
         "（A→high／B→medium／C→low，与 scripts/build_player_map.py 同口径）"
       ]
@@ -26,10 +26,10 @@
       "item": "供给物零违规",
       "ok": true,
       "skipped": false,
-      "checked": 1,
+      "checked": 2,
       "violations": [],
       "detail": [
-        "已检查 1 条供给物",
+        "已检查 2 条供给物",
         "无未登记主体、无 C 级越板 ✅",
         "（跳过：topic_pool.json）"
       ]
@@ -38,24 +38,24 @@
       "item": "分级分布与 B 级锚点覆盖",
       "advisory": true,
       "ok": true,
-      "total": 703,
+      "total": 698,
       "rows": {
         "A": {
-          "count": 71,
-          "pct": 10.1
+          "count": 68,
+          "pct": 9.7
         },
         "B": {
-          "count": 183,
-          "pct": 26.0
+          "count": 168,
+          "pct": 24.1
         },
         "C": {
-          "count": 449,
-          "pct": 63.9
+          "count": 462,
+          "pct": 66.2
         }
       },
       "unregistered": 0,
       "detail": [
-        "映射表 703 个实体：A=71（10.1%） B=183（26.0%） C=449（63.9%）",
+        "映射表 698 个实体：A=68（9.7%） B=168（24.1%） C=462（66.2%）",
         "非法/未登记 awareness：0",
         "（B 级候选需在装配层补认知锚点或改走人物故事角度）"
       ]
